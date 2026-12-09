@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Bloc : numérotation / pagination  (Figma › Tools › numérotation — node 68:12824)
+   <nav class="numbering"> > <ol class="numbering__list"> > <li> > a|span.numbering__page
+   Page courante : aria-current="page". Pages fléchées : .numbering__page--nav
+   (first/prev en contraste fort, next/last en accent ; aria-disabled si inactif).
+   ========================================================================== */
+.numbering {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-xxl);
+  background: var(--surface);
+}
+.numbering__list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.numbering__list > li + li { margin-left: -1px; }
+.numbering__page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid var(--contrast-low);
+  background: var(--surface);
+  color: var(--accent);
+  font: 400 var(--font-size-xxs)/1.4 var(--font-family-body);
+  text-decoration: none;
+  position: relative;
+}
+.numbering__list > li:first-child .numbering__page { border-radius: 4px 0 0 4px; }
+.numbering__list > li:last-child .numbering__page { border-radius: 0 4px 4px 0; }
+.numbering__page svg { width: 12px; height: 12px; display: block; }
+.numbering__page--back { color: var(--contrast-high); }
+.numbering__page[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+  z-index: 1;
+}
+a.numbering__page:hover:not([aria-current]) { border-color: var(--accent); z-index: 2; }
+a.numbering__page:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 3; }
+.numbering__page[aria-disabled="true"] { pointer-events: none; }

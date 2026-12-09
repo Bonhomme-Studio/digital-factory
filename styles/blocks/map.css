@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Bloc : map  (Figma › Tools › map — node 9:2714)
+   Carte OpenStreetMap intégrée (aucune clé d'API nécessaire).
+   Coordonnées : attributs data-lat / data-lon / data-zoom sur .map__frame,
+   l'URL de l'iframe est calculée par scripts/map.js.
+   data-size : "s" | "m" | "l" | "xl" | "full"
+   ========================================================================== */
+.map {
+  --container: var(--container-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxl);
+  background: var(--surface);
+  color: var(--contrast-high);
+}
+.map[data-size="s"]    { --container: var(--container-s); }
+.map[data-size="l"]    { --container: var(--container-l); }
+.map[data-size="xl"]   { --container: var(--container-xl); }
+.map[data-size="full"] { --container: var(--container-full); }
+
+.map__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-xxl) var(--container-s) 0;
+  overflow-wrap: break-word;
+}
+
+.map__frame {
+  position: relative;
+  margin-inline: var(--container);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e5e3df;               /* teinte « carte » pendant le chargement */
+}
+.map__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(.15);
+}
+.map__link {
+  position: absolute;
+  right: var(--space-xxxs);
+  bottom: var(--space-xxxs);
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .85);
+  color: var(--color-aa-black);
+}
+
+@media (min-width: 1024px) {
+  .map__header { align-items: center; text-align: center; }
+  .map__frame { aspect-ratio: 909 / 400; }
+}
