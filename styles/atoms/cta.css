@@ -33,3 +33,14 @@
   border-color: var(--cta-outline-hover);
   color: var(--cta-outline-foreground-hover);
 }
+
+/* CTA sur image — fond blanc, texte noir (brand/aa) */
+.cta--light {
+  background: var(--color-aa-white);
+  color: var(--color-aa-black);
+}
+.cta--light:hover,
+.cta--light:focus-visible {
+  background: var(--color-aa-bright);
+  color: var(--color-aa-black);
+}
