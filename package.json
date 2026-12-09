@@ -1,0 +1,14 @@
+{
+  "name": "digital-factory",
+  "private": true,
+  "type": "module",
+  "description": "Starter Bonhomme et générateur de sites à partir d'un fichier Figma dupliqué",
+  "scripts": {
+    "tokens:diff": "node factory/tokens.mjs diff",
+    "tokens:build": "node factory/tokens.mjs build",
+    "build": "node factory/build-site.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

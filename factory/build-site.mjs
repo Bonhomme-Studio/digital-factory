@@ -1,0 +1,266 @@
+#!/usr/bin/env node
+// Digital Factory — assemble un site à partir des extractions Figma.
+//
+//   node factory/build-site.mjs <slug>
+//
+// Entrées (projects/<slug>/) :
+//   project.json            { "name": "Nom du client", "figma": "<url>", "lang": "fr" }
+//   variables.json          retour de factory/figma/extract-variables.js
+//   pages/NN-nom.json       retour de factory/figma/extract-page.js (un fichier par page)
+//   images/<hash>.<ext>     images téléchargées (download_assets → curl)
+// Sortie : sites/<slug>/ (pages HTML, styles, scripts, assets) + projects/<slug>/rapport.md
+//
+// Principe : pour chaque bloc Figma, le gabarit HTML du starter (blocks/*.html) est
+// ouvert dans Chrome à la largeur de la maquette ; la variante correspondante est
+// choisie, les répétitions ajustées, puis chaque texte et chaque image Figma est
+// replacé sur l'élément HTML qui porte le même texte d'origine, au même endroit.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { build as buildTokens, load, fontFamilies, googleFontsHref } from './tokens.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..');
+const slugify = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+async function getChromium() {
+  for (const p of ['playwright', '/opt/npm-tools/node_modules/playwright/index.mjs']) {
+    try { return (await import(p)).chromium; } catch {}
+  }
+  throw new Error('Playwright introuvable : npm i -D playwright');
+}
+
+const slug = process.argv[2];
+if (!slug) { console.error('usage : node factory/build-site.mjs <slug>'); process.exit(1); }
+const PROJ = path.join(ROOT, 'projects', slug);
+const OUT = path.join(ROOT, 'sites', slug);
+const project = fs.existsSync(path.join(PROJ, 'project.json')) ? load(path.join(PROJ, 'project.json')) : { name: slug };
+const blocksCfg = load(path.join(HERE, 'blocks.json'));
+const variables = load(path.join(PROJ, 'variables.json'));
+const pageFiles = fs.readdirSync(path.join(PROJ, 'pages')).filter(f => f.endsWith('.json')).sort();
+const pages = pageFiles.map(f => load(path.join(PROJ, 'pages', f))).filter(p => p.blocks && p.blocks.length);
+const imagesDir = path.join(PROJ, 'images');
+const images = fs.existsSync(imagesDir) ? fs.readdirSync(imagesDir) : [];
+const report = [`# Rapport de génération — ${project.name}`, '', `Généré le ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`, ''];
+
+// 1. Copie du starter -------------------------------------------------------------
+fs.rmSync(OUT, { recursive: true, force: true });
+const copy = (from, to, filter = () => true) => fs.cpSync(path.join(ROOT, from), path.join(OUT, to), { recursive: true, filter });
+copy('styles', 'styles', src => !src.includes(`${path.sep}dev`));
+copy('scripts', 'scripts', src => !src.endsWith('grid-overlay.js'));
+copy('assets', 'assets');
+fs.writeFileSync(path.join(OUT, 'styles/tokens.css'), buildTokens(variables));
+fs.mkdirSync(path.join(OUT, 'assets/img'), { recursive: true });
+for (const f of images) fs.copyFileSync(path.join(imagesDir, f), path.join(OUT, 'assets/img', f));
+const fontsHref = googleFontsHref(fontFamilies(variables));
+
+// 2. Pages du site ------------------------------------------------------------------
+const sitePages = pages.map((p, i) => ({ ...p, file: i === 0 ? 'index.html' : `${slugify(p.page)}.html` }));
+const pageByName = new Map(sitePages.map(p => [slugify(p.page), p.file]));
+
+// 3. Remplissage des blocs dans Chrome ----------------------------------------------
+const chromium = await getChromium();
+const browser = await chromium.launch(fs.existsSync('/usr/bin/google-chrome') ? { executablePath: '/usr/bin/google-chrome' } : {});
+
+function wanted(block, cfg) {
+  const want = {};
+  for (const [figmaProp, value] of Object.entries(block.variant || {})) {
+    if (figmaProp === 'breakpoint') continue;
+    const rule = (cfg.attrs || {})[figmaProp];
+    if (!rule) continue;
+    const to = typeof rule === 'string' ? rule : rule.to;
+    let v = String(value).toLowerCase();
+    if (typeof rule === 'object' && rule.values && v in rule.values) v = rule.values[v];
+    else if (typeof rule === 'object' && rule.values && value in rule.values) v = rule.values[value];
+    if (v === null) continue;
+    want[to] = v.replace(/[\/+\s]+/g, '-');
+  }
+  return want;
+}
+
+// Exécuté dans la page du gabarit.
+function fillInPage({ comp, want, block, hide, repeat, imgMap }) {
+  const norm = s => String(s || '').replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim();
+  const log = [];
+  // Variante
+  const cands = [...document.querySelectorAll(`[data-component="${comp}"]`)];
+  if (!cands.length) return { error: `aucune section data-component="${comp}"` };
+  let best = cands[0], bestScore = -1;
+  for (const c of cands) {
+    const s = Object.entries(want).reduce((n, [k, v]) => n + (c.getAttribute('data-' + k) === v ? 1 : 0), 0);
+    if (s > bestScore) { best = c; bestScore = s; }
+  }
+  const got = Object.keys(want).map(k => `${k}=${best.getAttribute('data-' + k)}`).join(' ');
+  if (bestScore < Object.keys(want).length) log.push(`variante approchée : voulu ${JSON.stringify(want)}, pris ${got}`);
+  const sec = best;
+  document.body.prepend(sec); // en tête de page : mise en page propre pour la mesure
+  for (const el of [...document.body.children]) if (el !== sec && el.tagName !== 'SCRIPT') el.remove();
+
+  // Éléments masqués (booléens Figma à false)
+  const pick = spec => {
+    const [sel, idx] = spec.split('@');
+    const all = [...sec.querySelectorAll(sel)];
+    return idx === undefined ? all : all.slice(+idx, +idx + 1);
+  };
+  for (const spec of hide) pick(spec).forEach(el => el.remove());
+
+  // Slots de texte : éléments visibles portant du texte en propre
+  const visible = el => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden'; };
+  const ownText = el => [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join('');
+  const slotsOf = root => [...root.querySelectorAll('*')].filter(el => !el.closest('svg') && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE' && norm(ownText(el)) && visible(el));
+
+  // Répétitions : autant d'éléments que dans la maquette
+  const figKey = t => norm(t.d ?? t.t);
+  for (const sel of repeat) {
+    let items = [...sec.querySelectorAll(sel)];
+    if (!items.length) continue;
+    // clé = textes d'origine du premier texte de chaque élément (« Entrée 01 », « Entrée 02 »…)
+    const keys = new Set(items.map(it => slotsOf(it)[0]).filter(Boolean).map(el => norm(el.textContent)));
+    if (!keys.size) continue;
+    const n = block.texts.filter(t => keys.has(figKey(t))).length;
+    if (!n || n === items.length) continue;
+    while (items.length < n) { const last = items[items.length - 1]; const c = last.cloneNode(true); last.after(c); items.push(c); }
+    while (items.length > n) items.pop().remove();
+    log.push(`${sel} : ${n} élément(s)`);
+  }
+
+  // Appariement textes Figma ↔ slots HTML
+  const sr = sec.getBoundingClientRect();
+  const box = el => { const r = el.getBoundingClientRect(); return { x: r.left - sr.left, y: r.top - sr.top, w: r.width, h: r.height }; };
+  const dist = (a, b) => Math.min(Math.abs(a.x - b.x) + Math.abs(a.y - b.y),
+    Math.abs(a.x + a.w / 2 - b.x - b.w / 2) + Math.abs(a.y + a.h / 2 - b.y - b.h / 2));
+  const slots = slotsOf(sec).map(el => ({ el, txt: norm(el.textContent), own: norm(ownText(el)), b: box(el) }));
+  const F = block.texts.map((t, i) => ({ i, t, key: figKey(t) }));
+  const pairs = [];
+  for (const f of F) for (const s of slots) {
+    const same = f.key && (f.key === s.txt || f.key === s.own);
+    pairs.push({ f, s, same, d: dist(f.t, s.b) });
+  }
+  const usedF = new Set(), usedS = new Set(), match = [];
+  const take = list => { for (const p of list.sort((a, b) => a.d - b.d)) if (!usedF.has(p.f.i) && !usedS.has(p.s.el)) { usedF.add(p.f.i); usedS.add(p.s.el); match.push(p); } };
+  // Textes d'origine identiques (répétitions) : si autant de part et d'autre,
+  // on respecte l'ordre de lecture ; sinon, au plus proche.
+  const rd = (a, b) => (Math.abs(a.y - b.y) <= 6 ? a.x - b.x : a.y - b.y);
+  const groups = new Map();
+  for (const p of pairs.filter(p => p.same)) { if (!groups.has(p.f.key)) groups.set(p.f.key, { f: new Set(), s: new Set() }); groups.get(p.f.key).f.add(p.f); groups.get(p.f.key).s.add(p.s); }
+  for (const g of groups.values()) {
+    if (g.f.size !== g.s.size || g.f.size < 2) continue;
+    const fs = [...g.f].sort((a, b) => rd(a.t, b.t)), ss = [...g.s].sort((a, b) => rd(a.b, b.b));
+    fs.forEach((f, k) => { const s = ss[k]; if (!usedF.has(f.i) && !usedS.has(s.el)) { usedF.add(f.i); usedS.add(s.el); match.push({ f, s }); } });
+  }
+  take(pairs.filter(p => p.same));
+  const maxD = Math.max(160, sr.width * 0.12);
+  take(pairs.filter(p => !p.same && p.d < maxD));
+
+  const setText = (el, text) => {
+    // retire un préfixe porté par un enfant (ex. <a>1</a> dans une note)
+    for (const c of el.children) { const ct = c.textContent.trim(); if (ct && text.startsWith(ct)) { text = text.slice(ct.length).replace(/^\s/, ''); break; } }
+    const nodes = [...el.childNodes].filter(n => n.nodeType === 3 && n.nodeValue.trim());
+    const lines = text.split('\n');
+    const trail = /\s$/.test(nodes[nodes.length - 1]?.nodeValue || '') ? ' ' : '';
+    const lead = /^\s/.test(nodes[0]?.nodeValue || '') ? ' ' : '';
+    const frag = document.createDocumentFragment();
+    lines.forEach((l, i) => { if (i) frag.append(document.createElement('br')); frag.append(document.createTextNode((i === 0 ? lead : '') + l + (i === lines.length - 1 ? trail : ''))); });
+    nodes[0].replaceWith(frag);
+    nodes.slice(1).forEach(n => n.remove());
+  };
+  let changed = 0;
+  for (const p of match) if (norm(p.f.t.t) !== p.s.txt) { setText(p.s.el, p.f.t.t); changed++; }
+  const lostF = F.filter(f => !usedF.has(f.i));
+  if (lostF.length) log.push(`textes Figma non placés : ${lostF.map(f => JSON.stringify(f.t.t.slice(0, 50))).join(', ')}`);
+  const lostS = slots.filter(s => !usedS.has(s.el));
+  for (const s of lostS) {
+    const cta = s.el.closest('.cta');
+    if (cta && sec.contains(cta)) { cta.remove(); continue; } // CTA absent de la maquette
+    log.push(`élément HTML sans texte Figma (laissé tel quel) : ${JSON.stringify(s.txt.slice(0, 50))}`);
+  }
+
+  // Images
+  const imgs = [...sec.querySelectorAll('img')].filter(im => !/\/icons\/|logo/.test(im.getAttribute('src') || '') && visible(im)).map(el => ({ el, b: box(el) }));
+  const used = new Set(); let placed = 0;
+  for (const fi of block.images) {
+    let bestI = null, bd = Infinity;
+    for (const im of imgs) if (!used.has(im.el)) { const d = dist(fi, im.b); if (d < bd) { bd = d; bestI = im; } }
+    if (!bestI) { log.push(`image Figma sans emplacement (${fi.hash.slice(0, 8)})`); continue; }
+    used.add(bestI.el);
+    const file = imgMap[fi.hash];
+    if (file) { bestI.el.setAttribute('src', '../assets/img/' + file); bestI.el.removeAttribute('srcset'); placed++; }
+    else log.push(`image non téléchargée : ${fi.hash}`);
+  }
+  for (const el of sec.querySelectorAll('[id]')) el.id = el.id; // ids conservés
+  return { html: sec.outerHTML, log, changed, texts: F.length, placed, images: block.images.length, variant: got };
+}
+
+const templateCache = new Map();
+function templateInfo(file) {
+  if (templateCache.has(file)) return templateCache.get(file);
+  const html = fs.readFileSync(path.join(ROOT, 'blocks', file), 'utf8');
+  const css = [...html.matchAll(/<link rel="stylesheet" href="\.\.\/(styles\/[^"]+)"/g)].map(m => m[1]).filter(h => !h.includes('/dev/'));
+  const js = [...html.matchAll(/<script src="\.\.\/(scripts\/[^"]+)"/g)].map(m => m[1]).filter(h => !h.includes('grid-overlay'));
+  const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1].trim());
+  const comp = (html.match(/data-component="([^"]+)"/) || [])[1];
+  const info = { css, js, inline, comp };
+  templateCache.set(file, info);
+  return info;
+}
+const imgMap = Object.fromEntries(images.map(f => [f.replace(/\.[^.]+$/, ''), f]));
+
+for (const page of sitePages) {
+  const W = page.frame.w || 1920;
+  const ctx = await browser.newContext({ viewport: { width: W, height: 1200 } });
+  const tab = await ctx.newPage();
+  const parts = [], css = new Set(['styles/tokens.css', 'styles/base.css', 'styles/atoms/cta.css', 'styles/atoms/link.css', 'styles/atoms/field.css']), js = new Set(), inline = new Set();
+  report.push(`## ${page.page} → ${page.file}`, '');
+  for (const block of page.blocks) {
+    if (block.skipped) { report.push(`- ⚠️ calque « ${block.name} » (${block.type}) ignoré : pas une instance de composant`); continue; }
+    const key = slugify(block.set);
+    const cfg = blocksCfg[key];
+    if (!cfg) { report.push(`- ⚠️ « ${block.set} » : aucun bloc correspondant dans factory/blocks.json`); continue; }
+    const info = templateInfo(cfg.file);
+    const hide = Object.entries(cfg.hide || {}).filter(([k]) => block.booleans && block.booleans[k] === false).map(([, v]) => v);
+    await tab.goto(pathToFileURL(path.join(ROOT, 'blocks', cfg.file)).href);
+    await tab.evaluate(() => document.fonts.ready);
+    const res = await tab.evaluate(fillInPage, { comp: info.comp, want: wanted(block, cfg), block, hide, repeat: cfg.repeat || [], imgMap });
+    if (res.error) { report.push(`- ❌ ${block.set} : ${res.error}`); continue; }
+    info.css.forEach(c => css.add(c)); info.js.forEach(j => js.add(j)); info.inline.forEach(s => inline.add(s));
+    parts.push({ key, html: res.html });
+    report.push(`- ${block.set} (${res.variant || 'unique'}) : ${res.changed}/${res.texts} textes modifiés, ${res.placed}/${res.images} images`);
+    res.log.forEach(l => report.push(`  - ${l}`));
+  }
+  await ctx.close();
+
+  // Liens : logo → accueil ; entrées de navigation et breadcrumbs → pages du même nom
+  let body = parts.map(p => p.html).join('\n\n')
+    .replace(/(src|href)="\.\.\//g, '$1="')
+    .replace(/<a ([^>]*?)href="#"([^>]*)>([\s\S]*?)<\/a>/g, (m, a, b, inner) => {
+      if (/data-element="logo"/.test(a + b)) return `<a ${a}href="index.html"${b}>${inner}</a>`;
+      const label = slugify(inner.replace(/<[^>]+>/g, ''));
+      const target = pageByName.get(label) || (label === 'accueil' || label === 'home' ? 'index.html' : null);
+      return target ? `<a ${a}href="${target}"${b}>${inner}</a>` : m;
+    });
+  const html = `<!doctype html>
+<html lang="${project.lang || 'fr'}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${page.file === 'index.html' ? project.name : `${page.page} — ${project.name}`}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="${fontsHref}" rel="stylesheet">
+${[...css].map(c => `  <link rel="stylesheet" href="${c}">`).join('\n')}
+</head>
+<body>
+${body}
+${[...js].map(j => `  <script src="${j}"></script>`).join('\n')}
+${[...inline].map(s => `  <script>${s}</script>`).join('\n')}
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(OUT, page.file), html);
+  report.push('');
+}
+await browser.close();
+fs.writeFileSync(path.join(PROJ, 'rapport.md'), report.join('\n') + '\n');
+console.log(report.join('\n'));
+console.log(`\nSite écrit dans sites/${slug}/ (${sitePages.length} page(s)).`);
