@@ -20,3 +20,16 @@
   color: var(--cta-foreground-hover);
 }
 .cta .icon { width: 8px; height: 8px; }
+
+/* CTA secondaire — contour */
+.cta--outline {
+  background: transparent;
+  border: 1px solid var(--cta-outlined);
+  color: var(--cta-outline-foreground);
+}
+.cta--outline:hover,
+.cta--outline:focus-visible {
+  background: transparent;
+  border-color: var(--cta-outline-hover);
+  color: var(--cta-outline-foreground-hover);
+}
