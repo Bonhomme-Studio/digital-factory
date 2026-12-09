@@ -77,3 +77,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font-size: var(--font-size-xs);
   line-height: 1.4;
 }
+.t-title-m {               /* Title/M */
+  font-family: var(--font-family-title);
+  font-weight: 500;
+  font-size: var(--font-size-l);
+  line-height: 1.3;
+}
