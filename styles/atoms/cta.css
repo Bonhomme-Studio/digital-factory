@@ -1,0 +1,22 @@
+/* ==========================================================================
+   Atome : CTA  (Figma › Atomes › CTA — node 9:2118)
+   Primaire plein. Couleurs pilotées par le mode (data-mode).
+   ========================================================================== */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xxxs);
+  padding: var(--space-xxs) var(--space-xs);
+  border-radius: var(--space-xxxxs);
+  background: var(--cta-surface);
+  color: var(--cta-foreground);
+  white-space: nowrap;
+  transition: background-color .2s, color .2s;
+}
+.cta:hover,
+.cta:focus-visible {
+  background: var(--cta-surface-hover);
+  color: var(--cta-foreground-hover);
+}
+.cta .icon { width: 8px; height: 8px; }
