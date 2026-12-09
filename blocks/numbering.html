@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recette · Numérotation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/blocks/numbering.css">
+  <link rel="stylesheet" href="../styles/dev/grid-overlay.css">
+  <style>
+    .recette-label { font: 600 12px/1.3 var(--font-family-body); letter-spacing: .04em; text-transform: uppercase; color: var(--contrast-medium); padding: 40px 16px 12px; border-top: 1px solid var(--contrast-low); margin-top: 60px; }
+  </style>
+</head>
+<body>
+  <p class="recette-label">Numérotation · page 1 sur 2 (Figma)</p>
+  <nav class="numbering" data-component="numbering" aria-label="Pagination">
+    <ol class="numbering__list">
+      <li><span class="numbering__page numbering__page--back" aria-disabled="true" aria-label="Première page"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M11 6H1.5M5.5 2 1.5 6l4 4"/></svg></span></li>
+      <li><span class="numbering__page numbering__page--back" aria-disabled="true" aria-label="Page précédente"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M8 1.5 3.5 6 8 10.5"/></svg></span></li>
+      <li><span class="numbering__page" aria-current="page">1</span></li>
+      <li><a class="numbering__page" href="#">2</a></li>
+      <li><a class="numbering__page" href="#" aria-label="Page suivante"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></a></li>
+      <li><a class="numbering__page" href="#" aria-label="Dernière page"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M1 6h9.5M6.5 2l4 4-4 4"/></svg></a></li>
+    </ol>
+  </nav>
+
+  <p class="recette-label">Numérotation · page 2 sur 4</p>
+  <nav class="numbering" data-component="numbering" aria-label="Pagination">
+    <ol class="numbering__list">
+      <li><a class="numbering__page numbering__page--back" href="#" aria-label="Première page"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M11 6H1.5M5.5 2 1.5 6l4 4"/></svg></a></li>
+      <li><a class="numbering__page numbering__page--back" href="#" aria-label="Page précédente"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M8 1.5 3.5 6 8 10.5"/></svg></a></li>
+      <li><a class="numbering__page" href="#">1</a></li>
+      <li><span class="numbering__page" aria-current="page">2</span></li>
+      <li><a class="numbering__page" href="#">3</a></li>
+      <li><a class="numbering__page" href="#">4</a></li>
+      <li><a class="numbering__page" href="#" aria-label="Page suivante"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></a></li>
+      <li><a class="numbering__page" href="#" aria-label="Dernière page"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M1 6h9.5M6.5 2l4 4-4 4"/></svg></a></li>
+    </ol>
+  </nav>
+  <div style="height:80px"></div>
+  <script src="../scripts/grid-overlay.js"></script>
+</body>
+</html>

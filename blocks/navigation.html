@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recette · Navigation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/blocks/navigation.css">
+  <link rel="stylesheet" href="../styles/dev/grid-overlay.css">
+  <style>
+    .recette-label { font: 600 12px/1.3 var(--font-family-body); letter-spacing: .04em; text-transform: uppercase; color: var(--contrast-medium); padding: 40px 16px 12px; border-top: 1px solid var(--contrast-low); margin-top: 60px; }
+  </style>
+</head>
+<body>
+  <p class="recette-label">Navigation · style details</p>
+  <nav class="pager" data-component="navigation" data-style="details" aria-label="Navigation entre les pages">
+    <a class="pager__link pager__link--prev" href="#" rel="prev"><svg class="pager__icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M8 1.5 3.5 6 8 10.5"/></svg><span class="pager__text"><span class="pager__label t-surtitle-s">previous documentation</span><span class="pager__title t-body-s">Gallery</span></span></a>
+    <a class="pager__link pager__link--next" href="#" rel="next"><span class="pager__text"><span class="pager__label t-surtitle-s">next documentation</span><span class="pager__title t-body-s">Information</span></span><svg class="pager__icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></a>
+  </nav>
+
+  <p class="recette-label">Navigation · style details + image (survol = accent)</p>
+  <nav class="pager" data-component="navigation" data-style="details-img" aria-label="Navigation entre les pages">
+    <a class="pager__link pager__link--prev" href="#" rel="prev"><span class="pager__text"><span class="pager__label t-surtitle-xs">previous documentation</span><span class="pager__title t-body-m">Product Two</span></span><figure class="pager__media"><img src="../assets/placeholder.svg" alt=""></figure></a>
+    <a class="pager__link pager__link--next" href="#" rel="next"><span class="pager__text"><span class="pager__label t-surtitle-xs">next documentation</span><span class="pager__title t-body-m">Information</span></span><figure class="pager__media"><img src="../assets/placeholder.svg" alt=""></figure></a>
+  </nav>
+
+  <p class="recette-label">Navigation · style simple</p>
+  <nav class="pager" data-component="navigation" data-style="simple" aria-label="Navigation entre les pages">
+    <a class="pager__link pager__link--prev" href="#" rel="prev"><svg class="pager__icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M8 1.5 3.5 6 8 10.5"/></svg><span class="pager__title t-body-s">Gallery</span></a>
+    <a class="pager__link pager__link--next" href="#" rel="next"><span class="pager__title t-body-s">Information</span><svg class="pager__icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5"/></svg></a>
+  </nav>
+  <div style="height:80px"></div>
+  <script src="../scripts/grid-overlay.js"></script>
+</body>
+</html>

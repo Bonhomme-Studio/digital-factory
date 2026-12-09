@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recette · Data</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/blocks/data.css">
+  <link rel="stylesheet" href="../styles/dev/grid-overlay.css">
+  <style>
+    .recette-label { font: 600 12px/1.3 var(--font-family-body); letter-spacing: .04em; text-transform: uppercase; color: var(--contrast-medium); padding: 40px 16px 12px; border-top: 1px solid var(--contrast-low); margin-top: 60px; }
+  </style>
+</head>
+<body>
+  <p class="recette-label">Data · Jauge colorée (couleurs du Figma)</p>
+  <section class="data" data-component="data" data-style="gauge-colored">
+    <header class="data__header" data-element="header">
+      <h2 class="t-title-m">With gauge and automatic color</h2>
+      <p class="t-body-s">Semper urna enim, viverra faucibus tellus bibendum sed</p>
+    </header>
+    <ul class="data__list" data-element="list">
+      <li class="data__item" data-element="item">
+        <div class="gauge-wrap" style="--value: 90" data-tone="warning">
+          <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true"><circle class="gauge__track" cx="100" cy="100" r="92" pathLength="100"/><circle class="gauge__bar" cx="100" cy="100" r="92" pathLength="100"/></svg>
+          <p class="data__value t-title-l">90%</p>
+        </div>
+        <p class="t-body-xs-bold">Lorem Ipsum</p>
+        <p class="t-body-xs">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p>
+      </li>
+      <li class="data__item" data-element="item">
+        <div class="gauge-wrap" style="--value: 45" data-tone="error">
+          <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true"><circle class="gauge__track" cx="100" cy="100" r="92" pathLength="100"/><circle class="gauge__bar" cx="100" cy="100" r="92" pathLength="100"/></svg>
+          <p class="data__value t-title-l">45%</p>
+        </div>
+        <p class="t-body-xs-bold">Lorem Ipsum</p>
+        <p class="t-body-xs">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p>
+      </li>
+      <li class="data__item" data-element="item">
+        <div class="gauge-wrap" style="--value: 66" data-tone="success">
+          <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true"><circle class="gauge__track" cx="100" cy="100" r="92" pathLength="100"/><circle class="gauge__bar" cx="100" cy="100" r="92" pathLength="100"/></svg>
+          <p class="data__value t-title-l">66%</p>
+        </div>
+        <p class="t-body-xs-bold">Lorem Ipsum</p>
+        <p class="t-body-xs">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p>
+      </li>
+    </ul>
+  </section>
+  <p class="recette-label">Data · Jauge colorée (couleur automatique : &lt; 50 rouge, 50–79 orange, ≥ 80 vert)</p>
+  <section class="data" data-component="data" data-style="gauge-colored">
+    <header class="data__header" data-element="header">
+      <h2 class="t-title-m">With gauge and automatic color</h2>
+      <p class="t-body-s">Semper urna enim, viverra faucibus tellus bibendum sed</p>
+    </header>
+    <ul class="data__list" data-element="list">
+      <li class="data__item" data-element="item">
+        <div class="gauge-wrap" style="--value: 90">
+          <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true"><circle class="gauge__track" cx="100" cy="100" r="92" pathLength="100"/><circle class="gauge__bar" cx="100" cy="100" r="92" pathLength="100"/></svg>
+          <p class="data__value t-title-l">90%</p>
+        </div>
+        <p class="t-body-xs-bold">Lorem Ipsum</p>
+        <p class="t-body-xs">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p>
+      </li>
+      <li class="data__item" data-element="item">
+        <div class="gauge-wrap" style="--value: 45">
+          <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true"><circle class="gauge__track" cx="100" cy="100" r="92" pathLength="100"/><circle class="gauge__bar" cx="100" cy="100" r="92" pathLength="100"/></svg>
+          <p class="data__value t-title-l">45%</p>
+        </div>
+        <p class="t-body-xs-bold">Lorem Ipsum</p>
+        <p class="t-body-xs">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p>
+      </li>
+      <li class="data__item" data-element="item">
+        <div class="gauge-wrap" style="--value: 66">
+          <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true"><circle class="gauge__track" cx="100" cy="100" r="92" pathLength="100"/><circle class="gauge__bar" cx="100" cy="100" r="92" pathLength="100"/></svg>
+          <p class="data__value t-title-l">66%</p>
+        </div>
+        <p class="t-body-xs-bold">Lorem Ipsum</p>
+        <p class="t-body-xs">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p>
+      </li>
+    </ul>
+  </section>
+  <p class="recette-label">Data · Jauge neutre</p>
+  <section class="data" data-component="data" data-style="gauge-neutral">
+    <header class="data__header" data-element="header">
+      <h2 class="t-title-m">With gauge and automatic color</h2>
+      <p class="t-body-s">Semper urna enim, viverra faucibus tellus bibendum sed</p>
+    </header>
+    <ul class="data__list" data-element="list">
+      <li class="data__item" data-element="item">
+        <div class="gauge-wrap" style="--value: 90">
+          <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true"><circle class="gauge__track" cx="100" cy="100" r="92" pathLength="100"/><circle class="gauge__bar" cx="100" cy="100" r="92" pathLength="100"/></svg>
+          <p class="data__value t-title-l">+900%</p>
+        </div>
+        <p class="t-body-xs-bold">Lorem Ipsum</p>
+        <p class="t-body-xs">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p>
+      </li>
+      <li class="data__item" data-element="item">
+        <div class="gauge-wrap" style="--value: 66">
+          <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true"><circle class="gauge__track" cx="100" cy="100" r="92" pathLength="100"/><circle class="gauge__bar" cx="100" cy="100" r="92" pathLength="100"/></svg>
+          <p class="data__value t-title-l">200000</p>
+        </div>
+        <p class="t-body-xs-bold">Lorem Ipsum</p>
+        <p class="t-body-xs">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p>
+      </li>
+      <li class="data__item" data-element="item">
+        <div class="gauge-wrap" style="--value: 70">
+          <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true"><circle class="gauge__track" cx="100" cy="100" r="92" pathLength="100"/><circle class="gauge__bar" cx="100" cy="100" r="92" pathLength="100"/></svg>
+          <p class="data__value t-title-l">$3.5K</p>
+        </div>
+        <p class="t-body-xs-bold">Lorem Ipsum</p>
+        <p class="t-body-xs">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p>
+      </li>
+    </ul>
+  </section>
+  <p class="recette-label">Data · Numbers-3</p>
+  <section class="data" data-component="data" data-style="numbers">
+    <header class="data__header" data-element="header">
+      <h2 class="t-title-m">With gauge and automatic color</h2>
+      <p class="t-body-s">Semper urna enim, viverra faucibus tellus bibendum sed</p>
+    </header>
+    <ul class="data__list" data-element="list">
+      <li class="data__item" data-element="item">
+        <p class="data__value t-title-l">+900%</p>
+        <p class="t-body-xs-bold">Lorem Ipsum</p>
+        <p class="t-body-xs">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p>
+      </li>
+      <li class="data__item" data-element="item">
+        <p class="data__value t-title-l">200000</p>
+        <p class="t-body-xs-bold">Lorem Ipsum</p>
+        <p class="t-body-xs">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p>
+      </li>
+      <li class="data__item" data-element="item">
+        <p class="data__value t-title-l">$3.5K</p>
+        <p class="t-body-xs-bold">Lorem Ipsum</p>
+        <p class="t-body-xs">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p>
+      </li>
+    </ul>
+  </section>
+  <p class="recette-label">Data · Numbers-4</p>
+  <section class="data" data-component="data" data-style="numbers">
+    <header class="data__header" data-element="header">
+      <h2 class="t-title-m">With gauge and automatic color</h2>
+      <p class="t-body-s">Semper urna enim, viverra faucibus tellus bibendum sed</p>
+    </header>
+    <ul class="data__list" data-element="list">
+      <li class="data__item" data-element="item">
+        <p class="data__value t-title-l">+900%</p>
+        <p class="t-body-xs-bold">Lorem Ipsum</p>
+        <p class="t-body-xs">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p>
+      </li>
+      <li class="data__item" data-element="item">
+        <p class="data__value t-title-l">200000</p>
+        <p class="t-body-xs-bold">Lorem Ipsum</p>
+        <p class="t-body-xs">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p>
+      </li>
+      <li class="data__item" data-element="item">
+        <p class="data__value t-title-l">$3.5K</p>
+        <p class="t-body-xs-bold">Lorem Ipsum</p>
+        <p class="t-body-xs">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p>
+      </li>
+      <li class="data__item" data-element="item">
+        <p class="data__value t-title-l">$390K</p>
+        <p class="t-body-xs-bold">Lorem Ipsum</p>
+        <p class="t-body-xs">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p>
+      </li>
+    </ul>
+  </section>
+  <div style="height:80px"></div>
+  <script src="../scripts/data.js"></script>
+  <script src="../scripts/grid-overlay.js"></script>
+</body>
+</html>
