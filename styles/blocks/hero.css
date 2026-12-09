@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Bloc : hero  (Figma › Hero › hero — node 67:13313)
+   Variantes : data-size="full" | "xl" | "l"
+   ========================================================================== */
+.hero {
+  padding-inline: var(--container, 0px);
+  background: var(--surface);
+}
+
+.hero__inner {            /* img+txt */
+  position: relative;
+}
+
+.hero__image {            /* image */
+  position: relative;
+  aspect-ratio: 240 / 320;
+  overflow: hidden;
+  background: #b3b3b3;
+}
+.hero__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero__image::after {     /* dégradé de lisibilité */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 56.435%, rgba(0,0,0,0.7));
+  pointer-events: none;
+}
+
+.hero__title {            /* title */
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxxs);
+  padding: 0 var(--container-l) var(--space-xxl);
+  color: var(--color-aa-white);
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 1024px) {
+  .hero__image { aspect-ratio: 568 / 320; }
+  .hero__title { padding-inline: 0; }
+}
