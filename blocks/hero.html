@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recette · Hero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/blocks/hero.css">
+  <link rel="stylesheet" href="../styles/dev/grid-overlay.css">
+  <style>
+    .recette-label { font: 600 12px/1.3 var(--font-family-body); letter-spacing: .04em; text-transform: uppercase; color: var(--contrast-medium); padding: 40px 16px 12px; }
+  </style>
+</head>
+<body>
+  <!-- Variante Full -->
+  <p class="recette-label">Hero · size = Full</p>
+  <section class="hero" data-component="hero" data-size="full">
+    <div class="hero__inner">
+      <figure class="hero__image" data-element="image">
+        <img src="../assets/placeholder.svg" alt="">
+      </figure>
+      <div class="hero__title" data-element="title">
+        <p class="t-surtitle-s" data-element="surtitle">Lorem ipsum dolor sit amet</p>
+        <h1 class="t-title-l" data-element="heading">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- Variante XL -->
+  <p class="recette-label">Hero · size = XL</p>
+  <section class="hero" data-component="hero" data-size="xl">
+    <div class="hero__inner">
+      <figure class="hero__image" data-element="image">
+        <img src="../assets/placeholder.svg" alt="">
+      </figure>
+      <div class="hero__title" data-element="title">
+        <p class="t-surtitle-s" data-element="surtitle">Lorem ipsum dolor sit amet</p>
+        <h2 class="t-title-l" data-element="heading">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- Variante L -->
+  <p class="recette-label">Hero · size = L</p>
+  <section class="hero" data-component="hero" data-size="l">
+    <div class="hero__inner">
+      <figure class="hero__image" data-element="image">
+        <img src="../assets/placeholder.svg" alt="">
+      </figure>
+      <div class="hero__title" data-element="title">
+        <p class="t-surtitle-s" data-element="surtitle">Lorem ipsum dolor sit amet</p>
+        <h2 class="t-title-l" data-element="heading">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h2>
+      </div>
+    </div>
+  </section>
+  <div style="height:80px"></div>
+  <script src="../scripts/grid-overlay.js"></script>
+</body>
+</html>

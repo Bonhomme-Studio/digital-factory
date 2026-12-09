@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recette · Footer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/atoms/link.css">
+  <link rel="stylesheet" href="../styles/blocks/footer.css">
+  <link rel="stylesheet" href="../styles/dev/grid-overlay.css">
+  <style>
+    .recette-label { font: 600 12px/1.3 var(--font-family-body); letter-spacing: .04em; text-transform: uppercase; color: var(--contrast-medium); padding: 40px 16px 12px; }
+  </style>
+</head>
+<body>
+  <p class="recette-label">Footer</p>
+  <footer class="footer" data-component="footer">
+    <nav class="footer__breadcrumb t-body-xs" aria-label="Fil d’ariane" data-element="breadcrumb">
+      <ol>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Page</a></li>
+          <li><a href="#">Page</a></li>
+          <li><a href="#">Page</a></li>
+          <li><a href="#">Page</a></li>
+          <li><a href="#">Page</a></li>
+      </ol>
+    </nav>
+
+    <div class="footer__logo" data-element="logo">
+      <a href="#"><img src="../assets/logo.svg" alt="Accueil"></a>
+    </div>
+
+    <div class="footer__infos" data-element="infos">
+      <div class="footer__about">
+        <p class="t-body-m">Lorem ipsum</p>
+        <p class="t-body-s">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris</p>
+        <a class="link t-body-cta" href="#">Lorem Ipsum <svg class="icon" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5.5H.5v7h7v-3M4.5.5h3v3M7.5.5 3.5 4.5"/></svg></a>
+      </div>
+      <nav class="footer__columns" aria-label="Plan du site">
+        <div class="footer__column" data-element="column">
+          <p class="t-body-xs-bold">Lorem ipsum</p>
+          <ul class="t-body-xs">
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+          </ul>
+        </div>
+        <div class="footer__column" data-element="column">
+          <p class="t-body-xs-bold">Lorem ipsum</p>
+          <ul class="t-body-xs">
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+          </ul>
+        </div>
+        <div class="footer__column" data-element="column">
+          <p class="t-body-xs-bold">Lorem ipsum</p>
+          <ul class="t-body-xs">
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+          </ul>
+        </div>
+        <div class="footer__column" data-element="column">
+          <p class="t-body-xs-bold">Lorem ipsum</p>
+          <ul class="t-body-xs">
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <nav class="footer__legal t-body-s" aria-label="Informations légales" data-element="legal">
+      <ul>
+        <li><a href="#">Mentions légales</a></li>
+        <li><a href="#">Politiques de confidentialité</a></li>
+        <li><a href="#">Honoraires de négociation</a></li>
+        <li><a href="#">Remises</a></li>
+        <li><a href="#">Plan du site</a></li>
+        <li><a href="#">Plan d’accès</a></li>
+      </ul>
+    </nav>
+  </footer>
+  <script src="../scripts/grid-overlay.js"></script>
+</body>
+</html>

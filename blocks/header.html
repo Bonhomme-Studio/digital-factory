@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recette · Header</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/atoms/cta.css">
+  <link rel="stylesheet" href="../styles/blocks/header.css">
+  <link rel="stylesheet" href="../styles/dev/grid-overlay.css">
+  <style>
+    body { background: var(--color-aa-bright); }
+    .recette-label { font: 600 12px/1.3 var(--font-family-body); letter-spacing: .04em; text-transform: uppercase; color: var(--contrast-medium); padding: 40px 16px 12px; }
+  </style>
+</head>
+<body>
+  <p class="recette-label">Header · entrée = on</p>
+  <header class="header" data-component="header" data-entries="on">
+    <div class="header__start">
+      <button class="header__menu t-body-xs" type="button" aria-label="Ouvrir le menu">
+        <svg class="icon" aria-hidden="true" width="29" height="29" viewBox="0 0 29 29" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 9h21M4 14.5h21M4 20h21"/></svg><span class="header__menu-label">Menu</span>
+      </button>
+    </div>
+    <div class="header__center">
+      <a class="header__logo" href="#" data-element="logo"><img src="../assets/logo.svg" alt="Accueil"></a>
+      <nav class="header__nav" aria-label="Navigation principale" data-element="navigation">
+        <ul>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 01 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"/></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 02 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"/></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 03 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"/></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 04 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"/></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 05 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"/></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 06 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"/></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Expertises <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"/></svg></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="header__end">
+      <a class="cta t-body-cta" href="#" data-element="cta">Lorem Ipsum <svg class="icon" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5.5H.5v7h7v-3M4.5.5h3v3M7.5.5 3.5 4.5"/></svg></a>
+    </div>
+  </header>
+
+  <p class="recette-label">Header · entrée = off</p>
+  <header class="header" data-component="header" data-entries="off">
+    <div class="header__start">
+      <button class="header__menu t-body-xs" type="button" aria-label="Ouvrir le menu">
+        <svg class="icon" aria-hidden="true" width="29" height="29" viewBox="0 0 29 29" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 9h21M4 14.5h21M4 20h21"/></svg><span class="header__menu-label">Menu</span>
+      </button>
+    </div>
+    <div class="header__center">
+      <a class="header__logo" href="#" data-element="logo"><img src="../assets/logo.svg" alt="Accueil"></a>
+      <nav class="header__nav" aria-label="Navigation principale" data-element="navigation">
+        <ul>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 01 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"/></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 02 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"/></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 03 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"/></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 04 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"/></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 05 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"/></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 06 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"/></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Expertises <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"/></svg></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="header__end">
+      <a class="cta t-body-cta" href="#" data-element="cta">Lorem Ipsum <svg class="icon" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5.5H.5v7h7v-3M4.5.5h3v3M7.5.5 3.5 4.5"/></svg></a>
+    </div>
+  </header>
+  <div style="height:80px"></div>
+  <script src="../scripts/grid-overlay.js"></script>
+</body>
+</html>
