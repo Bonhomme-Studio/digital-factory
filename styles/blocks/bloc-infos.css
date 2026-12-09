@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Bloc : bloc-infos  (Figma › Grid, listes, sliders › bloc-infos — node 21:4299)
+   Rangée de cartes d'information (pictogramme, titre, texte, lien).
+   data-size : "s" | "m" | "l" | "xl" → marges latérales de la rangée
+   Mobile : défilement horizontal, cartes de 250px.
+   ========================================================================== */
+.bloc-infos {
+  --container: var(--container-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  background: var(--surface);
+  color: var(--contrast-high);
+}
+.bloc-infos[data-size="s"]  { --container: var(--container-s); }
+.bloc-infos[data-size="l"]  { --container: var(--container-l); }
+.bloc-infos[data-size="xl"] { --container: var(--container-xl); }
+
+.bloc-infos__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-xxl) var(--container-s) 0;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.bloc-infos__cards {
+  display: flex;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0 var(--container-s);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--container-s);
+  scrollbar-width: none;
+}
+.bloc-infos__cards::-webkit-scrollbar { display: none; }
+
+/* Carte « information » (Molécules › Cards) */
+.card-info {
+  flex: 0 0 250px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  min-height: 300px;
+  padding: var(--space-s);
+  border-radius: 2px;
+  background: var(--contrast-low);
+  color: var(--contrast-high);
+  scroll-snap-align: start;
+  overflow-wrap: break-word;
+}
+.card-info__picto { padding-bottom: var(--space-s); }
+.card-info__picto svg { display: block; width: 22px; height: 22px; }
+.card-info .link { align-self: flex-start; }
+
+@media (min-width: 1024px) {
+  .bloc-infos__cards {
+    padding-inline: var(--container);
+    overflow: visible;
+  }
+  .card-info { flex: 1 1 0; min-width: 0; }
+}
+
+/* Sizes S et M entre 1024 et 1439px : à partir de 3 cartes, on garde le défilement
+   horizontal du mobile (cartes de 250px) pour éviter des cartes trop étroites. */
+@media (min-width: 1024px) and (max-width: 1439.98px) {
+  .bloc-infos:is([data-size="s"], [data-size="m"]) .bloc-infos__cards:has(> :nth-child(3)) {
+    overflow-x: auto;
+    scroll-padding-inline: var(--container);
+  }
+  .bloc-infos:is([data-size="s"], [data-size="m"]) .bloc-infos__cards:has(> :nth-child(3)) > .card-info {
+    flex: 0 0 250px;
+  }
+}
+
+/* Size S à partir de 4 cartes : défilement horizontal jusqu'à 1919px,
+   cartes côte à côte seulement à partir de 1920px. */
+@media (min-width: 1440px) and (max-width: 1919.98px) {
+  .bloc-infos[data-size="s"] .bloc-infos__cards:has(> :nth-child(4)) {
+    overflow-x: auto;
+    scroll-padding-inline: var(--container);
+  }
+  .bloc-infos[data-size="s"] .bloc-infos__cards:has(> :nth-child(4)) > .card-info {
+    flex: 0 0 250px;
+  }
+}

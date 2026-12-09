@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Bloc : testimonials  (Figma › Grid, listes, sliders › Testimonials — node 9:1624)
+   data-slider : "off" (grille) | "on" (carrousel centré)
+   data-size   : "s" | "m" | "l" | "xl" (grille uniquement)
+   ========================================================================== */
+.testimonials {
+  --container: var(--container-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  background: var(--surface);
+  color: var(--contrast-high);
+  overflow: hidden;
+}
+.testimonials[data-size="s"]  { --container: var(--container-s); }
+.testimonials[data-size="l"]  { --container: var(--container-l); }
+.testimonials[data-size="xl"] { --container: var(--container-xl); }
+
+.testimonials__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-xxl) var(--container-s) 0;
+  overflow-wrap: break-word;
+}
+.testimonials__title { display: flex; flex-direction: column; }
+
+/* Carte témoignage (Molécules › Cards › testimonials) */
+.card-testimonial {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-xxs);
+  min-height: 350px;
+  padding: var(--space-l) var(--space-s);
+  border-radius: 2px;
+  background: var(--contrast-low);
+  color: var(--contrast-high);
+  overflow-wrap: break-word;
+}
+.card-testimonial__quote { margin: 0; text-align: center; }
+.card-testimonial__people {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxs);
+}
+.card-testimonial__avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.card-testimonial__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.card-testimonial__name { display: flex; flex-direction: column; }
+
+/* Grille (slider off) — mobile : défilement horizontal */
+.testimonials__grid {
+  display: flex;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0 var(--container-s);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--container-s);
+  scrollbar-width: none;
+}
+.testimonials__grid::-webkit-scrollbar { display: none; }
+.testimonials__grid > .card-testimonial { flex: 0 0 250px; scroll-snap-align: start; }
+
+/* Carrousel (slider on) */
+.testimonials__viewport { position: relative; }
+.testimonials__track {
+  display: flex;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: transform .5s ease;
+  touch-action: pan-y;
+}
+.testimonials__track > .card-testimonial {
+  flex: 0 0 calc(100vw - 2 * var(--container-s));
+  transition: opacity .5s ease;
+}
+.testimonials__dots { display: flex; justify-content: center; padding: var(--space-xs); }
+.testimonials__dot { display: grid; place-items: center; width: 14px; height: 16px; }
+.testimonials__dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--contrast-low);
+  opacity: .7;
+}
+.testimonials__dot[aria-current="true"]::before {
+  width: 11.2px;
+  height: 11.2px;
+  border-radius: 5.6px;
+  background: var(--accent);
+}
+
+@media (min-width: 1024px) {
+  .testimonials__header { align-items: center; text-align: center; }
+  .testimonials[data-slider="on"] .testimonials__header { padding-inline: var(--container-m); }
+
+  .testimonials__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-inline: var(--container);
+    overflow: visible;
+  }
+  .testimonials__grid > .card-testimonial { flex: none; }
+
+  .testimonials__track > .card-testimonial { flex-basis: 352px; }
+}
+
+/* Size S : on garde le défilement horizontal du mobile jusqu'à 1439px,
+   grille de 3 colonnes seulement à partir de 1440px. */
+@media (min-width: 1024px) and (max-width: 1439.98px) {
+  .testimonials[data-size="s"] .testimonials__grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-padding-inline: var(--container);
+  }
+  .testimonials[data-size="s"] .testimonials__grid > .card-testimonial { flex: 0 0 250px; }
+}
+
+/* Glisser-déposer du slider */
+.testimonials[data-slider="on"] .testimonials__track { cursor: grab; user-select: none; }
+.testimonials__viewport:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }

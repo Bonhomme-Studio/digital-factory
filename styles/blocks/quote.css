@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Bloc : quote  (Figma › Contenus › quote — node 5:2741)
+   data-style (noms Figma) :
+     "center"      → colonne centrée, texte centré
+     "left"        → colonne centrée, texte ferré à gauche
+     "center-left" → colonne dans la moitié gauche
+   data-size : "s" | "m" | "l"
+   Signatures : v1 (texte seul) et v2 (avec photo) — garder l'une, l'autre ou les deux.
+   ========================================================================== */
+.quote {
+  --container: var(--container-s);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-s);
+  padding: var(--space-xxl) var(--container);
+  background: var(--surface);
+  color: var(--contrast-high);
+  overflow-wrap: break-word;
+}
+.quote[data-size="m"] { --container: var(--container-m); }
+.quote[data-size="l"] { --container: var(--container-l); }
+
+.quote__text { margin: 0; width: 100%; }
+
+.quote__signature {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: var(--contrast-medium);
+}
+.quote__signature--photo {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-xxs);
+}
+.quote__avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.quote__avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.quote[data-style="center"] { align-items: center; text-align: center; }
+.quote[data-style="center"] .quote__signature--photo { justify-content: center; align-items: flex-start; text-align: left; }
+
+@media (min-width: 1024px) {
+  .quote[data-style="center-left"] { padding-right: var(--grid-12-col); }
+}
