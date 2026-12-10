@@ -92,6 +92,24 @@ Mises à jour ultérieures : seules les planches modifiées sont relues (étape 
 À défaut de planches, la liste des blocs peut être dictée (« Accueil : header / hero XL / editorial -> M / footer ») :
 le site est alors généré avec les contenus de remplissage du starter.
 
+### Référencement
+
+- **Par page** : title, meta description, adresse canonique, balises de partage (Open Graph), données
+  structurées JSON-LD générées d'après les blocs (WebSite, Organization ou LocalBusiness, WebPage, fil
+  d'Ariane, FAQPage dès qu'un bloc FAQ est présent).
+- **Pour le site** : `robots.txt` (indexation interdite en préproduction, ouverte à la mise en production),
+  `llms.txt`, `sitemap.xml` (dès que l'adresse de production est connue), favicon, image de partage.
+- **Rédaction** : Claude rédige `projects/<slug>/seo.json` à partir des contenus (title ≤ 60 caractères,
+  description ≤ 155, textes alternatifs des images d'après leur version 640 px). À défaut : title
+  « Page — Client » et premier paragraphe de la page.
+- **project.json** : `url` (adresse de production), `description`, `organization` (données schema.org du
+  client, ex. `{ "@type": "LocalBusiness", "telephone": "…", "address": { … } }`), `indexable: true` à la mise en production.
+- **Fichiers fournis** : `projects/<slug>/favicon.svg` (ou .png) et `share.jpg` (image de partage par défaut,
+  sinon la première image de la page).
+- **Page 404** : dessinée par l'équipe dans la page DA (planche nommée « 404 »), intégrée comme les autres
+  pages en `404.html`, jamais indexée. GitHub Pages ne la sert qu'à la racine du dépôt : elle prend effet
+  sur l'hébergement du client.
+
 ### Recette
 
 - Lire le rapport : chaque ⚠️ ou « non placé » est à traiter.

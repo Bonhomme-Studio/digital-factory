@@ -20,6 +20,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import os from 'node:os';
 import { execSync } from 'node:child_process';
 import { build as buildTokens, load, fontFamilies } from './tokens.mjs';
+import { loadSeo, pageMeta, jsonLd, headTags, siteFiles } from './seo.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -111,6 +112,9 @@ function pictureFor(imgTag, isFirst) {
   const set = ext => widths.map(w => `assets/img/${m[1]}-${w}.${ext} ${w}w`).join(', ');
   const mid = widths.find(w => w >= 1280) || widths[widths.length - 1];
   const w0 = widths[widths.length - 1];
+  const alt = seoCtx.seo.images[m[1]];
+  if (alt === undefined) missingAlt++;
+  imgTag = imgTag.replace(/\salt="[^"]*"/, '').replace(/^<img/, `<img alt="${String(alt || '').replace(/"/g, '&quot;')}"`);
   let tag = imgTag.replace(/\s(src|srcset|sizes|data-vw|loading|width|height|fetchpriority|decoding)="[^"]*"/g, '');
   tag = tag.replace(/^<img/, `<img src="assets/img/${m[1]}-${mid}.webp" width="${w0}" height="${Math.round(w0 * ratio)}" sizes="${sizes}" decoding="async" ${isFirst ? 'fetchpriority="high"' : 'loading="lazy"'}`);
   return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}">${tag}</picture>`;
@@ -165,10 +169,16 @@ for (const family of fontFamilies(variables)) {
 fs.writeFileSync(path.join(OUT, 'styles/fonts.css'), `/* Polices hébergées avec le site — généré par factory/build-site.mjs */\n${fontFaces.join('\n')}\n`);
 const preload = fontFiles.filter(f => /-400-normal|regular/i.test(f)).slice(0, 2);
 report.push('## Polices', '', ...fontReport, '');
-const noindex = project.indexable ? '' : '\n  <meta name="robots" content="noindex, nofollow">';
+
 
 // 2. Pages du site ------------------------------------------------------------------
-const sitePages = pages.map((p, i) => ({ ...p, file: i === 0 ? 'index.html' : `${slugify(p.page)}.html` }));
+// Page « 404 » (planche nommée 404, dessinée par l'équipe) → 404.html, jamais indexée.
+const firstReal = pages.findIndex(p => slugify(p.page) !== '404');
+const sitePages = pages.map((p, i) => slugify(p.page) === '404' ? { ...p, file: '404.html', is404: true }
+  : { ...p, file: i === firstReal ? 'index.html' : `${slugify(p.page)}.html` });
+const seoCtx = loadSeo(PROJ, OUT, project);
+const seoEntries = [];
+let missingAlt = 0;
 const pageByName = new Map(sitePages.map(p => [slugify(p.page), p.file]));
 
 // 3. Remplissage des blocs dans Chrome ----------------------------------------------
@@ -357,15 +367,20 @@ for (const page of sitePages) {
     });
   let first = true;
   body = body.replace(/<img\b[^>]*>/g, t => { const out = pictureFor(t, first); if (out !== t) first = false; return out; });
+  const meta = pageMeta(seoCtx, project, page, parts);
+  const firstImage = (body.match(/<img[^>]*src="(assets\/img\/[^"]+)"/) || [])[1] || null;
+  seoEntries.push({ page, meta });
+  report.push(`- SEO : « ${meta.title} »${meta.generated ? ' (title/description par défaut : compléter seo.json)' : ''}`);
   const html = `<!doctype html>
 <html lang="${project.lang || 'fr'}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">${noindex}
-  <title>${page.file === 'index.html' ? project.name : `${page.page} — ${project.name}`}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+${headTags(seoCtx, project, page, meta, firstImage)}
 ${preload.map(f => `  <link rel="preload" href="assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
   <link rel="stylesheet" href="styles/fonts.css">
 ${[...css].map(c => `  <link rel="stylesheet" href="${c}">`).join('\n')}${hasOverrides ? '\n  <link rel="stylesheet" href="styles/project.css">' : ''}
+  ${jsonLd(seoCtx, project, page, sitePages, body, meta)}
 </head>
 <body>
 ${body}
@@ -378,6 +393,14 @@ ${[...inline].map(s => `  <script>${s}</script>`).join('\n')}
   report.push('');
 }
 await browser.close();
+siteFiles(seoCtx, project, OUT, seoEntries);
+report.push('## Référencement', '',
+  `- robots.txt : ${seoCtx.indexable ? 'indexation ouverte' : 'préproduction, indexation interdite'}`,
+  `- sitemap.xml : ${seoCtx.base ? 'généré' : 'non généré (renseigner "url" dans project.json)'}`,
+  '- llms.txt : généré',
+  `- favicon : ${seoCtx.favicon || '⚠️ absent (projects/' + slug + '/favicon.svg)'}`,
+  `- 404 : ${sitePages.some(p => p.is404) ? 'planche 404 intégrée' : '⚠️ pas de planche « 404 » dans la page DA'}`,
+  `- textes alternatifs manquants : ${missingAlt}${missingAlt ? ' (compléter images dans seo.json)' : ''}`, '');
 fs.writeFileSync(path.join(PROJ, 'rapport.md'), report.join('\n') + '\n');
 console.log(report.join('\n'));
 console.log(`\nSite écrit dans sites/${slug}/ (${sitePages.length} page(s)).`);

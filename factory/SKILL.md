@@ -42,7 +42,10 @@ Lecture économe : structure de toutes les planches en un appel (~1 Ko/page), pu
 9. `node factory/build-site.mjs <slug>` ; recette : rapport (composant inconnu, calque détaché, variante approchée,
    texte non placé) + captures 1440/375 comparées à `get_screenshot` des planches.
    Correspondances → `factory/blocks.json` ; défauts de bloc → `blocks/` + `styles/` (commits séparés).
-10. Publier ; répondre : URL + 3 à 5 points à traiter au maximum.
+10. Référencement : rédiger `projects/<slug>/seo.json` (`pages` : title ≤ 60 car. et description ≤ 155 par page,
+   au ton de la marque ; `images` : texte alternatif par imageHash, d'après la version 640 px), compléter
+   `project.json` (`description`, `organization`, `url` si connue), rebuild. Signaler favicon ou planche 404 absents.
+11. Publier ; répondre : URL + 3 à 5 points à traiter au maximum.
 
 Mises à jour : ne relire que les planches modifiées (étape 7), rebuild, publier.
 

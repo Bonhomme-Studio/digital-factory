@@ -1,0 +1,3 @@
+# Préproduction : indexation interdite (passer "indexable": true dans project.json à la mise en production)
+User-agent: *
+Disallow: /
