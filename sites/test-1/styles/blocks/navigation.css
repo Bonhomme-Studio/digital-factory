@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Bloc : navigation précédent / suivant  (Figma › Tools › navigation — node 68:12919)
+   data-style : "details" | "details-img" | "simple"
+   <nav class="pager"> > a.pager__link (--prev | --next)
+     .pager__icon (chevron) · .pager__text > .pager__label + .pager__title · .pager__media
+   details-img : libellés neutres, passage en accent au survol.
+   ========================================================================== */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xxs);
+  padding: var(--space-xxl) var(--container-l);
+  border-block: 1px solid var(--contrast-low);
+  background: var(--surface);
+  color: var(--contrast-high);
+}
+.pager__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  color: inherit;
+  text-decoration: none;
+}
+.pager__link--next { text-align: right; }
+.pager__text { display: flex; flex-direction: column; gap: var(--space-xxxxs); }
+.pager__link--next .pager__text { align-items: flex-end; }
+.pager__title { color: var(--accent); }
+.pager__icon { width: 12px; height: 12px; flex: none; color: var(--accent); }
+.pager__link:hover .pager__title { text-decoration: underline; text-underline-offset: 3px; }
+.pager__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* Simple : centré à partir de 1024 */
+@media (min-width: 1024px) {
+  .pager[data-style="simple"] {
+    justify-content: center;
+    gap: var(--space-xxl);
+    padding-inline: var(--container-s);
+  }
+}
+
+/* Détails + image */
+.pager[data-style="details-img"] {
+  align-items: stretch;
+  gap: var(--grid-demi-col);
+}
+.pager[data-style="details-img"] .pager__link {
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xxs);
+}
+.pager[data-style="details-img"] .pager__link--next { align-items: flex-end; }
+.pager[data-style="details-img"] .pager__label { color: var(--contrast-medium); }
+.pager[data-style="details-img"] .pager__title { color: var(--contrast-high); }
+.pager[data-style="details-img"] .pager__link:hover .pager__label,
+.pager[data-style="details-img"] .pager__link:hover .pager__title { color: var(--accent); text-decoration: none; }
+.pager__media { margin: auto 0 0; width: 100%; aspect-ratio: 909 / 400; overflow: hidden; background: var(--contrast-low); }
+.pager__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.pager__link:hover .pager__media img { transform: scale(1.03); }

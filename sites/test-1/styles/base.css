@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Bonhomify — base
+   Reset léger + styles de texte Figma (Text styles).
+   ========================================================================== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--contrast-high);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-s);
+  line-height: 1.3;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video { display: block; max-width: 100%; }
+h1, h2, h3, h4, p, figure { margin: 0; }
+
+/* Text styles — noms alignés sur Figma ------------------------------------ */
+.t-surtitle-s {            /* Title/Sur-title S */
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xs);
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.t-title-l {               /* Title/L */
+  font-family: var(--font-family-title);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-xl);
+  line-height: 1.3;
+}
+
+/* Conteneurs — tailles Figma (spacing/container-size) ---------------------- */
+[data-size="full"] { --container: var(--container-full); }
+[data-size="xl"]   { --container: var(--container-xl); }
+[data-size="l"]    { --container: var(--container-l); }
+[data-size="m"]    { --container: var(--container-m); }
+[data-size="s"]    { --container: var(--container-s); }
+.t-body-xs {               /* Body/XS */
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+}
+.t-body-cta {              /* Body/CTA */
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-s);
+  line-height: 1.4;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.icon { display: inline-block; flex: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.t-body-s {                /* Body/S */
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-s);
+  line-height: 1.4;
+}
+.t-body-m {                /* Body/M */
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-m);
+  line-height: 1.4;
+}
+.t-body-xs-bold {          /* Body/XS - bold */
+  font-family: var(--font-family-body);
+  font-weight: 500;
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+}
+.t-title-m {               /* Title/M */
+  font-family: var(--font-family-title);
+  font-weight: 500;
+  font-size: var(--font-size-l);
+  line-height: 1.3;
+}
+.t-body-s-bold {           /* Body/S - Bold */
+  font-family: var(--font-family-body);
+  font-weight: 500;
+  font-size: var(--font-size-s);
+  line-height: 1.6;
+}
+.t-title-xl {              /* Title/XL */
+  font-family: var(--font-family-title);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-xxl);
+  line-height: 1.1;
+}
+.t-title-s {               /* Title/S */
+  font-family: var(--font-family-title);
+  font-weight: 500;
+  font-size: var(--font-size-m);
+  line-height: 1.3;
+}
+.t-surtitle-xs {           /* Title/Sur-title XS */
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-xxs);
+  line-height: 1.1;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.t-body-xl {               /* Body/XL */
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-l);
+  line-height: 1.3;
+}
+.t-body-xxs {              /* Body/XXS */
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-xxs);
+  line-height: 1.4;
+}
+.t-title-xs {              /* Title/XS */
+  font-family: var(--font-family-title);
+  font-weight: 500;
+  font-size: var(--font-size-s);
+  line-height: 1.3;
+}
+
+/* Logotype du client intégré en ligne (projects/<slug>/logo.svg) : couleur = texte du mode */
+.logo-svg { display: block; max-width: 100%; height: auto; color: var(--contrast-high); }
+.footer__logo .logo-svg { width: 100%; }

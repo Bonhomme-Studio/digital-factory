@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Bloc : paragraph  (Figma › Contenus › paragraph — node 5:2524)
+   data-style : "left"        → colonne dans la moitié gauche (offset = taille)
+                "center-left" → colonne centrée, texte ferré à gauche
+                "center"      → colonne centrée, texte centré
+   data-size  : "s" | "m" | "l" → marges latérales (container-size)
+   Options : titre, notes, CTA — supprimer l'élément HTML
+   ========================================================================== */
+.paragraph {
+  --container: var(--container-s);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-s);
+  padding: var(--space-xxl) var(--container) 0;
+  background: var(--surface);
+  color: var(--contrast-high);
+  overflow-wrap: break-word;
+}
+.paragraph[data-size="m"] { --container: var(--container-m); }
+.paragraph[data-size="l"] { --container: var(--container-l); }
+
+.paragraph__heading,
+.paragraph__text,
+.paragraph__notes { width: 100%; }
+
+/* Notes */
+.paragraph__notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxxxs);
+}
+.paragraph__notes ol { margin: 0; padding: 0; list-style: none; }
+.paragraph__note-ref { color: var(--accent); }
+a.paragraph__note-ref { text-decoration: underline; text-underline-position: from-font; }
+
+/* Centré */
+.paragraph[data-style="center"] { align-items: center; text-align: center; }
+
+@media (min-width: 1024px) {
+  .paragraph[data-style="left"] { padding-right: var(--grid-12-col); }
+}

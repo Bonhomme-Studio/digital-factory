@@ -1,0 +1,7 @@
+/* test-1 — surcharges issues des composants retouchés dans la Library du fichier client */
+
+/* Styles de titre : Newsreader Light (maître : Regular/Medium) */
+.t-title-xl, .t-title-l, .t-title-m, .t-title-s, .t-title-xs { font-weight: 300; }
+
+/* CTA : marges latérales spacing/elements/s, rayon spacing/elements/m (pilule) */
+.cta { padding: var(--space-xxs) var(--space-s); border-radius: var(--space-m); }

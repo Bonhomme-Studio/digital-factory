@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Bloc : comparison  (Figma › Grid, listes, sliders › comparison — node 121:21648)
+   Offres comparées : nom + tag, description, prix, liste d'atouts, CTA.
+   data-size : "s" | "m" | "l" | "xl"
+   Mobile : défilement horizontal (cartes de 250px).
+   Size S : défilement conservé jusqu'à 1439px (même règle que bloc-infos / testimonials).
+   ========================================================================== */
+.comparison {
+  --container: var(--container-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  background: var(--surface);
+  color: var(--contrast-high);
+}
+.comparison[data-size="s"]  { --container: var(--container-s); }
+.comparison[data-size="l"]  { --container: var(--container-l); }
+.comparison[data-size="xl"] { --container: var(--container-xl); }
+
+.comparison__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-xxl) var(--container-s) 0;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+.comparison__title { display: flex; flex-direction: column; }
+
+.comparison__cards {
+  display: flex;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0 var(--container-s);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--container-s);
+  scrollbar-width: none;
+}
+.comparison__cards::-webkit-scrollbar { display: none; }
+
+/* Carte offre (Molécules › Cards › Comparison) */
+.card-offer {
+  flex: 0 0 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-l);
+  padding: var(--space-s);
+  background: var(--contrast-low);
+  color: var(--contrast-high);
+  scroll-snap-align: start;
+  overflow-wrap: break-word;
+}
+.card-offer__body { display: flex; flex-direction: column; gap: var(--space-m); }
+.card-offer__head > * { padding-block: var(--space-xxxs); }
+.card-offer__name {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-xxxs);
+}
+.tag {
+  flex: none;
+  padding: 2px 4px;
+  border-radius: var(--space-xxxxs);
+  background: var(--accent);
+  color: var(--color-aa-white);
+}
+.card-offer__features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--contrast-medium);
+}
+.card-offer__features li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxxs);
+  padding-block: var(--space-xxxs);
+  border-bottom: 1px solid var(--contrast-medium);
+}
+.card-offer__features svg { flex: none; width: 12px; height: 12px; }
+.card-offer .cta { width: 100%; }
+
+@media (min-width: 1024px) {
+  .comparison__header { padding-inline: var(--grid-8-col); }
+  .comparison__cards { padding-inline: var(--container); overflow: visible; }
+  .card-offer { flex: 1 1 0; min-width: 0; }
+}
+
+@media (min-width: 1024px) and (max-width: 1439.98px) {
+  .comparison[data-size="s"] .comparison__cards { overflow-x: auto; scroll-padding-inline: var(--container); }
+  .comparison[data-size="s"] .card-offer { flex: 0 0 250px; }
+}

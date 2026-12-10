@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Bloc : logos  (Figma › Grid, listes, sliders › Logos — node 9:2829)
+   data-columns : "6" | "8" | "carousel"
+   data-size    : "s" | "m" | "l"
+   Mobile : grille de 2 colonnes (carrousel : 3 logos visibles).
+   ========================================================================== */
+.logos {
+  --container: var(--container-m);
+  --per-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  background: var(--surface);
+  color: var(--contrast-high);
+}
+.logos[data-size="s"] { --container: var(--container-s); }
+.logos[data-size="l"] { --container: var(--container-l); }
+
+.logos__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-xxl) var(--container-s) 0;
+  overflow-wrap: break-word;
+}
+
+.logos__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--per-row), minmax(0, 1fr));
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0 var(--container);
+  list-style: none;
+}
+.logos__item { aspect-ratio: 1; display: grid; place-items: center; }
+.logos__item img { width: 100%; height: 100%; object-fit: contain; }
+
+/* Carrousel */
+.logos__carousel { position: relative; padding-inline: var(--container); }
+.logos__track {
+  --per-row: 3;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--per-row) - 1) * var(--space-s)) / var(--per-row));
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+.logos__track::-webkit-scrollbar { display: none; }
+.logos__track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.logos__track > .logos__item { scroll-snap-align: start; }
+.logos__track img { pointer-events: none; }
+.logos__arrows {
+  position: absolute;
+  inset: 50% 0 auto 0;
+  display: flex;
+  justify-content: space-between;
+  padding-inline: max(4px, calc(var(--container) - 40px));
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.logos__arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--color-aa-bright);
+  color: var(--color-aa-black);
+  opacity: .7;
+  pointer-events: auto;
+}
+.logos__arrow:hover { opacity: 1; }
+.logos__arrow svg { width: 19px; height: 19px; }
+.logos__dots { display: flex; justify-content: center; padding: var(--space-xs); }
+.logos__dot { display: grid; place-items: center; width: 14px; height: 16px; }
+.logos__dot::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--contrast-low); opacity: .7; }
+.logos__dot[aria-current="true"]::before { width: 11.2px; height: 11.2px; border-radius: 5.6px; background: var(--accent); }
+
+@media (min-width: 1024px) {
+  .logos__header { align-items: center; text-align: center; }
+  .logos[data-columns="6"] { --per-row: 6; }
+  .logos[data-columns="8"] { --per-row: 8; }
+  .logos__track { --per-row: 8; }
+}

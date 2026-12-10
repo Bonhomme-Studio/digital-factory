@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Bloc : newsletter  (Figma › Contenus › newsletter — node 9:2624)
+   data-size : "s" | "m" | "l"
+   Le formulaire n'est relié à aucun service : brancher l'attribut action
+   (Brevo, Mailchimp…) au moment du projet.
+   ========================================================================== */
+.newsletter {
+  --container: var(--container-s);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  background: var(--surface);
+  color: var(--contrast-high);
+}
+.newsletter[data-size="m"] { --container: var(--container-m); }
+.newsletter[data-size="l"] { --container: var(--container-l); }
+
+.newsletter__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-xxl) var(--container) 0;
+  overflow-wrap: break-word;
+}
+
+.newsletter__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxxxs);
+  padding-inline: var(--container);
+}
+.newsletter__input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-xxs) var(--space-xs);
+  border: 1px solid var(--contrast-medium);
+  border-radius: var(--space-xxxxs);
+  background: var(--surface);
+  color: var(--contrast-high);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-s);
+  line-height: 1.4;
+}
+.newsletter__input::placeholder { color: var(--contrast-medium); }
+.newsletter__input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.newsletter__form .cta { width: 100%; border: 0; cursor: pointer; }
+
+@media (min-width: 1024px) {
+  .newsletter { gap: var(--space-l); }
+  .newsletter__header { align-items: center; text-align: center; }
+
+  .newsletter__form { flex-direction: row; gap: 0; }
+  .newsletter__input {
+    flex: 1;
+    border-color: var(--contrast-low);
+    border-radius: 0;
+    font-size: var(--font-size-xs);
+  }
+  .newsletter__form .cta {
+    width: auto;
+    border-radius: 0 var(--space-xxxxs) var(--space-xxxxs) 0;
+  }
+}
+
+/* Largeur max du champ : 16 colonnes dès 1280px, 12 colonnes dès 1400px
+   (marges mini de 4 puis 6 colonnes de chaque côté) */
+@media (min-width: 1280px) {
+  .newsletter__form { padding-inline: max(var(--container), var(--grid-4-col)); }
+}
+@media (min-width: 1400px) {
+  .newsletter__form { padding-inline: max(var(--container), var(--grid-6-col)); }
+}

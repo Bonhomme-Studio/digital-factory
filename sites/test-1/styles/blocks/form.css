@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Bloc : form  (Figma › Tools › form — node 26:4438)
+   data-style : "contact" | "contact-2" | "contact-3"
+   data-size  : "s" | "m"
+   Le formulaire n'est relié à aucun service : brancher l'attribut action
+   (Formspree, Brevo, back-office…) au moment du projet.
+   ========================================================================== */
+.form-block {
+  --container: var(--container-s);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxl);
+  background: var(--surface);
+  color: var(--contrast-high);
+}
+.form-block[data-size="m"] { --container: var(--container-m); }
+
+.form-block__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-xxl) var(--container-s) 0;
+  overflow-wrap: break-word;
+}
+.form-block__title { display: flex; flex-direction: column; gap: var(--space-xxxs); }
+
+.form-block__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-demi-col);
+  margin: 0;
+  padding-inline: var(--container);
+}
+.form-block__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--grid-demi-col) var(--space-s);
+}
+.form-block__form > .cta { align-self: flex-start; border: 0; cursor: pointer; }
+.form-block__notice[hidden] { display: none; }
+
+@media (min-width: 1024px) {
+  .form-block__header { align-items: center; text-align: center; }
+  .form-block__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Bloc : plp  (Figma › Grid, listes, sliders › plp — node 5:1450)
+   Liste de cartes (expertises, actualités…) avec bouton filtre.
+   data-size : "s" | "m" | "l" | "xl"
+   Grille : 1 colonne en mobile, 3 colonnes à partir de 1024px.
+   ========================================================================== */
+.plp {
+  --container: var(--container-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  background: var(--surface);
+  color: var(--contrast-high);
+}
+.plp[data-size="s"]  { --container: var(--container-s); }
+.plp[data-size="l"]  { --container: var(--container-l); }
+.plp[data-size="xl"] { --container: var(--container-xl); }
+
+.plp__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-xxs);
+  padding: var(--space-xxl) var(--container) 0;
+}
+
+/* Bouton filtre (Atomes › filter) */
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xxxs);
+  padding: var(--space-xxxs) var(--space-xs);
+  border-radius: var(--space-xxxxs);
+  background: var(--contrast-low);
+  color: var(--contrast-high);
+}
+.filter svg { width: 8px; height: 8px; }
+.filter:hover { background: var(--color-aa-bright); }
+
+.plp__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-l) var(--space-s);
+  margin: 0;
+  padding: 0 var(--container);
+  list-style: none;
+}
+
+/* Carte « case / expertise » (Molécules › Cards) */
+.card-case {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  border-radius: 2px;
+  overflow-wrap: break-word;
+}
+.card-case__image {
+  aspect-ratio: 909 / 400;
+  overflow: hidden;
+  background: #e0e0e0;
+}
+.card-case__image img { width: 100%; height: 100%; object-fit: cover; }
+.card-case__text { display: flex; flex-direction: column; gap: var(--space-xxs); }
+.card-case__date { color: var(--contrast-medium); }
+.card-case .link { align-self: flex-start; }
+
+@media (min-width: 1024px) {
+  .plp__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Size S : on garde la grille mobile (1 colonne) jusqu'à 1279px,
+   3 colonnes seulement à partir de 1280px. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .plp[data-size="s"] .plp__grid { grid-template-columns: 1fr; }
+}
