@@ -28,7 +28,9 @@ Lecture économe : structure de toutes les planches en un appel (~1 Ko/page), pu
 3. `factory/figma/extract-variables.js` → `projects/<slug>/variables.json` ; `node factory/tokens.mjs diff …` ;
    signaler variables supprimées/renommées ; `node factory/tokens.mjs contrast …` et signaler les contrastes insuffisants.
 4. Fichier Figma : page « Library » + page « 01 - DA » avec les planches du site, nommées
-   « NN - Nom - Desktop 1920 / Desktop 1440 / Mobile 375 » (numéro = ordre, 01 = accueil).
+   « NN - Nom - Desktop 1920 / Desktop 1440 / Mobile 375 » (numéro = ordre, 01 = accueil). Multilingue : code langue
+   en majuscules dans le nom (« 01 - Homepage - EN - Desktop 1920 ») ; sans code = langue par défaut ; aucun code = site monolingue.
+   Recopier `n` et `lang` de la structure dans chaque fichier de page (nom : NN-<nom>[-<lang>].json).
    `factory/figma/list-pages.js` → id de la page DA ; `factory/figma/extract-structure.js` sur cette page (un appel)
    → pages, ordre, id des planches.
 5. Composants retouchés : `node factory/components.mjs keys <slug>` → KEYS ; `factory/figma/fingerprint-components.js`

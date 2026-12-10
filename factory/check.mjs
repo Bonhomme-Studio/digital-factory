@@ -65,7 +65,7 @@ for (const f of files) {
   const blocks = (p.blocks || []).map(b => Array.isArray(b)
     ? (b[1].startsWith('!') ? { id: b[0], skipped: true, name: b[1].slice(1), type: b[2] } : { id: b[0], set: b[1], variant: parseVariant(b[2]) })
     : b);
-  const key = slugify(p.page);
+  const key = slugify(p.page) + '|' + (p.lang || '');
   if (names.has(key)) add('⚠️', `même nom que la page « ${names.get(key)} » : renommer l'une des deux planches`);
   names.set(key, p.page);
   if (!blocks.length) add('❌', 'planche vide ou introuvable');

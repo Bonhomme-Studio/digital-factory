@@ -174,19 +174,39 @@ report.push('## Polices', '', ...fontReport, '');
 
 // 2. Pages du site ------------------------------------------------------------------
 // Page « 404 » (planche nommée 404, dessinée par l'équipe) → 404.html, jamais indexée.
-const firstReal = pages.findIndex(p => slugify(p.page) !== '404');
-const sitePages = pages.map((p, i) => slugify(p.page) === '404' ? { ...p, file: '404.html', is404: true }
-  : { ...p, file: i === firstReal ? 'index.html' : `${slugify(p.page)}.html` });
+// Multilingue : langue de chaque page (planche sans code langue = langue par défaut du projet).
+// Langue par défaut à la racine, autres langues dans un sous-dossier (en/, de/…).
+const DEFAULT_LANG = (project.lang || 'fr').toLowerCase();
+const LANGS = [...new Set(pages.map(p => (p.lang || DEFAULT_LANG).toLowerCase()))];
+const MULTI = LANGS.length > 1;
+const firstOf = {};
+const sitePages = pages.map(p => {
+  const lang = (p.lang || DEFAULT_LANG).toLowerCase();
+  const dir = lang === DEFAULT_LANG ? '' : `${lang}/`;
+  if (slugify(p.page) === '404') return { ...p, lang, file: `${dir}404.html`, is404: true };
+  const isFirst = !(lang in firstOf);
+  if (isFirst) firstOf[lang] = true;
+  return { ...p, lang, file: dir + (isFirst ? 'index.html' : `${slugify(p.page)}.html`) };
+});
+// Correspondances entre langues : même numéro de planche, sinon même rang dans la langue
+const counterpart = (page, lang) => {
+  const same = sitePages.filter(q => q.lang === lang && !q.is404);
+  if (page.n != null) { const m = same.find(q => q.n === page.n); if (m) return m; }
+  const idx = sitePages.filter(q => q.lang === page.lang && !q.is404).indexOf(page);
+  return same[idx] || null;
+};
 const seoCtx = loadSeo(PROJ, OUT, project);
 const STARTER = fs.existsSync(path.join(ROOT, 'VERSION')) ? fs.readFileSync(path.join(ROOT, 'VERSION'), 'utf8').trim() : '?';
 report.splice(3, 0, `Starter : version ${STARTER}`, '');
 const seoEntries = [];
 // Mesure d'audience : Google Analytics (project.json "analytics": { "ga4": "G-XXXX" }) → bandeau de cookies
 const ga = project.analytics && project.analytics.ga4 ? String(project.analytics.ga4).trim() : null;
-const privacyPage = (sitePages.find(p => /mentions|confidentialit|privacy|legal|donnees|cookies/i.test(slugify(p.page))) || {}).file || null;
+const privacyOf = lang => (sitePages.find(p => p.lang === lang && /mentions|confidentialit|privacy|legal|donnees|cookies/i.test(slugify(p.page))) || {}).file || null;
+const privacyPage = privacyOf(DEFAULT_LANG);
 const formsFound = [];
 let missingAlt = 0;
 const pageByName = new Map(sitePages.map(p => [slugify(p.page), p.file]));
+const pagesByLang = lang => new Map(sitePages.filter(p => p.lang === lang).map(p => [slugify(p.page), p.file]));
 
 // 3. Remplissage des blocs dans Chrome ----------------------------------------------
 const chromium = await getChromium();
@@ -372,7 +392,7 @@ for (const page of sitePages) {
     const hide = Object.entries(cfg.hide || {}).filter(([k]) => block.booleans && block.booleans[k] === false).map(([, v]) => v);
     await tab.goto(pathToFileURL(path.join(ROOT, 'blocks', cfg.file)).href);
     await tab.evaluate(() => document.fonts.ready);
-    const res = await tab.evaluate(fillInPage, { comp: info.comp, want: wanted(block, cfg), block, hide, repeat: cfg.repeat || [], imgMap, pageFiles: Object.fromEntries(pageByName) });
+    const res = await tab.evaluate(fillInPage, { comp: info.comp, want: wanted(block, cfg), block, hide, repeat: cfg.repeat || [], imgMap, pageFiles: Object.fromEntries(pagesByLang(page.lang)) });
     if (res.error) { report.push(`- ❌ ${block.set} : ${res.error}`); continue; }
     info.css.forEach(c => css.add(c)); info.js.forEach(j => js.add(j)); info.inline.forEach(s => inline.add(s));
     parts.push({ key, html: res.html });
@@ -385,9 +405,9 @@ for (const page of sitePages) {
   let body = parts.map(p => p.html).join('\n<!--df-block-->\n')
     .replace(/(src|href)="\.\.\//g, '$1="')
     .replace(/<a ([^>]*?)href="#"([^>]*)>([\s\S]*?)<\/a>/g, (m, a, b, inner) => {
-      if (/data-element="logo"/.test(a + b)) return `<a ${a}href="index.html"${b}>${inner}</a>`;
+      if (/data-element="logo"/.test(a + b)) return `<a ${a}href="${page.lang === DEFAULT_LANG ? '' : page.lang + '/'}index.html"${b}>${inner}</a>`;
       const label = slugify(inner.replace(/<[^>]+>/g, ''));
-      const target = pageByName.get(label) || (label === 'accueil' || label === 'home' ? 'index.html' : null);
+      const target = pagesByLang(page.lang).get(label) || (label === 'accueil' || label === 'home' ? (page.lang === DEFAULT_LANG ? 'index.html' : `${page.lang}/index.html`) : null);
       return target ? `<a ${a}href="${target}"${b}>${inner}</a>` : m;
     });
   // Accessibilité : <main> autour des blocs de contenu, lien d'évitement, hiérarchie de titres
@@ -400,7 +420,7 @@ for (const page of sitePages) {
       chunks[endM - 1] = chunks[endM - 1] + '\n</main>';
       body = chunks.join('\n\n');
     } else body = chunks.join('\n\n');
-    body = `<a class="skip-link" href="#contenu">${(project.lang || 'fr') === 'fr' ? 'Aller au contenu' : 'Skip to content'}</a>\n` + body;
+    body = `<a class="skip-link" href="#contenu">${page.lang === 'fr' ? 'Aller au contenu' : 'Skip to content'}</a>\n` + body;
     const mainHtml = body.slice(body.indexOf('<main'), body.indexOf('</main>'));
     const h1s = (mainHtml.match(/<h1\b/g) || []).length;
     if (h1s === 0) {
@@ -423,12 +443,25 @@ for (const page of sitePages) {
   }
   const pageForms = parts.filter(p => p.key === 'form' || p.key === 'newsletter').map(p => p.key);
   if (pageForms.length) formsFound.push(`${page.page} (${[...new Set(pageForms)].join(', ')})`);
+  // Multilingue : sélecteur de langue (pied de page, liste des liens légaux) et balises hreflang
+  let hreflang = '';
+  if (MULTI && !page.is404) {
+    const alts = LANGS.map(l => [l, counterpart(page, l)]).filter(([, q]) => q);
+    const abs = f => (seoCtx.base ? seoCtx.base + f.replace(/(^|\/)index\.html$/, '$1') : f);
+    hreflang = alts.map(([l, q]) => `  <link rel="alternate" hreflang="${l}" href="${abs(q.file)}">`).join('\n')
+      + `\n  <link rel="alternate" hreflang="x-default" href="${abs((counterpart(page, DEFAULT_LANG) || page).file)}">`;
+    const sw = `<li class="lang-switch">${alts.map(([l, q]) => l === page.lang
+      ? `<span aria-current="true" lang="${l}">${l.toUpperCase()}</span>`
+      : `<a href="${q.file}" hreflang="${l}" lang="${l}">${l.toUpperCase()}</a>`).join(' / ')}</li>`;
+    const legal = body.match(/(<nav[^>]*data-element="legal"[^>]*>[\s\S]*?)(<\/ul>)/);
+    body = legal ? body.replace(legal[0], legal[1] + sw + legal[2]) : body.replace(/<\/footer>/, `<ul class="lang-switch-list">${sw}</ul></footer>`);
+  }
   const meta = pageMeta(seoCtx, project, page, parts);
   const firstImage = (body.match(/<img[^>]*src="(assets\/img\/[^"]+)"/) || [])[1] || null;
   seoEntries.push({ page, meta });
   report.push(`- SEO : « ${meta.title} »${meta.generated ? ' (title/description par défaut : compléter seo.json)' : ''}`);
   const html = `<!doctype html>
-<html lang="${project.lang || 'fr'}"${ga ? ` data-ga="${ga}"${privacyPage ? ` data-privacy="${privacyPage}"` : ''}` : ''}>
+<html lang="${page.lang}"${ga ? ` data-ga="${ga}"${privacyOf(page.lang) ? ` data-privacy="${privacyOf(page.lang)}"` : ''}` : ''}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -437,7 +470,8 @@ ${headTags(seoCtx, project, page, meta, firstImage)}
 ${preload.map(f => `  <link rel="preload" href="assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
   <link rel="stylesheet" href="styles/fonts.css">
 ${[...css].map(c => `  <link rel="stylesheet" href="${c}">`).join('\n')}${hasOverrides ? '\n  <link rel="stylesheet" href="styles/project.css">' : ''}
-  ${jsonLd(seoCtx, project, page, sitePages, body, meta)}
+${hreflang}
+  ${jsonLd(seoCtx, project, page, sitePages.filter(q => q.lang === page.lang), body, meta)}
 </head>
 <body>
 ${body}
@@ -446,7 +480,13 @@ ${[...inline].map(s => `  <script>${s}</script>`).join('\n')}
 </body>
 </html>
 `;
-  fs.writeFileSync(path.join(OUT, page.file), html);
+  const depth = page.file.split('/').length - 1;
+  const out = depth ? html.replace(/(\s(?:href|src|srcset|content)=")([^"]*)"/g, (m, a, v) => {
+    if (/^\s*$/.test(v) || /^(https?:|mailto:|tel:|#|data:|\/|\.\.\/)/.test(v) || (a.includes('content') && !/^(assets|styles|scripts)\//.test(v))) return m;
+    return a + v.split(/,\s*/).map(part => '../'.repeat(depth) + part).join(', ') + '"';
+  }) : html;
+  fs.mkdirSync(path.dirname(path.join(OUT, page.file)), { recursive: true });
+  fs.writeFileSync(path.join(OUT, page.file), out);
   report.push('');
 }
 // Audit d'accessibilité automatique (axe-core) sur chaque page générée

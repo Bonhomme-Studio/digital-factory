@@ -8,9 +8,12 @@
 // largeur et du support (« 01 - Homepage - Desktop 1920 », « 01 - Homepage - Mobile 375 »
 // → « Homepage ») ; la plus large est lue. Ordre des pages = numéro en tête du nom (« 01 - »),
 // sinon position sur le canevas (de gauche à droite, puis de haut en bas).
+// Multilingue : code langue en majuscules dans le nom (« 01 - Homepage - EN - Desktop 1920 »).
+// Sans code langue, la planche est dans la langue par défaut du site ; aucune planche avec
+// code langue = site monolingue. Les versions d'une même page partagent le même numéro.
 //
 // Ne lit que la liste des blocs (composant, variante, éléments masqués), sans les contenus.
-// Format : { pages: [{ page, frame: { id, w }, frames: [ids], blocks: [[id, composant, "prop=val, …", [masqués]]] }] }
+// Format : { pages: [{ page, n, lang, frame: { id, w }, frames: [ids], blocks: [[id, composant, "prop=val, …", [masqués]]] }] }
 // Enregistrer chaque page dans projects/<slug>/pages/NN-<nom>.json (01 = accueil).
 const PAGE_ID = '__PAGE_ID__';
 
@@ -27,15 +30,20 @@ for (const n of page.children) {
 const clean = s => s.replace(/[\s\-–—_/|·:]*\(?\b(1920|1440|1280|1024|768|390|375|360|desktop|tablet|mobile)\b\)?[\s\-–—_/|·:]*/gi, ' ').trim();
 const groups = new Map();
 for (const b of boards) {
-  let name = clean(b.f.name).replace(/[\s\-–—_/|·:]+$/, '').trim();
+  let name = b.f.name;
+  const lm = name.match(/(?:^|[\s\-–—_/|·:])(FR|EN|DE|IT|ES|PT|NL|ZH|JA|KO|AR|RU)(?=$|[\s\-–—_/|·:])/);
+  const lang = lm ? lm[1].toLowerCase() : null;
+  if (lm) name = name.replace(lm[0], ' ');
+  name = clean(name).replace(/[\s\-–—_/|·:]+$/, '').replace(/\s*[\-–—]\s*[\-–—]\s*/g, ' - ').trim();
   const num = (name.match(/^(\d+)\s*[-–—.)_]\s*/) || [])[1];
   if (num) name = name.replace(/^\d+\s*[-–—.)_]\s*/, '').trim();
-  const key = name || b.group || b.f.name;
-  if (!groups.has(key)) groups.set(key, { frames: [], num: num ? +num : null });
+  const key = (name || b.group || b.f.name) + '|' + (lang || '');
+  if (!groups.has(key)) groups.set(key, { frames: [], num: num ? +num : null, lang });
   groups.get(key).frames.push(b.f);
 }
 const pages = [];
-for (const [name, { frames, num }] of groups) {
+for (const [key, { frames, num, lang }] of groups) {
+  const name = key.split('|')[0];
   frames.sort((a, b) => b.width - a.width);
   const frame = frames[0];
   const blocks = [];
@@ -48,8 +56,10 @@ for (const [name, { frames, num }] of groups) {
     blocks.push([n.id, inSet ? main.parent.name : (main ? main.name : n.name), inSet ? main.name : '', hidden]);
   }
   const ax = frame.absoluteTransform[0][2], ay = frame.absoluteTransform[1][2];
-  pages.push({ page: name, frame: { id: frame.id, w: Math.round(frame.width) }, frames: frames.map(f => f.id), blocks, _n: num, _x: ax, _y: ay });
+  pages.push({ page: name, n: num, ...(lang ? { lang } : {}), frame: { id: frame.id, w: Math.round(frame.width) }, frames: frames.map(f => f.id), blocks, _n: num, _x: ax, _y: ay });
 }
 pages.sort((a, b) => (a._n != null && b._n != null ? a._n - b._n : Math.abs(a._x - b._x) > 200 ? a._x - b._x : a._y - b._y));
 pages.forEach(p => { delete p._n; delete p._x; delete p._y; });
+// Langues regroupées : d'abord la langue par défaut (sans code), puis chaque langue dans l'ordre des pages
+pages.sort((a, b) => (a.lang || '').localeCompare(b.lang || '') || 0);
 return { pages };

@@ -31,8 +31,8 @@ export function loadSeo(PROJ, OUT, project) {
 
 // Textes de page : title, description
 export function pageMeta(ctx, project, page, bodyParts) {
-  const own = ctx.seo.pages[page.page] || {};
-  const isHome = page.file === 'index.html';
+  const own = ctx.seo.pages[`${page.page}@${page.lang}`] || ctx.seo.pages[page.page] || {};
+  const isHome = /(^|\/)index\.html$/.test(page.file);
   const title = own.title || (isHome ? project.name : `${page.page} — ${project.name}`);
   let description = own.description;
   if (!description) {
@@ -47,16 +47,16 @@ export function pageMeta(ctx, project, page, bodyParts) {
 
 // Données structurées JSON-LD
 export function jsonLd(ctx, project, page, sitePages, bodyHtml, meta) {
-  const url = f => (ctx.base ? ctx.base + (f === 'index.html' ? '' : f) : f);
+  const url = f => (ctx.base ? ctx.base + f.replace(/(^|\/)index\.html$/, '$1') : f);
   const graph = [];
   const orgId = (ctx.base || '') + '#organization';
-  graph.push({ '@type': 'WebSite', '@id': (ctx.base || '') + '#website', name: project.name, url: ctx.base || undefined, inLanguage: project.lang || 'fr', publisher: { '@id': orgId } });
+  graph.push({ '@type': 'WebSite', '@id': (ctx.base || '') + '#website', name: project.name, url: ctx.base || undefined, inLanguage: page.lang || project.lang || 'fr', publisher: { '@id': orgId } });
   graph.push({ '@type': 'Organization', ...(project.organization || {}), '@id': orgId, name: (project.organization && project.organization.name) || project.name, url: ctx.base || undefined,
     logo: ctx.favicon && ctx.base ? ctx.base + ctx.favicon : undefined });
   graph.push({ '@type': 'WebPage', '@id': url(page.file) + '#webpage', url: ctx.base ? url(page.file) : undefined, name: meta.title, description: meta.description || undefined, isPartOf: { '@id': (ctx.base || '') + '#website' } });
-  if (page.file !== 'index.html') {
+  if (!/(^|\/)index\.html$/.test(page.file)) {
     graph.push({ '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: sitePages[0].page, item: ctx.base ? url('index.html') : undefined },
+      { '@type': 'ListItem', position: 1, name: sitePages[0].page, item: ctx.base ? url(sitePages[0].file) : undefined },
       { '@type': 'ListItem', position: 2, name: page.page, item: ctx.base ? url(page.file) : undefined },
     ] });
   }
@@ -70,7 +70,7 @@ export function jsonLd(ctx, project, page, sitePages, bodyHtml, meta) {
 
 // Balises de tête
 export function headTags(ctx, project, page, meta, firstImage) {
-  const url = f => (ctx.base ? ctx.base + (f === 'index.html' ? '' : f) : null);
+  const url = f => (ctx.base ? ctx.base + f.replace(/(^|\/)index\.html$/, '$1') : null);
   const img = ctx.share ? `assets/${ctx.share}` : firstImage;
   const abs = p => (p && ctx.base ? ctx.base + p : p);
   const t = [];
@@ -79,7 +79,7 @@ export function headTags(ctx, project, page, meta, firstImage) {
   t.push(`<meta name="robots" content="${ctx.indexable && !page.is404 ? 'index, follow' : 'noindex, nofollow'}">`);
   if (url(page.file) && !page.is404) t.push(`<link rel="canonical" href="${url(page.file)}">`);
   t.push(`<meta property="og:type" content="website">`, `<meta property="og:site_name" content="${esc(project.name)}">`,
-    `<meta property="og:title" content="${esc(meta.title)}">`, `<meta property="og:locale" content="${(project.lang || 'fr') === 'fr' ? 'fr_FR' : project.lang}">`);
+    `<meta property="og:title" content="${esc(meta.title)}">`, `<meta property="og:locale" content="${({ fr: 'fr_FR', en: 'en_GB', de: 'de_DE', it: 'it_IT', es: 'es_ES' })[page.lang || project.lang || 'fr'] || page.lang}">`);
   if (meta.description) t.push(`<meta property="og:description" content="${esc(meta.description)}">`);
   if (url(page.file)) t.push(`<meta property="og:url" content="${url(page.file)}">`);
   if (img) t.push(`<meta property="og:image" content="${abs(img)}">`, `<meta name="twitter:card" content="summary_large_image">`);
@@ -90,7 +90,7 @@ export function headTags(ctx, project, page, meta, firstImage) {
 // Fichiers du site : robots.txt, sitemap.xml, llms.txt
 export function siteFiles(ctx, project, OUT, entries) {
   const pages = entries.filter(e => !e.page.is404);
-  const url = f => (ctx.base ? ctx.base + (f === 'index.html' ? '' : f) : f);
+  const url = f => (ctx.base ? ctx.base + f.replace(/(^|\/)index\.html$/, '$1') : f);
   const robots = ctx.indexable
     ? `User-agent: *\nAllow: /\n${ctx.base ? `\nSitemap: ${ctx.base}sitemap.xml\n` : ''}`
     : `# Préproduction : indexation interdite (passer "indexable": true dans project.json à la mise en production)\nUser-agent: *\nDisallow: /\n`;
