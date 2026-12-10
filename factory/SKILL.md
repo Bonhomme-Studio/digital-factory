@@ -53,6 +53,13 @@ Mises à jour : ne relire que les planches modifiées (étape 7), rebuild, publi
 Polices : hébergées avec le site ; police sous licence → `projects/<slug>/fonts/`. Pages en `noindex` tant que
 `project.json` n'a pas `"indexable": true` (mise en production).
 
+## Avant chaque publication
+
+Poser à Emmanuel les questions de la section « Avant publication » du rapport, et attendre sa réponse :
+- formulaire présent → la mention RGPD sous le formulaire est-elle rédigée, et le traitement décrit dans les mentions légales ?
+- Google Analytics ? Si oui : demander l'identifiant G-XXXX, le poser dans `project.json` (`analytics.ga4`), rebuild
+  (bandeau de cookies ajouté automatiquement).
+
 ## Publication
 
 Commit `projects/<slug>` + `sites/<slug>` sur `main`, push. Pas de nouveau dépôt.

@@ -178,6 +178,10 @@ const sitePages = pages.map((p, i) => slugify(p.page) === '404' ? { ...p, file: 
   : { ...p, file: i === firstReal ? 'index.html' : `${slugify(p.page)}.html` });
 const seoCtx = loadSeo(PROJ, OUT, project);
 const seoEntries = [];
+// Mesure d'audience : Google Analytics (project.json "analytics": { "ga4": "G-XXXX" }) → bandeau de cookies
+const ga = project.analytics && project.analytics.ga4 ? String(project.analytics.ga4).trim() : null;
+const privacyPage = (sitePages.find(p => /mentions|confidentialit|privacy|legal|donnees|cookies/i.test(slugify(p.page))) || {}).file || null;
+const formsFound = [];
 let missingAlt = 0;
 const pageByName = new Map(sitePages.map(p => [slugify(p.page), p.file]));
 
@@ -389,12 +393,15 @@ for (const page of sitePages) {
   }
   let first = true;
   body = body.replace(/<img\b[^>]*>/g, t => { const out = pictureFor(t, first); if (out !== t) first = false; return out; });
+  if (ga) { css.add('styles/consent.css'); js.add('scripts/consent.js'); }
+  const pageForms = parts.filter(p => p.key === 'form' || p.key === 'newsletter').map(p => p.key);
+  if (pageForms.length) formsFound.push(`${page.page} (${[...new Set(pageForms)].join(', ')})`);
   const meta = pageMeta(seoCtx, project, page, parts);
   const firstImage = (body.match(/<img[^>]*src="(assets\/img\/[^"]+)"/) || [])[1] || null;
   seoEntries.push({ page, meta });
   report.push(`- SEO : « ${meta.title} »${meta.generated ? ' (title/description par défaut : compléter seo.json)' : ''}`);
   const html = `<!doctype html>
-<html lang="${project.lang || 'fr'}">
+<html lang="${project.lang || 'fr'}"${ga ? ` data-ga="${ga}"${privacyPage ? ` data-privacy="${privacyPage}"` : ''}` : ''}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -434,6 +441,13 @@ try {
 } catch (e) { report.push(`- audit d'accessibilité impossible : ${e.message}`); }
 await browser.close();
 siteFiles(seoCtx, project, OUT, seoEntries);
+report.push('## Avant publication — questions à poser', '',
+  formsFound.length
+    ? `- ❓ Formulaire(s) : ${formsFound.join(' ; ')}. La mention RGPD sous chaque formulaire est-elle rédigée (finalité, destinataire, durée de conservation, droits, lien vers la politique) et le traitement est-il décrit dans les mentions légales ?`
+    : '- Aucun formulaire.',
+  ga ? `- Google Analytics ${ga} : bandeau de cookies actif${privacyPage ? `, lien « En savoir plus » vers ${privacyPage}` : ' — ⚠️ aucune page de mentions/confidentialité trouvée pour le lien « En savoir plus »'}.`
+     : '- ❓ Le site doit-il utiliser Google Analytics ? Si oui : identifiant G-XXXX dans project.json ("analytics": { "ga4": "…" }) → bandeau de cookies ajouté automatiquement.',
+  '');
 report.push('## Référencement', '',
   `- robots.txt : ${seoCtx.indexable ? 'indexation ouverte' : 'préproduction, indexation interdite'}`,
   `- sitemap.xml : ${seoCtx.base ? 'généré' : 'non généré (renseigner "url" dans project.json)'}`,

@@ -123,6 +123,19 @@ le site est alors généré avec les contenus de remplissage du starter.
 - **Audit automatique** : chaque page générée passe l'audit axe-core (WCAG A/AA) ; le résultat figure dans le rapport.
 - **Textes alternatifs** : voir Référencement (`seo.json`).
 
+### Formulaires et cookies
+
+- **Avant chaque publication**, le rapport pose deux questions, que Claude soumet à Emmanuel :
+  1. si le site contient un formulaire (blocs form ou newsletter) : la mention RGPD sous le formulaire
+     est-elle rédigée (finalité, destinataire, durée de conservation, droits, lien vers la politique) et le
+     traitement est-il décrit dans les mentions légales ?
+  2. le site doit-il utiliser Google Analytics ?
+- **Google Analytics** : identifiant dans `project.json` (`"analytics": { "ga4": "G-XXXX" }`). Le build ajoute
+  alors le bandeau de cookies (`scripts/consent.js`, `styles/consent.css`) : rien n'est chargé avant le choix,
+  « Refuser » aussi simple qu'« Accepter », choix conservé 6 mois, bouton « Gérer les cookies » dans le pied de
+  page, lien « En savoir plus » vers la page de mentions ou de confidentialité. Sans identifiant : ni script ni bandeau.
+- La vidéo (YouTube, Vimeo) ne se charge qu'au clic et la carte utilise OpenStreetMap : pas de cookie tiers par défaut.
+
 ### Recette
 
 - Lire le rapport : chaque ⚠️ ou « non placé » est à traiter.

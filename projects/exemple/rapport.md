@@ -1,6 +1,6 @@
 # Rapport de génération — Exemple Digital Factory
 
-Généré le 2026-12-10 08:13
+Généré le 2026-12-10 08:17
 
 ## Polices
 
@@ -41,6 +41,11 @@ Généré le 2026-12-10 08:13
 - index.html : ✅ aucune erreur détectée
 
 - Contrastes des couleurs (tableau de variables) : ✅ conformes
+
+## Avant publication — questions à poser
+
+- Aucun formulaire.
+- ❓ Le site doit-il utiliser Google Analytics ? Si oui : identifiant G-XXXX dans project.json ("analytics": { "ga4": "…" }) → bandeau de cookies ajouté automatiquement.
 
 ## Référencement
 
