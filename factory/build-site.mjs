@@ -59,6 +59,7 @@ function expand(page) {
   for (const b of page.blocks || []) {
     if (b.texts) b.texts = b.texts.map(a => Array.isArray(a) ? (a.length > 5 ? { t: S[a[0]], x: a[1], y: a[2], w: a[3], h: a[4], d: S[a[5]] } : { t: S[a[0]], x: a[1], y: a[2], w: a[3], h: a[4] }) : a);
     if (b.images) b.images = b.images.map(a => Array.isArray(a) ? { hash: a[0], x: a[1], y: a[2], w: a[3], h: a[4] } : a);
+    if (b.links) b.links = b.links.map(a => Array.isArray(a) ? { x: a[0], y: a[1], w: a[2], h: a[3], to: a[4] } : a);
   }
   return page;
 }
@@ -206,7 +207,7 @@ function wanted(block, cfg) {
 }
 
 // Exécuté dans la page du gabarit.
-function fillInPage({ comp, want, block, hide, repeat, imgMap }) {
+function fillInPage({ comp, want, block, hide, repeat, imgMap, pageFiles }) {
   const norm = s => String(s || '').replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim();
   const log = [];
   // Variante
@@ -316,7 +317,25 @@ function fillInPage({ comp, want, block, hide, repeat, imgMap }) {
     if (file) { bestI.el.setAttribute('src', '../assets/img/' + file); bestI.el.removeAttribute('srcset'); bestI.el.setAttribute('data-vw', String(Math.max(5, Math.min(100, Math.round(bestI.b.w / window.innerWidth * 100))))); placed++; }
     else log.push(`image non téléchargée : ${fi.hash}`);
   }
-  for (const el of sec.querySelectorAll('[id]')) el.id = el.id; // ids conservés
+  // Liens Figma (prototype « Navigate to » ou lien sur un texte) → <a> le plus proche
+  const anchors = [...sec.querySelectorAll('a')].filter(visible).map(el => ({ el, b: box(el) }));
+  const slugN = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const usedA = new Set(); let linked = 0;
+  for (const l of (block.links || [])) {
+    let best = null, bd = Infinity;
+    for (const a of anchors) if (!usedA.has(a.el)) { const d = dist(l, a.b); if (d < bd) { bd = d; best = a; } }
+    if (!best || bd > 200) { log.push(`lien Figma sans bouton correspondant : ${l.to}`); continue; }
+    usedA.add(best.el);
+    if (l.to.startsWith('url:')) {
+      const u = l.to.slice(4); best.el.setAttribute('href', u);
+      if (/^https?:/.test(u)) { best.el.setAttribute('target', '_blank'); best.el.setAttribute('rel', 'noopener'); }
+    } else {
+      const f = pageFiles[slugN(l.to.slice(5))];
+      if (f) best.el.setAttribute('href', '../' + f); else log.push(`lien vers une planche inconnue : ${l.to.slice(5)}`);
+    }
+    linked++;
+  }
+  if (linked) log.push(`${linked} lien(s) posé(s) depuis Figma`);
   return { html: sec.outerHTML, log, changed, texts: F.length, placed, images: block.images.length, variant: got };
 }
 
@@ -351,7 +370,7 @@ for (const page of sitePages) {
     const hide = Object.entries(cfg.hide || {}).filter(([k]) => block.booleans && block.booleans[k] === false).map(([, v]) => v);
     await tab.goto(pathToFileURL(path.join(ROOT, 'blocks', cfg.file)).href);
     await tab.evaluate(() => document.fonts.ready);
-    const res = await tab.evaluate(fillInPage, { comp: info.comp, want: wanted(block, cfg), block, hide, repeat: cfg.repeat || [], imgMap });
+    const res = await tab.evaluate(fillInPage, { comp: info.comp, want: wanted(block, cfg), block, hide, repeat: cfg.repeat || [], imgMap, pageFiles: Object.fromEntries(pageByName) });
     if (res.error) { report.push(`- ❌ ${block.set} : ${res.error}`); continue; }
     info.css.forEach(c => css.add(c)); info.js.forEach(j => js.add(j)); info.inline.forEach(s => inline.add(s));
     parts.push({ key, html: res.html });
@@ -394,6 +413,12 @@ for (const page of sitePages) {
   let first = true;
   body = body.replace(/<img\b[^>]*>/g, t => { const out = pictureFor(t, first); if (out !== t) first = false; return out; });
   if (ga) { css.add('styles/consent.css'); js.add('scripts/consent.js'); }
+  // Formulaires : envoi vers le service de project.json ("forms": { "endpoint": "https://…" })
+  const endpoint = project.forms && project.forms.endpoint;
+  if (endpoint) {
+    body = body.replace(/<form\b([^>]*)\saction="#"([^>]*)>/g, (m, a, c) => `<form${a} action="${endpoint}"${c.replace(/\sdata-demo/, '')} data-endpoint>`)
+      .replace(/(<form\b[^>]*data-endpoint>)/g, '$1<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">');
+  }
   const pageForms = parts.filter(p => p.key === 'form' || p.key === 'newsletter').map(p => p.key);
   if (pageForms.length) formsFound.push(`${page.page} (${[...new Set(pageForms)].join(', ')})`);
   const meta = pageMeta(seoCtx, project, page, parts);
@@ -445,6 +470,7 @@ report.push('## Avant publication — questions à poser', '',
   formsFound.length
     ? `- ❓ Formulaire(s) : ${formsFound.join(' ; ')}. La mention RGPD sous chaque formulaire est-elle rédigée (finalité, destinataire, durée de conservation, droits, lien vers la politique) et le traitement est-il décrit dans les mentions légales ?`
     : '- Aucun formulaire.',
+  formsFound.length && !(project.forms && project.forms.endpoint) ? '- ⚠️ Les formulaires n\'envoient rien : renseigner "forms": { "endpoint": "…" } dans project.json (service d\'envoi, ex. Formspree, ou script du client).' : '',
   ga ? `- Google Analytics ${ga} : bandeau de cookies actif${privacyPage ? `, lien « En savoir plus » vers ${privacyPage}` : ' — ⚠️ aucune page de mentions/confidentialité trouvée pour le lien « En savoir plus »'}.`
      : '- ❓ Le site doit-il utiliser Google Analytics ? Si oui : identifiant G-XXXX dans project.json ("analytics": { "ga4": "…" }) → bandeau de cookies ajouté automatiquement.',
   '');

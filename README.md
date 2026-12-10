@@ -136,6 +136,19 @@ le site est alors généré avec les contenus de remplissage du starter.
   page, lien « En savoir plus » vers la page de mentions ou de confidentialité. Sans identifiant : ni script ni bandeau.
 - La vidéo (YouTube, Vimeo) ne se charge qu'au clic et la carte utilise OpenStreetMap : pas de cookie tiers par défaut.
 
+### Liens et envoi des formulaires
+
+- **Liens** : posés dans Figma, soit en prototype (interaction « On click → Navigate to » vers une planche, ou
+  « Open link » vers une URL), soit en lien sur un texte. L'extraction des contenus les relève ; le build les place
+  sur le bouton ou le lien le plus proche (planche → page du site, URL externe → nouvel onglet). Les entrées de menu
+  qui portent le nom d'une page y sont reliées automatiquement. Un lien sans correspondance figure dans le rapport ;
+  les boutons sans lien restent en `#`.
+- **Formulaires** : un site statique n'a pas de serveur ; l'envoi passe par un service tiers (Formspree,
+  Web3Forms…) ou par le script du client sur son hébergement. Adresse dans `project.json`
+  (`"forms": { "endpoint": "https://…" }`) : le build l'applique à tous les formulaires, avec un champ piège
+  anti-spam invisible (aucun cookie, pas de reCAPTCHA). Sans adresse, les formulaires n'envoient rien et le
+  rapport le signale avant publication.
+
 ### Recette
 
 - Lire le rapport : chaque ⚠️ ou « non placé » est à traiter.
@@ -157,6 +170,5 @@ l'organisation, compte Bonhomme-Studio relié) et domaine `www.figma.com` autori
 
 - Image mobile spécifique (cadrage différent sur la planche 375) : non gérée, même image recadrée en CSS.
 - Logos clients (vecteurs) : non extraits, à fournir en SVG dans `sites/<slug>/assets/`.
-- Liens des CTA : `#` par défaut, hors entrées de menu et fil d'Ariane portant le nom d'une page.
-- Fil d'Ariane du footer, vidéo (URL), carte (adresse), formulaires (destination) : à renseigner à la main.
+- Fil d'Ariane du footer, vidéo (URL), carte (adresse) : à renseigner à la main.
 - Header et footer sur mesure : à intégrer comme nouveaux blocs avant génération.

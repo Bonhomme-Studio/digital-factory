@@ -11,7 +11,9 @@
 //    composant maître (`d`) qui sert à les replacer dans le gabarit HTML.
 // Format compact (le retour use_figma est limité à 64 Ko) :
 //  strings = table des textes ; texte = [i_texte, x, y, w, h, i_origine?] ;
-//  image = [imageHash, x, y, w, h]. Coordonnées relatives au bloc.
+//  image = [imageHash, x, y, w, h] ; lien = [x, y, w, h, cible] avec cible « url:https://… » ou
+//  « page:Nom de la planche » (liens de prototype « Navigate to » ou liens posés sur un texte).
+//  Coordonnées relatives au bloc.
 const PAGE_ID = '__PAGE_ID__';
 const FRAME_ID = '__FRAME_ID__';
 
@@ -54,13 +56,33 @@ for (const inst of children) {
     if (v.type === 'BOOLEAN') booleans[k.split('#')[0]] = v.value;
   }
   const ib = inst.absoluteBoundingBox;
-  const texts = [], images = [];
+  const texts = [], images = [], links = [];
+  const clean = s => String(s).replace(/[\s\-–—_/|·:]*\(?\b(1920|1440|1280|1024|768|390|375|360|desktop|tablet|mobile)\b\)?[\s\-–—_/|·:]*/gi, ' ').trim();
+  const linkOf = async n => {
+    for (const r of (n.reactions || [])) {
+      for (const a of (r.actions || (r.action ? [r.action] : []))) {
+        if (!a) continue;
+        if (a.type === 'URL' && a.url) return 'url:' + a.url;
+        if (a.type === 'NODE' && a.navigation === 'NAVIGATE' && a.destinationId) {
+          const d = await figma.getNodeByIdAsync(a.destinationId);
+          if (d) { let sec = d.parent && d.parent.type === 'SECTION' ? d.parent.name : null; return 'page:' + (sec || clean(d.name) || d.name); }
+        }
+      }
+    }
+    if (n.type === 'TEXT' && n.hyperlink && n.hyperlink !== figma.mixed) {
+      if (n.hyperlink.type === 'URL') return 'url:' + n.hyperlink.value;
+      if (n.hyperlink.type === 'NODE') { const d = await figma.getNodeByIdAsync(n.hyperlink.value); if (d) return 'page:' + clean(d.name); }
+    }
+    return null;
+  };
   // Parcours parallèle instance / composant maître : même arborescence,
   // ce qui donne pour chaque texte son contenu d'origine (`d`).
-  const walk = (n, m) => {
+  const walk = async (n, m) => {
     if (n.visible === false) return;
     const b = n.absoluteBoundingBox;
     const box = b ? [r1(b.x - ib.x), r1(b.y - ib.y), r1(b.width), r1(b.height)] : [0, 0, 0, 0];
+    const lk = await linkOf(n);
+    if (lk) links.push([...box, lk]);
     if (n.type === 'TEXT') {
       // origine omise si identique au texte (allège l'export)
       const d = m && m.type === 'TEXT' ? m.characters : null;
@@ -71,14 +93,14 @@ for (const inst of children) {
       const f = n.fills.find(f => f.type === 'IMAGE' && f.visible !== false && f.imageHash);
       if (f) images.push([f.imageHash, ...box]);
     }
-    if ('children' in n) n.children.forEach((c, i) => walk(c, m && 'children' in m ? m.children[i] : null));
+    if ('children' in n) for (let i = 0; i < n.children.length; i++) await walk(n.children[i], m && 'children' in m ? m.children[i] : null);
   };
-  inst.children.forEach((c, i) => walk(c, main && main.children ? main.children[i] : null));
+  for (let i = 0; i < inst.children.length; i++) await walk(inst.children[i], main && main.children ? main.children[i] : null);
   const vis = a => a.sort((p, q) => (Math.abs(p[2] - q[2]) <= 4 ? p[1] - q[1] : p[2] - q[2]));
   blocks.push({
     id: inst.id, layer: inst.name, set: set ? set.name : (main ? main.name : inst.name),
     variant, booleans, w: r1(inst.width), h: r1(inst.height),
-    texts: vis(texts), images: vis(images),
+    texts: vis(texts), images: vis(images), ...(links.length ? { links } : {}),
   });
 }
 return { page: pageName, frame: { id: frame.id, name: frame.name, w: r1(frame.width), h: r1(frame.height) }, strings, blocks };
