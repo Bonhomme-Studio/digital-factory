@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Digital Factory — test de non-régression du starter.
 //
-//   node factory/test-blocks.mjs [référence]      (défaut : dernière version taguée, ex. v1.1.0)
+//   node factory/test-blocks.mjs [référence]      (défaut : dernière version du CHANGELOG)
 //
 // Rend les 27 pages de recette (blocks/*.html) à 1440 et 375 px, dans l'état actuel du dépôt et
 // dans la version de référence (extraite à part avec git worktree), puis compare pixel à pixel.
@@ -22,7 +22,9 @@ const THRESHOLD = 0.5; // % de pixels différents toléré
 const WIDTHS = [1440, 375];
 const sh = cmd => execSync(cmd, { cwd: ROOT, encoding: 'utf8' }).trim();
 
-const ref = process.argv[2] || sh('git tag --sort=-v:refname | head -1');
+// Référence par défaut : dernière version du CHANGELOG (« (commit xxxxxxx) »), sinon dernier tag.
+const fromLog = (fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8').match(/\(commit ([0-9a-f]{7,40})\)/) || [])[1];
+const ref = process.argv[2] || fromLog || sh('git tag --sort=-v:refname | head -1');
 if (!ref) { console.error('Aucune version taguée : préciser une référence (commit ou tag).'); process.exit(1); }
 const BASE = path.join(os.tmpdir(), `df-base-${ref.replace(/[^\w.-]/g, '_')}`);
 if (!fs.existsSync(BASE)) sh(`git worktree add --detach "${BASE}" ${ref}`);

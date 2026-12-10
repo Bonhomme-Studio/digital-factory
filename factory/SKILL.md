@@ -70,7 +70,7 @@ URL : `https://bonhomme-studio.github.io/digital-factory/sites/<slug>/` (vérifi
 ## Évolution du starter
 
 Toute modification de `blocks/`, `styles/` ou `scripts/` : `node factory/test-blocks.mjs` (écarts voulus seulement),
-mise à jour de `VERSION` et `CHANGELOG.md`, commit, `git tag -a vX.Y.Z -m …`, push avec `--tags`.
+mise à jour de `VERSION` et `CHANGELOG.md` (avec le commit de la version), commit, push.
 
 ## Règles
 
