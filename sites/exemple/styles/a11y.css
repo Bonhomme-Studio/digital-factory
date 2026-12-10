@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Bonhomify — accessibilité (chargé sur toutes les pages générées)
+   ========================================================================== */
+
+/* Lien d'évitement : visible uniquement au clavier */
+.skip-link {
+  position: absolute;
+  left: var(--space-xs, 16px);
+  top: -100px;
+  z-index: 1000;
+  padding: var(--space-xxs, 12px) var(--space-xs, 16px);
+  background: var(--cta-surface, #000);
+  color: var(--cta-foreground, #fff);
+  text-decoration: none;
+}
+.skip-link:focus { top: var(--space-xs, 16px); }
+
+/* Contour de focus par défaut pour tout élément interactif sans style dédié */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent, currentColor);
+  outline-offset: 2px;
+}
+
+/* Animations réduites pour qui les a coupées dans son système */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Texte réservé aux lecteurs d'écran */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}

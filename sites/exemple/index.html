@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="styles/fonts.css">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/a11y.css">
   <link rel="stylesheet" href="styles/atoms/cta.css">
   <link rel="stylesheet" href="styles/atoms/link.css">
   <link rel="stylesheet" href="styles/atoms/field.css">
@@ -32,6 +33,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"#website","name":"Exemple Digital Factory","inLanguage":"fr","publisher":{"@id":"#organization"}},{"@type":"Organization","@id":"#organization","name":"Exemple Digital Factory"},{"@type":"WebPage","@id":"index.html#webpage","name":"Exemple Digital Factory","description":"Curabitur nec ipsum sit amet tellus sagittis blandit. Nulla massa nibh, cursus a arcu et, viverra sodales ipsum. Duis id congue metus. In commodo lectus…","isPartOf":{"@id":"#website"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Lorem ipsum dolor sit amet ?","acceptedAnswer":{"@type":"Answer","text":"Vivamus tincidunt malesuada lorem eget sodales. Praesent sit amet risus augue. Aliquam gravida posuere lectus ut volutpat. Quisque sed tortor vel tortor tincidunt tristique id nec urna. Nunc tempus felis ante, eget commodo ex ullamcorper eu. Cras vel tincidunt urna. Aliquam tempor tincidunt augue, in iaculis neque consectetur et."}},{"@type":"Question","name":"Lorem ipsum dolor sit amet ?","acceptedAnswer":{"@type":"Answer","text":"Vivamus tincidunt malesuada lorem eget sodales. Praesent sit amet risus augue. Aliquam gravida posuere lectus ut volutpat. Quisque sed tortor vel tortor tincidunt tristique id nec urna. Nunc tempus felis ante, eget commodo ex ullamcorper eu. Cras vel tincidunt urna. Aliquam tempor tincidunt augue, in iaculis neque consectetur et."}},{"@type":"Question","name":"Lorem ipsum dolor sit amet ?","acceptedAnswer":{"@type":"Answer","text":"Vivamus tincidunt malesuada lorem eget sodales. Praesent sit amet risus augue. Aliquam gravida posuere lectus ut volutpat. Quisque sed tortor vel tortor tincidunt tristique id nec urna. Nunc tempus felis ante, eget commodo ex ullamcorper eu. Cras vel tincidunt urna. Aliquam tempor tincidunt augue, in iaculis neque consectetur et."}}]}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="header" data-component="header" data-entries="on">
     <div class="header__start">
       <button class="header__menu t-body-xs" type="button" aria-label="Ouvrir le menu">
@@ -57,6 +59,7 @@
     </div>
   </header>
 
+<main id="contenu" tabindex="-1">
 <section class="hero" data-component="hero" data-size="xl">
     <div class="hero__inner">
       <figure class="hero__image" data-element="image">
@@ -64,7 +67,7 @@
       </figure>
       <div class="hero__title" data-element="title">
         <p class="t-surtitle-s" data-element="surtitle">Lorem ipsum dolor sit amet</p>
-        <h2 class="t-title-l" data-element="heading">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h2>
+        <h1 class="t-title-l" data-element="heading">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h1>
       </div>
     </div>
   </section>
@@ -258,6 +261,7 @@
         </article>
       </div>
   </section>
+</main>
 
 <footer class="footer" data-component="footer">
     <nav class="footer__breadcrumb t-body-xs" aria-label="Fil d’ariane" data-element="breadcrumb">

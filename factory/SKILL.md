@@ -21,11 +21,12 @@ Lecture économe : structure de toutes les planches en un appel (~1 Ko/page), pu
 
 ## Génération
 
-1. Demander à Emmanuel, en une question, les **cas particuliers** (menu spécial, header/footer sur mesure,
+1. Au premier site client : rappeler à Emmanuel de dessiner la page 404 (planche « 404 » dans la page DA).
+   Demander à Emmanuel, en une question, les **cas particuliers** (menu spécial, header/footer sur mesure,
    bloc absent du starter). Un bloc absent s'intègre d'abord dans le starter (bloc par bloc, recette, validation).
 2. Slug kebab-case ; `projects/<slug>/project.json` (`name`, `figma`, `lang`).
 3. `factory/figma/extract-variables.js` → `projects/<slug>/variables.json` ; `node factory/tokens.mjs diff …` ;
-   signaler variables supprimées/renommées.
+   signaler variables supprimées/renommées ; `node factory/tokens.mjs contrast …` et signaler les contrastes insuffisants.
 4. Fichier Figma : page « Library » + page « DA » (ex. « 01 · DA ») avec les planches du site.
    `factory/figma/list-pages.js` → id de la page DA ; `factory/figma/extract-structure.js` sur cette page (un appel)
    → pages, ordre, id des planches.

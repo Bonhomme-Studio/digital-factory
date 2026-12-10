@@ -172,7 +172,45 @@ export function googleFontsHref(families) {
   const q = families.map(f => `family=${encodeURIComponent(f).replace(/%20/g, '+')}:wght@400;500;600;700`).join('&');
   return `https://fonts.googleapis.com/css2?${q}&display=swap`;
 }
-export { build, diff, load };
+// Contrastes WCAG des rôles de couleur, mode par mode ---------------------------
+function resolveColor(data, name, mode) {
+  for (let i = 0; i < 10; i++) {
+    let found = null;
+    for (const c of data) for (const [n, t, vals] of c.vars) if (n === name && t === 'C') found = { c, vals };
+    if (!found) return null;
+    const v = found.vals[mode] ?? Object.values(found.vals)[0];
+    if (typeof v === 'string' && v.startsWith('→')) { name = v.slice(1); mode = null; continue; }
+    return v;
+  }
+  return null;
+}
+const lum = hex => {
+  const n = parseInt(hex.slice(1, 7), 16);
+  const ch = [n >> 16, (n >> 8) & 255, n & 255].map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+};
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+function contrast(data) {
+  const roles = coll(data, /role/i);
+  if (!roles) return [];
+  const find = re => (roles.vars.find(([n]) => re.test(n)) || [])[0];
+  const pairs = [
+    ['texte principal / fond', find(/contrast-high/i), find(/surface$/i), 4.5],
+    ['texte secondaire / fond', find(/contrast-medium/i), find(/surface$/i), 4.5],
+    ['accent / fond', find(/accent$/i), find(/surface$/i), 3],
+    ['bouton : texte / fond', find(/cta-foreground$/i), find(/cta-surface$/i), 4.5],
+    ['bouton secondaire / fond', find(/cta-outline-foreground$/i), find(/surface$/i), 4.5],
+  ].filter(p => p[1] && p[2]);
+  const out = [];
+  for (const mode of roles.modes) for (const [label, fg, bg, min] of pairs) {
+    const a = resolveColor(data, fg, mode), b = resolveColor(data, bg, mode);
+    if (!a || !b || !/^#[0-9a-f]{6}/i.test(a) || !/^#[0-9a-f]{6}/i.test(b)) continue;
+    const r = ratio(a, b);
+    out.push({ mode, label, fg: a, bg: b, ratio: Math.round(r * 100) / 100, min, ok: r >= min });
+  }
+  return out;
+}
+export { build, diff, load, contrast };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [cmd, a, b] = process.argv.slice(2);
@@ -181,6 +219,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`Variables modifiées : ${r.changed.length}`); r.changed.forEach(l => console.log('  ~ ' + l));
     console.log(`Variables ajoutées : ${r.added.length}`); r.added.forEach(l => console.log('  + ' + l));
     console.log(`Variables supprimées : ${r.removed.length}`); r.removed.forEach(l => console.log('  - ' + l));
+  } else if (cmd === 'contrast') {
+    for (const c of contrast(load(a))) console.log(`${c.ok ? '✅' : '⚠️'} [${c.mode}] ${c.label} : ${c.ratio}:1 (min ${c.min}) ${c.fg} / ${c.bg}`);
   } else if (cmd === 'build') {
     fs.writeFileSync(b, build(load(a)));
     console.log(`tokens écrits : ${b}`);

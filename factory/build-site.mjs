@@ -19,7 +19,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import os from 'node:os';
 import { execSync } from 'node:child_process';
-import { build as buildTokens, load, fontFamilies } from './tokens.mjs';
+import { build as buildTokens, load, fontFamilies, contrast } from './tokens.mjs';
 import { loadSeo, pageMeta, jsonLd, headTags, siteFiles } from './seo.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -336,7 +336,7 @@ for (const page of sitePages) {
   const W = page.frame.w || 1920;
   const ctx = await browser.newContext({ viewport: { width: W, height: 1200 } });
   const tab = await ctx.newPage();
-  const parts = [], css = new Set(['styles/tokens.css', 'styles/base.css', 'styles/atoms/cta.css', 'styles/atoms/link.css', 'styles/atoms/field.css']), js = new Set(), inline = new Set();
+  const parts = [], css = new Set(['styles/tokens.css', 'styles/base.css', 'styles/a11y.css', 'styles/atoms/cta.css', 'styles/atoms/link.css', 'styles/atoms/field.css']), js = new Set(), inline = new Set();
   report.push(`## ${page.page} → ${page.file}`, '');
   for (const block of page.blocks) {
     if (block.skipped) { report.push(`- ⚠️ calque « ${block.name} » (${block.type}) ignoré : pas une instance de composant`); continue; }
@@ -357,7 +357,7 @@ for (const page of sitePages) {
   await ctx.close();
 
   // Liens : logo → accueil ; entrées de navigation et breadcrumbs → pages du même nom
-  let body = parts.map(p => p.html).join('\n\n')
+  let body = parts.map(p => p.html).join('\n<!--df-block-->\n')
     .replace(/(src|href)="\.\.\//g, '$1="')
     .replace(/<a ([^>]*?)href="#"([^>]*)>([\s\S]*?)<\/a>/g, (m, a, b, inner) => {
       if (/data-element="logo"/.test(a + b)) return `<a ${a}href="index.html"${b}>${inner}</a>`;
@@ -365,6 +365,28 @@ for (const page of sitePages) {
       const target = pageByName.get(label) || (label === 'accueil' || label === 'home' ? 'index.html' : null);
       return target ? `<a ${a}href="${target}"${b}>${inner}</a>` : m;
     });
+  // Accessibilité : <main> autour des blocs de contenu, lien d'évitement, hiérarchie de titres
+  {
+    const hIdx = parts.findIndex(p => p.key === 'header'), fIdx = parts.map(p => p.key).lastIndexOf('footer');
+    const chunks = body.split('\n<!--df-block-->\n');
+    if (chunks.length === parts.length) {
+      const startM = hIdx === 0 ? 1 : 0, endM = fIdx === parts.length - 1 ? parts.length - 1 : parts.length;
+      chunks[startM] = '<main id="contenu" tabindex="-1">\n' + chunks[startM];
+      chunks[endM - 1] = chunks[endM - 1] + '\n</main>';
+      body = chunks.join('\n\n');
+    } else body = chunks.join('\n\n');
+    body = `<a class="skip-link" href="#contenu">${(project.lang || 'fr') === 'fr' ? 'Aller au contenu' : 'Skip to content'}</a>\n` + body;
+    const mainHtml = body.slice(body.indexOf('<main'), body.indexOf('</main>'));
+    const h1s = (mainHtml.match(/<h1\b/g) || []).length;
+    if (h1s === 0) {
+      const m = mainHtml.match(/<h([2-6])\b([^>]*)>([\s\S]*?)<\/h\1>/);
+      if (m) { body = body.replace(m[0], `<h1${m[2]}>${m[3]}</h1>`); report.push(`- Accessibilité : premier titre de la page passé en h1`); }
+    } else if (h1s > 1) {
+      let seen = 0;
+      body = body.replace(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/g, (all, attrs, inner) => (seen++ === 0 ? all : `<h2${attrs}>${inner}</h2>`));
+      report.push(`- Accessibilité : ${h1s - 1} h1 en trop passé(s) en h2`);
+    }
+  }
   let first = true;
   body = body.replace(/<img\b[^>]*>/g, t => { const out = pictureFor(t, first); if (out !== t) first = false; return out; });
   const meta = pageMeta(seoCtx, project, page, parts);
@@ -392,6 +414,24 @@ ${[...inline].map(s => `  <script>${s}</script>`).join('\n')}
   fs.writeFileSync(path.join(OUT, page.file), html);
   report.push('');
 }
+// Audit d'accessibilité automatique (axe-core) sur chaque page générée
+try {
+  const axePath = path.join(ROOT, 'node_modules/axe-core/axe.min.js');
+  if (fs.existsSync(axePath)) {
+    report.push('## Accessibilité (audit axe-core, normes WCAG A/AA)', '');
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const tab = await ctx.newPage();
+    for (const page of sitePages) {
+      await tab.goto(pathToFileURL(path.join(OUT, page.file)).href);
+      await tab.addScriptTag({ path: axePath });
+      const res = await tab.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.map(v => ({ id: v.id, impact: v.impact, help: v.help, n: v.nodes.length })));
+      report.push(`- ${page.file} : ${res.length ? res.map(v => `⚠️ ${v.help} (${v.id}, ${v.impact}, ${v.n}×)`).join(' ; ') : '✅ aucune erreur détectée'}`);
+    }
+    await ctx.close();
+    const cs = contrast(variables).filter(c => !c.ok);
+    report.push('', `- Contrastes des couleurs (tableau de variables) : ${cs.length ? cs.map(c => `⚠️ [${c.mode}] ${c.label} ${c.ratio}:1 < ${c.min}`).join(' ; ') : '✅ conformes'}`, '');
+  }
+} catch (e) { report.push(`- audit d'accessibilité impossible : ${e.message}`); }
 await browser.close();
 siteFiles(seoCtx, project, OUT, seoEntries);
 report.push('## Référencement', '',

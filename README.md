@@ -110,6 +110,19 @@ le site est alors généré avec les contenus de remplissage du starter.
   pages en `404.html`, jamais indexée. GitHub Pages ne la sert qu'à la racine du dépôt : elle prend effet
   sur l'hébergement du client.
 
+### Accessibilité
+
+- **Contrastes** : `node factory/tokens.mjs contrast projects/<slug>/variables.json` vérifie, mode de couleur
+  par mode, les couples texte/fond, accent/fond et boutons (WCAG AA : 4,5:1 pour le texte, 3:1 pour l'accent).
+  Les écarts figurent dans le rapport et sont signalés à l'équipe design (le maître lui-même en compte : texte
+  secondaire sur fond clair, accent sur fond sombre).
+- **Structure** : chaque page reçoit un `<main>`, un lien d'évitement « Aller au contenu », un seul `h1`
+  (le premier titre est promu, les `h1` en trop deviennent des `h2`).
+- **Clavier et mouvement** (`styles/a11y.css`) : contour de focus visible sur tout élément interactif,
+  animations coupées pour qui les a désactivées dans son système ; FAQ en `<details>` natifs.
+- **Audit automatique** : chaque page générée passe l'audit axe-core (WCAG A/AA) ; le résultat figure dans le rapport.
+- **Textes alternatifs** : voir Référencement (`seo.json`).
+
 ### Recette
 
 - Lire le rapport : chaque ⚠️ ou « non placé » est à traiter.
