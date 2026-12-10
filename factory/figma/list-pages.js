@@ -1,5 +1,6 @@
-// Digital Factory — liste des pages du fichier dupliqué (use_figma, lecture seule).
-// Les pages de travail sont ignorées : nom commençant par "_", "---", "Cover",
-// ou contenant "Library". Toutes les autres pages Figma = pages du site, dans l'ordre.
-const skip = n => /^(_|---|cover\b)/i.test(n.trim()) || /library/i.test(n);
-return figma.root.children.map((p, i) => ({ id: p.id, name: p.name, order: i, site: !skip(p.name) }));
+// Digital Factory — pages Figma du fichier dupliqué (use_figma, lecture seule).
+// Repère la page des planches du site (« DA », ex. « 01 · DA ») et la page « Library ».
+return figma.root.children.map(p => ({
+  id: p.id, name: p.name,
+  role: /\bDA\b/i.test(p.name) ? 'da' : /library/i.test(p.name) ? 'library' : null,
+}));

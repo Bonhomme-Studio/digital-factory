@@ -37,10 +37,13 @@ valider la mise en page en ligne avant que les contenus définitifs n'existent.
 1. Dupliquer le fichier maître ; le renommer au nom du client.
 2. Mettre à jour le **tableau de variables** (`01 · Typography`, `02 · Colors`, `03 · Spacing`, `04 · Roles`).
    Ne pas renommer les variables existantes ; une variable ajoutée est reprise telle quelle.
-3. Une **page Figma par page du site**, dans l'ordre du menu (la première = accueil). Pages ignorées :
-   nom commençant par `_`, `---`, `Cover`, ou contenant `Library`.
-4. Dans chaque page, un frame par breakpoint ; seul le **plus large** est lu.
-5. Le frame ne contient que des **instances des composants du maître**, empilées de haut en bas,
+3. Organisation des pages Figma (panneau de gauche) : **Library** (composants, ne pas modifier) et
+   **01 · DA**, qui contient uniquement les planches du site, construites avec les composants de la Library.
+4. Dans la page DA, une planche (frame) par page du site et par breakpoint. Les planches d'une même
+   page portent le même nom suivi de la largeur (« Accueil - 1920 », « Accueil - 375 ») ou sont rangées
+   dans une même section. Seule la plus large est lue. Ordre des pages = position sur le canevas,
+   de gauche à droite ; la première est l'accueil.
+5. Une planche ne contient que des **instances des composants**, empilées de haut en bas,
    variantes et éléments masqués réglés via les propriétés du composant. Pas d'instance détachée.
 
 ### Phase 1 — Structure et première intégration
@@ -50,8 +53,8 @@ valider la mise en page en ligne avant que les contenus définitifs n'existent.
 2. **Variables** : `factory/figma/extract-variables.js` (un appel `use_figma`) → `projects/<slug>/variables.json`,
    puis `node factory/tokens.mjs diff projects/<slug>/variables.json` (écarts au maître ; une variable
    supprimée ou renommée est une alerte).
-3. **Structure** : `factory/figma/list-pages.js`, puis `factory/figma/extract-structure.js` (un appel par page,
-   en parallèle) → `projects/<slug>/pages/NN-nom.json`. Ne lit que composants, variantes et éléments
+3. **Structure** : `factory/figma/list-pages.js` (repère la page DA), puis `factory/figma/extract-structure.js`
+   sur la page DA, en un seul appel → un fichier `projects/<slug>/pages/NN-nom.json` par page du site. Ne lit que composants, variantes et éléments
    masqués : environ 1 Ko par page. À défaut, la liste des blocs peut être dictée
    (« Accueil : header / hero XL / editorial -> M / footer ») et transcrite au même format.
 4. `node factory/build-site.mjs <slug>` → site complet avec les contenus de remplissage du starter.
@@ -62,7 +65,8 @@ valider la mise en page en ligne avant que les contenus définitifs n'existent.
 Les textes du maître étant du lorem ipsum, tous les textes sont nouveaux : c'est le poste lourd,
 traité une seule fois, page par page, quand les contenus sont posés dans Figma.
 
-1. `factory/figma/extract-page.js` (un appel par page) → remplace `projects/<slug>/pages/NN-nom.json`.
+1. `factory/figma/extract-page.js` avec `__FRAME_ID__` = id de la planche (`frame.id` du fichier de structure),
+   un appel par page → remplace `projects/<slug>/pages/NN-nom.json`.
    Format compact (table de chaînes) car le retour `use_figma` est limité à 64 Ko.
 2. Images : `download_assets` sur l'id de chaque bloc contenant des images → fichiers
    `projects/<slug>/images/<imageHash>.<format>` (téléchargés directement, sans transiter par la conversation).

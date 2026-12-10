@@ -26,14 +26,15 @@ complète « pour voir » : `extract-structure.js` suffit pour tout ce qui n'est
 2. Slug kebab-case ; `projects/<slug>/project.json` (`name`, `figma`, `lang`).
 3. `factory/figma/extract-variables.js` → `projects/<slug>/variables.json` ; `node factory/tokens.mjs diff …` ;
    signaler variables supprimées/renommées.
-4. `factory/figma/list-pages.js` → pages `site: true` ; `factory/figma/extract-structure.js` par page, en parallèle
-   → `projects/<slug>/pages/NN-<nom>.json` (champ `page` = nom de la page Figma, 01 = accueil).
+4. Fichier Figma : page « Library » (composants) + page « DA » (ex. « 01 · DA ») avec les planches du site.
+   `factory/figma/list-pages.js` → id de la page DA ; `factory/figma/extract-structure.js` sur cette page, un seul appel
+   → écrire chaque entrée de `pages` dans `projects/<slug>/pages/NN-<nom>.json` (ordre du retour, 01 = accueil).
 5. `node factory/build-site.mjs <slug>` ; vérifier le rapport (composant inconnu, calque détaché, variante approchée).
 6. Publier (voir plus bas) ; répondre : URL + points à traiter.
 
 ## Phase 2 — contenus (sur demande, quand les contenus sont posés dans Figma)
 
-1. `factory/figma/extract-page.js` par page → remplace `pages/NN-<nom>.json` (format compact, limite 64 Ko).
+1. `factory/figma/extract-page.js` avec `__FRAME_ID__` = `frame.id` de la structure, un appel par page → remplace `pages/NN-<nom>.json` (format compact, limite 64 Ko).
 2. Images : `download_assets` sur chaque `block.id` ayant des images ; `curl` des `rawImages` dont le hash
    figure dans l'extraction → `projects/<slug>/images/<imageHash>.<format>`.
 3. Build ; recette : rapport + captures 1440/375 comparées à `get_screenshot` du frame.
