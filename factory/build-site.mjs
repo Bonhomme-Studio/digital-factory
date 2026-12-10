@@ -17,7 +17,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { build as buildTokens, load, fontFamilies, googleFontsHref } from './tokens.mjs';
+import os from 'node:os';
+import { execSync } from 'node:child_process';
+import { build as buildTokens, load, fontFamilies } from './tokens.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -110,7 +112,57 @@ function pictureFor(imgTag, isFirst) {
   tag = tag.replace(/^<img/, `<img src="assets/img/${m[1]}-${mid}.webp" width="${w0}" height="${Math.round(w0 * ratio)}" sizes="${sizes}" decoding="async" ${isFirst ? 'fetchpriority="high"' : 'loading="lazy"'}`);
   return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}">${tag}</picture>`;
 }
-const fontsHref = googleFontsHref(fontFamilies(variables));
+// Polices hébergées avec le site (pas d'appel à Google Fonts : conformité RGPD).
+// 1. polices sous licence fournies par le client : projects/<slug>/fonts/<famille>-<graisse>.woff2
+//    (graisse en chiffres ou en toutes lettres : regular, medium, semibold, bold, italic…) ;
+// 2. sinon, police libre récupérée depuis le registre npm (@fontsource/<famille>).
+const WEIGHT_WORDS = { thin: 100, extralight: 200, light: 300, regular: 400, book: 400, normal: 400, medium: 500, semibold: 600, demibold: 600, bold: 700, extrabold: 800, black: 900 };
+const fontFaces = [], fontFiles = [], fontReport = [];
+fs.mkdirSync(path.join(OUT, 'assets/fonts'), { recursive: true });
+for (const family of fontFamilies(variables)) {
+  const fslug = slugify(family);
+  const own = fs.existsSync(path.join(PROJ, 'fonts')) ? fs.readdirSync(path.join(PROJ, 'fonts')).filter(f => slugify(f).startsWith(fslug) && /\.(woff2?|otf|ttf)$/i.test(f)) : [];
+  if (own.length) {
+    for (const f of own) {
+      const rest = slugify(f.replace(/\.[^.]+$/, '')).slice(fslug.length).replace(/^-/, '');
+      const style = /italic/.test(rest) ? 'italic' : 'normal';
+      const word = rest.replace(/-?italic/, '').replace(/-/g, '');
+      const weight = /^\d{3}$/.test(word) ? +word : (WEIGHT_WORDS[word] || 400);
+      fs.copyFileSync(path.join(PROJ, 'fonts', f), path.join(OUT, 'assets/fonts', f));
+      const fmt = { woff2: 'woff2', woff: 'woff', otf: 'opentype', ttf: 'truetype' }[f.split('.').pop().toLowerCase()];
+      fontFaces.push(`@font-face { font-family: "${family}"; src: url("../assets/fonts/${f}") format("${fmt}"); font-weight: ${weight}; font-style: ${style}; font-display: swap; }`);
+      fontFiles.push(f);
+    }
+    fontReport.push(`- ${family} : ${own.length} fichier(s) fournis par le client`);
+    continue;
+  }
+  const cache = path.join(os.tmpdir(), 'df-fonts', fslug);
+  try {
+    if (!fs.existsSync(path.join(cache, 'package'))) {
+      fs.mkdirSync(cache, { recursive: true });
+      const tgz = execSync(`npm pack @fontsource/${fslug} --silent --pack-destination "${cache}"`, { encoding: 'utf8' }).trim().split('\n').pop();
+      execSync(`tar -xzf "${path.join(cache, tgz)}" -C "${cache}"`);
+    }
+    for (const w of [400, 500, 600, 700]) for (const subset of ['latin', 'latin-ext']) {
+      const f = `${fslug}-${subset}-${w}-normal.woff2`;
+      const src = path.join(cache, 'package/files', f);
+      if (!fs.existsSync(src)) continue;
+      fs.copyFileSync(src, path.join(OUT, 'assets/fonts', f));
+      const range = subset === 'latin'
+        ? 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD'
+        : 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF';
+      fontFaces.push(`@font-face { font-family: "${family}"; src: url("../assets/fonts/${f}") format("woff2"); font-weight: ${w}; font-style: normal; font-display: swap; unicode-range: ${range}; }`);
+      if (subset === 'latin') fontFiles.push(f);
+    }
+    fontReport.push(`- ${family} : police libre hébergée avec le site`);
+  } catch (e) {
+    fontReport.push(`- ⚠️ ${family} : introuvable en police libre — déposer les fichiers dans projects/${slug}/fonts/`);
+  }
+}
+fs.writeFileSync(path.join(OUT, 'styles/fonts.css'), `/* Polices hébergées avec le site — généré par factory/build-site.mjs */\n${fontFaces.join('\n')}\n`);
+const preload = fontFiles.filter(f => /-400-normal|regular/i.test(f)).slice(0, 2);
+report.push('## Polices', '', ...fontReport, '');
+const noindex = project.indexable ? '' : '\n  <meta name="robots" content="noindex, nofollow">';
 
 // 2. Pages du site ------------------------------------------------------------------
 const sitePages = pages.map((p, i) => ({ ...p, file: i === 0 ? 'index.html' : `${slugify(p.page)}.html` }));
@@ -306,11 +358,10 @@ for (const page of sitePages) {
 <html lang="${project.lang || 'fr'}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">${noindex}
   <title>${page.file === 'index.html' ? project.name : `${page.page} — ${project.name}`}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="${fontsHref}" rel="stylesheet">
+${preload.map(f => `  <link rel="preload" href="assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
+  <link rel="stylesheet" href="styles/fonts.css">
 ${[...css].map(c => `  <link rel="stylesheet" href="${c}">`).join('\n')}
 </head>
 <body>
