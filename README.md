@@ -67,6 +67,11 @@ en fichiers, sans transiter par la conversation.
    HTML qui porte le même texte d'origine au même endroit, chaque image à sa place, `tokens.css` régénéré.
    Rapport : `projects/<slug>/rapport.md`.
 7. FAQ : ouvrir toutes les questions dans Figma (`open=on`) pour que les réponses soient lues.
+8. Images : chaque image est publiée en AVIF (WebP en secours) en 640, 1280 et 1920 px de large, sans
+   agrandissement, dans une balise `<picture>` dont `sizes` reprend la largeur occupée dans la maquette ;
+   dimensions déclarées (pas de décalage au chargement), chargement différé sauf la première image.
+   Les originaux restent hors dépôt (`projects/*/images/`, re-téléchargeables) ; les images de moins de
+   200 px (pictos de remplissage du maître) sont ignorées.
 
 Mises à jour ultérieures : seules les planches modifiées sont relues (étape 4), puis build et publication.
 À défaut de planches, la liste des blocs peut être dictée (« Accueil : header / hero XL / editorial -> M / footer ») :
@@ -91,6 +96,7 @@ l'organisation, compte Bonhomme-Studio relié) et domaine `www.figma.com` autori
 
 ### Limites connues (version 1)
 
+- Image mobile spécifique (cadrage différent sur la planche 375) : non gérée, même image recadrée en CSS.
 - Logos clients (vecteurs) : non extraits, à fournir en SVG dans `sites/<slug>/assets/`.
 - Liens des CTA : `#` par défaut, hors entrées de menu et fil d'Ariane portant le nom d'une page.
 - Fil d'Ariane du footer, vidéo (URL), carte (adresse), formulaires (destination) : à renseigner à la main.
