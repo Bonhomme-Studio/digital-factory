@@ -29,8 +29,10 @@ puis validation avant le bloc suivant.
 ## Générer un site à partir d'un fichier Figma dupliqué
 
 Requête type : « Utilise la Digital Factory pour créer un nouveau site avec ce fichier Figma : <url> ».
-Le process sépare la **structure** (peu coûteuse) du **contenu** (le seul poste lourd), afin de
-valider la mise en page en ligne avant que les contenus définitifs n'existent.
+La première version mise en ligne intègre directement les textes et images de la maquette. Pour rester
+économe, la lecture se fait en deux temps : la **structure** de toutes les planches (un appel, ~1 Ko par page),
+puis le **contenu** de chaque planche (un appel par page, format compact) ; les images sont téléchargées
+en fichiers, sans transiter par la conversation.
 
 ### 0. Préparer le fichier Figma (équipe design)
 
@@ -46,7 +48,7 @@ valider la mise en page en ligne avant que les contenus définitifs n'existent.
 5. Une planche ne contient que des **instances des composants**, empilées de haut en bas,
    variantes et éléments masqués réglés via les propriétés du composant. Pas d'instance détachée.
 
-### Phase 1 — Structure et première intégration
+### Génération
 
 1. Claude demande les **cas particuliers** (menu spécial, header/footer sur mesure, bloc absent du
    starter…). Ce qui n'existe pas dans le starter est intégré comme nouveau bloc avant génération.
@@ -54,26 +56,21 @@ valider la mise en page en ligne avant que les contenus définitifs n'existent.
    puis `node factory/tokens.mjs diff projects/<slug>/variables.json` (écarts au maître ; une variable
    supprimée ou renommée est une alerte).
 3. **Structure** : `factory/figma/list-pages.js` (repère la page DA), puis `factory/figma/extract-structure.js`
-   sur la page DA, en un seul appel → un fichier `projects/<slug>/pages/NN-nom.json` par page du site. Ne lit que composants, variantes et éléments
-   masqués : environ 1 Ko par page. À défaut, la liste des blocs peut être dictée
-   (« Accueil : header / hero XL / editorial -> M / footer ») et transcrite au même format.
-4. `node factory/build-site.mjs <slug>` → site complet avec les contenus de remplissage du starter.
-5. Publication (voir plus bas) : la mise en page est validable en ligne.
+   sur la page DA, en un seul appel : liste des pages, id des planches, composants, variantes, éléments masqués.
+4. **Contenus** : `factory/figma/extract-page.js` avec `__FRAME_ID__` = id de la planche, un appel par page
+   (en parallèle) → `projects/<slug>/pages/NN-nom.json` (01 = accueil). Format compact (table de chaînes),
+   le retour `use_figma` étant limité à 64 Ko.
+5. **Images** : `download_assets` sur l'id de chaque bloc contenant des images → fichiers
+   `projects/<slug>/images/<imageHash>.<format>`.
+6. `node factory/build-site.mjs <slug>` : variante de chaque bloc, éléments masqués retirés, répétitions
+   (cartes, questions, étapes, entrées de menu) alignées sur la maquette, chaque texte posé sur l'élément
+   HTML qui porte le même texte d'origine au même endroit, chaque image à sa place, `tokens.css` régénéré.
+   Rapport : `projects/<slug>/rapport.md`.
+7. FAQ : ouvrir toutes les questions dans Figma (`open=on`) pour que les réponses soient lues.
 
-### Phase 2 — Contenus
-
-Les textes du maître étant du lorem ipsum, tous les textes sont nouveaux : c'est le poste lourd,
-traité une seule fois, page par page, quand les contenus sont posés dans Figma.
-
-1. `factory/figma/extract-page.js` avec `__FRAME_ID__` = id de la planche (`frame.id` du fichier de structure),
-   un appel par page → remplace `projects/<slug>/pages/NN-nom.json`.
-   Format compact (table de chaînes) car le retour `use_figma` est limité à 64 Ko.
-2. Images : `download_assets` sur l'id de chaque bloc contenant des images → fichiers
-   `projects/<slug>/images/<imageHash>.<format>` (téléchargés directement, sans transiter par la conversation).
-3. `node factory/build-site.mjs <slug>` : chaque texte Figma est posé sur l'élément HTML qui porte le
-   même texte d'origine au même endroit, chaque image remplace la plus proche, les répétitions
-   (cartes, questions, étapes, entrées de menu) suivent la maquette. Rapport : `projects/<slug>/rapport.md`.
-4. FAQ : ouvrir toutes les questions dans Figma (`open=on`) pour que les réponses soient lues.
+Mises à jour ultérieures : seules les planches modifiées sont relues (étape 4), puis build et publication.
+À défaut de planches, la liste des blocs peut être dictée (« Accueil : header / hero XL / editorial -> M / footer ») :
+le site est alors généré avec les contenus de remplissage du starter.
 
 ### Recette
 
