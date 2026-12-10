@@ -155,7 +155,11 @@ le site est alors généré avec les contenus de remplissage du starter.
   « Open link » vers une URL), soit en lien sur un texte. L'extraction des contenus les relève ; le build les place
   sur le bouton ou le lien le plus proche (planche → page du site, URL externe → nouvel onglet). Les entrées de menu
   qui portent le nom d'une page y sont reliées automatiquement. Un lien sans correspondance figure dans le rapport ;
-  les boutons sans lien restent en `#`.
+  les boutons sans lien restent en `#`. Les liens se posent sur les planches **Desktop 1920** (seules lues), sur les
+  boutons des blocs de la planche et non dans la Library.
+- **Contrôle avant publication** : le rapport liste, page par page, chaque bouton ou lien resté sans destination
+  (avec une suggestion quand le libellé évoque une page du site), et détaille le **pied de page** lien par lien
+  (navigation, mentions légales, confidentialité, réseaux sociaux…), qui doit être entièrement renseigné.
 - **Formulaires** : un site statique n'a pas de serveur ; l'envoi passe par un service tiers (Formspree,
   Web3Forms…) ou par le script du client sur son hébergement. Adresse dans `project.json`
   (`"forms": { "endpoint": "https://…" }`) : le build l'applique à tous les formulaires, avec un champ piège

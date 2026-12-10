@@ -60,6 +60,8 @@ Polices : hébergées avec le site ; police sous licence → `projects/<slug>/fo
 
 Poser à Emmanuel les questions de la section « Avant publication » du rapport, et attendre sa réponse :
 - formulaire présent → la mention RGPD sous le formulaire est-elle rédigée, et le traitement décrit dans les mentions légales ?
+- boutons et liens sans destination (rapport, page par page) : les lister à Emmanuel, en insistant sur le pied de page
+  (chaque lien doit mener quelque part) ; proposer les suggestions du rapport à valider.
 - formulaire sans adresse d'envoi → demander le service (`project.json` → `forms.endpoint`).
 - Google Analytics ? Si oui : demander l'identifiant G-XXXX, le poser dans `project.json` (`analytics.ga4`), rebuild
   (bandeau de cookies ajouté automatiquement).

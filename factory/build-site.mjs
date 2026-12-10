@@ -460,6 +460,33 @@ for (const page of sitePages) {
       const target = pagesByLang(page.lang).get(label) || (label === 'accueil' || label === 'home' ? (page.lang === DEFAULT_LANG ? 'index.html' : `${page.lang}/index.html`) : null);
       return target ? `<a ${a}href="${target}"${b}>${inner}</a>` : m;
     });
+  // Liens : boutons et liens restés sans destination (suggestion si le libellé évoque une page) ;
+  // pied de page détaillé lien par lien.
+  {
+    const chunks = body.split('\n<!--df-block-->\n');
+    const pagesL = [...pagesByLang(page.lang)].filter(([s]) => s && s !== '404');
+    const suggest = label => { const sl = slugify(label); if (sl.length < 3) return null; const m = pagesL.find(([s]) => sl === s || sl.includes(s) || (s.includes(sl) && sl.length > 4)); return m ? m[1] : null; };
+    const missing = [], footerRows = [];
+    chunks.forEach((c, i) => {
+      const key = parts[i] ? parts[i].key : '?';
+      for (const m of c.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {
+        if (/data-element="logo"/.test(m[1])) continue;
+        const href = (m[1].match(/href="([^"]*)"/) || [])[1];
+        const label = m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() || (m[1].match(/aria-label="([^"]*)"/) || [])[1] || '(sans libellé)';
+        const empty = !href || href === '#';
+        const sug = empty ? suggest(label) : null;
+        if (key === 'footer') footerRows.push(`${empty ? '⚠️' : '✅'} « ${label} » → ${empty ? 'aucun lien' + (sug ? ` (suggestion : ${sug})` : '') : href}`);
+        else if (empty) missing.push(`« ${label} » (${key})${sug ? ` → suggestion : ${sug}` : ''}`);
+      }
+    });
+    // doublons (menu desktop + menu mobile, colonnes répétées) regroupés : « libellé » ×n
+    const group = list => { const m = new Map(); for (const x of list) m.set(x, (m.get(x) || 0) + 1); return [...m].map(([x, n]) => n > 1 ? `${x} ×${n}` : x); };
+    missing.splice(0, missing.length, ...group(missing));
+    footerRows.splice(0, footerRows.length, ...group(footerRows));
+    page._unlinked = missing.length + footerRows.filter(r => r.startsWith('⚠️')).length;
+    report.push(missing.length ? `- ⚠️ Boutons et liens sans destination (${missing.length}) : ${missing.join(' ; ')}` : '- ✅ Tous les boutons du contenu ont une destination');
+    if (footerRows.length) report.push(`- Pied de page (${footerRows.filter(r => r.startsWith('⚠️')).length} sans lien) :`, ...footerRows.map(r => '  - ' + r));
+  }
   // Accessibilité : <main> autour des blocs de contenu, lien d'évitement, hiérarchie de titres
   {
     const hIdx = parts.findIndex(p => p.key === 'header'), fIdx = parts.map(p => p.key).lastIndexOf('footer');
@@ -559,7 +586,9 @@ try {
 } catch (e) { report.push(`- audit d'accessibilité impossible : ${e.message}`); }
 await browser.close();
 siteFiles(seoCtx, project, OUT, seoEntries);
+const unlinked = sitePages.reduce((n, p) => n + (p._unlinked || 0), 0);
 report.push('## Avant publication — questions à poser', '',
+  unlinked ? `- ❓ ${unlinked} bouton(s) ou lien(s) sans destination (détail par page ci-dessus, pied de page compris) : les poser dans Figma (prototype « Navigate to » / « Open link » sur les planches Desktop 1920) ou valider les suggestions.` : '- Tous les liens ont une destination.',
   formsFound.length
     ? `- ❓ Formulaire(s) : ${formsFound.join(' ; ')}. La mention RGPD sous chaque formulaire est-elle rédigée (finalité, destinataire, durée de conservation, droits, lien vers la politique) et le traitement est-il décrit dans les mentions légales ?`
     : '- Aucun formulaire.',

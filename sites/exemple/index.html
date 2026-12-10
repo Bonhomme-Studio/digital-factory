@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="generator" content="Bonhomme Digital Factory 1.1.0">
+  <meta name="generator" content="Bonhomme Digital Factory 1.2.2">
   <title>Exemple Digital Factory</title>
   <meta name="description" content="Curabitur nec ipsum sit amet tellus sagittis blandit. Nulla massa nibh, cursus a arcu et, viverra sodales ipsum. Duis id congue metus. In commodo lectus…">
   <meta name="robots" content="noindex, nofollow">
@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="styles/atoms/link.css">
   <link rel="stylesheet" href="styles/atoms/field.css">
   <link rel="stylesheet" href="styles/blocks/header.css">
+  <link rel="stylesheet" href="styles/blocks/menu.css">
   <link rel="stylesheet" href="styles/blocks/hero.css">
   <link rel="stylesheet" href="styles/blocks/paragraph.css">
   <link rel="stylesheet" href="styles/blocks/editorial.css">
@@ -38,7 +39,7 @@
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="header" data-component="header" data-entries="on">
     <div class="header__start">
-      <button class="header__menu t-body-xs" type="button" aria-label="Ouvrir le menu">
+      <button class="header__menu t-body-xs" type="button" aria-label="Ouvrir le menu" aria-haspopup="dialog" aria-expanded="false">
         <svg class="icon" aria-hidden="true" width="29" height="29" viewBox="0 0 29 29" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 9h21M4 14.5h21M4 20h21"></path></svg><span class="header__menu-label">Menu</span>
       </button>
     </div>
@@ -59,6 +60,24 @@
     <div class="header__end">
       <a class="cta t-body-cta" href="#" data-element="cta">Lorem Ipsum <svg class="icon" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5.5H.5v7h7v-3M4.5.5h3v3M7.5.5 3.5 4.5"></path></svg></a>
     </div>
+    <dialog class="menu" data-element="menu" aria-label="Menu">
+      <button class="menu__close" type="button" aria-label="Fermer le menu"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 3l14 14M17 3 3 17"></path></svg></button>
+      <nav class="menu__primary" aria-label="Menu principal"><ul><li><a href="#" class="t-title-l">Entrée 01</a></li><li><a href="#" class="t-title-l">Entrée 02</a></li><li><a href="#" class="t-title-l">Entrée 03</a></li><li><a href="#" class="t-title-l">Entrée 04</a></li><li><a href="#" class="t-title-l">Entrée 05</a></li><li><a href="#" class="t-title-l">Entrée 06</a></li><li><a href="#" class="t-title-l">Expertises</a></li></ul></nav>
+      <div class="menu__secondary">
+        <hr>
+        <ul class="menu__links">
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+        </ul>
+        <hr>
+        <a class="link t-body-cta" href="#" data-element="newsletter">Newsletter</a>
+        <p class="menu__copyright t-surtitle-xs">© Copyright 2026</p>
+      </div>
+    </dialog>
   </header>
 
 <main id="contenu" tabindex="-1">
@@ -342,6 +361,7 @@
       </ul>
     </nav>
   </footer>
+  <script src="scripts/menu.js"></script>
   <script src="scripts/testimonials-slider.js"></script>
   <script src="scripts/logos-carousel.js"></script>
   <script src="scripts/push-slider.js"></script>
