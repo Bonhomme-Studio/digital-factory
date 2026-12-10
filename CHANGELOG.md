@@ -7,6 +7,13 @@ tout écart doit être voulu et décrit ici. Puis : `VERSION`, ce fichier, commi
 Numérotation : X = changement qui oblige à revoir les sites existants, Y = ajout ou évolution visible
 (nouveau bloc, nouvelle variante, retouche graphique), Z = correctif sans effet visible voulu.
 
+## 1.2.0 — 10 décembre 2026 (commit 7723e3b)
+- Header : menu ouvert par le burger (Figma › Header footer › Menu) — panneau à gauche sur 10 colonnes,
+  pleine hauteur, fond assombri ; entrées principales reprises de la navigation du header, liens secondaires
+  (2 colonnes dès 1024 px), lien newsletter, copyright. Fermeture par la croix, Échap, un clic sur le fond ou
+  un lien. `styles/blocks/menu.css`, `scripts/menu.js`, balisage `<dialog class="menu">` dans le header.
+- Recette header : libellés précisant quand le burger est visible (seul écart de `test-blocks`, voulu).
+
 ## 1.1.0 — 10 décembre 2026 (commit f42205d)
 - Contrastes WCAG AA : gris secondaire #838383 → #757575 ; rôles Light, Dark et Accent réalignés sur la palette.
 - Accessibilité : `styles/a11y.css` (lien d'évitement, focus visible, mouvement réduit).
