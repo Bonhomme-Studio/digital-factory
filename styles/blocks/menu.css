@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Menu (panneau ouvert par le burger du header)  (Figma › Header footer › Menu — node 2046:16259)
+   <dialog class="menu" data-element="menu"> placé DANS le <header> :
+     .menu__close · nav.menu__primary (entrées principales, Title/L)
+     .menu__secondary : séparateur · liens secondaires (2 colonnes ≥ 1024) · séparateur ·
+                        lien newsletter · copyright
+   Panneau à gauche, 10 colonnes de large, toute la hauteur de l'écran, fond assombri derrière.
+   Si .menu__primary est vide, scripts/menu.js le remplit avec les entrées du header.
+   ========================================================================== */
+.menu {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--grid-10-col);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-s) var(--container-xl);
+  border: 0;
+  background: var(--surface);
+  color: var(--contrast-high);
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform .4s ease, overlay .4s allow-discrete, display .4s allow-discrete;
+}
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxl);
+  transform: none;
+}
+@starting-style { .menu[open] { transform: translateX(-100%); } }
+.menu::backdrop {
+  background: rgb(0 0 0 / 0);
+  transition: background .4s ease, overlay .4s allow-discrete, display .4s allow-discrete;
+}
+.menu[open]::backdrop { background: rgb(0 0 0 / .4); }
+@starting-style { .menu[open]::backdrop { background: rgb(0 0 0 / 0); } }
+html:has(.menu[open]) { overflow: hidden; }
+
+.menu__close {
+  display: flex;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.menu__close svg { width: 20px; height: 20px; }
+
+.menu ul { margin: 0; padding: 0; list-style: none; }
+.menu__primary ul { display: flex; flex-direction: column; gap: var(--space-s); }
+.menu__primary a { color: inherit; text-decoration: none; transition: color .2s; }
+.menu__primary a:hover,
+.menu__primary a:focus-visible,
+.menu__primary a[aria-current="page"] { color: var(--accent); }
+
+.menu__secondary { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-l); }
+.menu__secondary hr { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--contrast-low); }
+.menu__links { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-xxs); }
+.menu__copyright { margin: 0; }
+
+@media (min-width: 1024px) {
+  .menu { padding: var(--space-l) var(--container-l); }
+  .menu[open] { justify-content: space-between; }
+  .menu__links {
+    display: grid;
+    grid-template-columns: repeat(2, var(--grid-3-col));
+    column-gap: var(--grid-1-col);
+    row-gap: var(--space-s);
+    justify-items: start;
+  }
+}

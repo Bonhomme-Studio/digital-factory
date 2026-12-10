@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="../styles/base.css">
   <link rel="stylesheet" href="../styles/atoms/cta.css">
   <link rel="stylesheet" href="../styles/blocks/header.css">
+  <link rel="stylesheet" href="../styles/atoms/link.css">
+  <link rel="stylesheet" href="../styles/blocks/menu.css">
   <link rel="stylesheet" href="../styles/dev/grid-overlay.css">
   <style>
     body { background: var(--color-aa-bright); }
@@ -18,7 +20,7 @@
   </style>
 </head>
 <body>
-  <p class="recette-label">Header · entrée = on</p>
+  <p class="recette-label">Header · entrée = on (burger et menu sous 1024 px)</p>
   <header class="header" data-component="header" data-entries="on">
     <div class="header__start">
       <button class="header__menu t-body-xs" type="button" aria-label="Ouvrir le menu">
@@ -42,9 +44,27 @@
     <div class="header__end">
       <a class="cta t-body-cta" href="#" data-element="cta">Lorem Ipsum <svg class="icon" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5.5H.5v7h7v-3M4.5.5h3v3M7.5.5 3.5 4.5"/></svg></a>
     </div>
+    <dialog class="menu" data-element="menu" aria-label="Menu">
+      <button class="menu__close" type="button" aria-label="Fermer le menu"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+      <nav class="menu__primary" aria-label="Menu principal"><ul></ul></nav>
+      <div class="menu__secondary">
+        <hr>
+        <ul class="menu__links">
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+        </ul>
+        <hr>
+        <a class="link t-body-cta" href="#" data-element="newsletter">Newsletter</a>
+        <p class="menu__copyright t-surtitle-xs">© Copyright 2026</p>
+      </div>
+    </dialog>
   </header>
 
-  <p class="recette-label">Header · entrée = off</p>
+  <p class="recette-label">Header · entrée = off (le burger ouvre le menu à toutes les tailles)</p>
   <header class="header" data-component="header" data-entries="off">
     <div class="header__start">
       <button class="header__menu t-body-xs" type="button" aria-label="Ouvrir le menu">
@@ -68,8 +88,27 @@
     <div class="header__end">
       <a class="cta t-body-cta" href="#" data-element="cta">Lorem Ipsum <svg class="icon" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5.5H.5v7h7v-3M4.5.5h3v3M7.5.5 3.5 4.5"/></svg></a>
     </div>
+    <dialog class="menu" data-element="menu" aria-label="Menu">
+      <button class="menu__close" type="button" aria-label="Fermer le menu"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+      <nav class="menu__primary" aria-label="Menu principal"><ul></ul></nav>
+      <div class="menu__secondary">
+        <hr>
+        <ul class="menu__links">
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+        </ul>
+        <hr>
+        <a class="link t-body-cta" href="#" data-element="newsletter">Newsletter</a>
+        <p class="menu__copyright t-surtitle-xs">© Copyright 2026</p>
+      </div>
+    </dialog>
   </header>
   <div style="height:80px"></div>
+  <script src="../scripts/menu.js"></script>
   <script src="../scripts/grid-overlay.js"></script>
 </body>
 </html>
