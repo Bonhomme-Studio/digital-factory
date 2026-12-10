@@ -29,18 +29,22 @@ Lecture économe : structure de toutes les planches en un appel (~1 Ko/page), pu
 4. Fichier Figma : page « Library » + page « DA » (ex. « 01 · DA ») avec les planches du site.
    `factory/figma/list-pages.js` → id de la page DA ; `factory/figma/extract-structure.js` sur cette page (un appel)
    → pages, ordre, id des planches.
-5. `node factory/check.mjs <slug>` (aucune lecture Figma) ; s'il reste un ❌, envoyer la liste de `controle.md`
+5. Composants retouchés : `node factory/components.mjs keys <slug>` → KEYS ; `factory/figma/fingerprint-components.js`
+   (MODE `fp`) sur le maître puis sur le fichier dupliqué ; `node factory/components.mjs diff` ; pour les seuls
+   composants modifiés, MODE `detail` sur les deux fichiers et `components.mjs detail` ; écrire les surcharges dans
+   `projects/<slug>/overrides.css` (sélecteurs `[data-component=…][data-size=…]`, valeurs en tokens si possible).
+6. `node factory/check.mjs <slug>` (aucune lecture Figma) ; s'il reste un ❌, envoyer la liste de `controle.md`
    à Emmanuel et s'arrêter jusqu'à correction du fichier.
-6. `factory/figma/extract-page.js` avec `__FRAME_ID__` = id de chaque planche (appels en parallèle)
+7. `factory/figma/extract-page.js` avec `__FRAME_ID__` = id de chaque planche (appels en parallèle)
    → `projects/<slug>/pages/NN-<nom>.json` (ordre de la structure, champ `page` = nom de la page, 01 = accueil).
-7. Images : `download_assets` sur chaque `block.id` ayant des images ; `curl` des `rawImages` dont le hash
+8. Images : `download_assets` sur chaque `block.id` ayant des images ; `curl` des `rawImages` dont le hash
    figure dans l'extraction → `projects/<slug>/images/<imageHash>.<format>`.
-8. `node factory/build-site.mjs <slug>` ; recette : rapport (composant inconnu, calque détaché, variante approchée,
+9. `node factory/build-site.mjs <slug>` ; recette : rapport (composant inconnu, calque détaché, variante approchée,
    texte non placé) + captures 1440/375 comparées à `get_screenshot` des planches.
    Correspondances → `factory/blocks.json` ; défauts de bloc → `blocks/` + `styles/` (commits séparés).
-9. Publier ; répondre : URL + 3 à 5 points à traiter au maximum.
+10. Publier ; répondre : URL + 3 à 5 points à traiter au maximum.
 
-Mises à jour : ne relire que les planches modifiées (étape 6), rebuild, publier.
+Mises à jour : ne relire que les planches modifiées (étape 7), rebuild, publier.
 
 Polices : hébergées avec le site ; police sous licence → `projects/<slug>/fonts/`. Pages en `noindex` tant que
 `project.json` n'a pas `"indexable": true` (mise en production).

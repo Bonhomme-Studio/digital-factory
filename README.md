@@ -57,21 +57,29 @@ en fichiers, sans transiter par la conversation.
    supprimée ou renommée est une alerte).
 3. **Structure** : `factory/figma/list-pages.js` (repère la page DA), puis `factory/figma/extract-structure.js`
    sur la page DA, en un seul appel : liste des pages, id des planches, composants, variantes, éléments masqués.
-4. **Contrôle** : `node factory/check.mjs <slug>` → `projects/<slug>/controle.md`. Sans nouvelle lecture
+4. **Composants retouchés** : la Library du fichier dupliqué peut avoir été modifiée (marges, espacements,
+   typo d'un composant). `node factory/components.mjs keys <slug>` donne les composants utilisés par les
+   planches ; `factory/figma/fingerprint-components.js` (MODE `fp`, mêmes KEYS) est lancé sur le maître et sur
+   le fichier dupliqué : une empreinte par composant utilisé, tous breakpoints, plus les composants qu'il
+   contient (boutons, cartes…), soit quelques centaines d'octets. `node factory/components.mjs diff` liste ceux
+   qui diffèrent ; pour eux seuls, MODE `detail` sur les deux fichiers puis `components.mjs detail` donne les
+   propriétés modifiées, traduites en surcharges dans `projects/<slug>/overrides.css` (chargé après les blocs,
+   ciblé par `data-component` et variante). Une retouche utile à tous les projets se reporte plutôt dans le starter.
+5. **Contrôle** : `node factory/check.mjs <slug>` → `projects/<slug>/controle.md`. Sans nouvelle lecture
    Figma, il liste les calques qui ne sont pas des instances (détachés, groupes), les composants inconnus
    du starter, les variantes absentes, l'ordre header/footer et les planches mobiles manquantes. S'il reste
    un point bloquant (❌), la liste est envoyée à l'équipe design pour correction dans Figma avant d'aller plus loin.
-5. **Contenus** : `factory/figma/extract-page.js` avec `__FRAME_ID__` = id de la planche, un appel par page
+6. **Contenus** : `factory/figma/extract-page.js` avec `__FRAME_ID__` = id de la planche, un appel par page
    (en parallèle) → `projects/<slug>/pages/NN-nom.json` (01 = accueil). Format compact (table de chaînes),
    le retour `use_figma` étant limité à 64 Ko.
-6. **Images** : `download_assets` sur l'id de chaque bloc contenant des images → fichiers
+7. **Images** : `download_assets` sur l'id de chaque bloc contenant des images → fichiers
    `projects/<slug>/images/<imageHash>.<format>`.
-7. `node factory/build-site.mjs <slug>` : variante de chaque bloc, éléments masqués retirés, répétitions
+8. `node factory/build-site.mjs <slug>` : variante de chaque bloc, éléments masqués retirés, répétitions
    (cartes, questions, étapes, entrées de menu) alignées sur la maquette, chaque texte posé sur l'élément
    HTML qui porte le même texte d'origine au même endroit, chaque image à sa place, `tokens.css` régénéré.
    Rapport : `projects/<slug>/rapport.md`.
-8. FAQ : ouvrir toutes les questions dans Figma (`open=on`) pour que les réponses soient lues.
-9. Images : chaque image est publiée en AVIF (WebP en secours) en 640, 1280 et 1920 px de large, sans
+9. FAQ : ouvrir toutes les questions dans Figma (`open=on`) pour que les réponses soient lues.
+10. Images : chaque image est publiée en AVIF (WebP en secours) en 640, 1280 et 1920 px de large, sans
    agrandissement, dans une balise `<picture>` dont `sizes` reprend la largeur occupée dans la maquette ;
    dimensions déclarées (pas de décalage au chargement), chargement différé sauf la première image.
    Polices : hébergées avec le site (aucun appel à Google Fonts, conformité RGPD) ; police sous licence du
@@ -80,7 +88,7 @@ en fichiers, sans transiter par la conversation.
    Les originaux restent hors dépôt (`projects/*/images/`, re-téléchargeables) ; les images de moins de
    200 px (pictos de remplissage du maître) sont ignorées.
 
-Mises à jour ultérieures : seules les planches modifiées sont relues (étape 5), puis build et publication.
+Mises à jour ultérieures : seules les planches modifiées sont relues (étape 6), puis build et publication.
 À défaut de planches, la liste des blocs peut être dictée (« Accueil : header / hero XL / editorial -> M / footer ») :
 le site est alors généré avec les contenus de remplissage du starter.
 

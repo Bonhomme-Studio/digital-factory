@@ -73,6 +73,9 @@ copy('styles', 'styles', src => !src.includes(`${path.sep}dev`));
 copy('scripts', 'scripts', src => !src.endsWith('grid-overlay.js'));
 copy('assets', 'assets');
 fs.writeFileSync(path.join(OUT, 'styles/tokens.css'), buildTokens(variables));
+// Surcharges du projet (composants retouchés dans la Library du fichier dupliqué) : chargées en dernier.
+const hasOverrides = fs.existsSync(path.join(PROJ, 'overrides.css'));
+if (hasOverrides) fs.copyFileSync(path.join(PROJ, 'overrides.css'), path.join(OUT, 'styles/project.css'));
 fs.mkdirSync(path.join(OUT, 'assets/img'), { recursive: true });
 
 // Images responsives : AVIF (WebP en secours) en 640, 1280 et 1920 px de large, sans agrandissement.
@@ -362,7 +365,7 @@ for (const page of sitePages) {
   <title>${page.file === 'index.html' ? project.name : `${page.page} — ${project.name}`}</title>
 ${preload.map(f => `  <link rel="preload" href="assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
   <link rel="stylesheet" href="styles/fonts.css">
-${[...css].map(c => `  <link rel="stylesheet" href="${c}">`).join('\n')}
+${[...css].map(c => `  <link rel="stylesheet" href="${c}">`).join('\n')}${hasOverrides ? '\n  <link rel="stylesheet" href="styles/project.css">' : ''}
 </head>
 <body>
 ${body}
