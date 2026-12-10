@@ -19,6 +19,9 @@ body {
 }
 
 img, video { display: block; max-width: 100%; }
+/* <picture> (images générées en AVIF/WebP) : sans boîte propre, l'image se dimensionne sur son conteneur
+   (height: 100% + object-fit) même quand le ratio mobile diffère de celui de l'image — Safari compris. */
+picture { display: contents; }
 h1, h2, h3, h4, p, figure { margin: 0; }
 
 /* Text styles — noms alignés sur Figma ------------------------------------ */

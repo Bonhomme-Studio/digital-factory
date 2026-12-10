@@ -7,6 +7,12 @@ tout écart doit être voulu et décrit ici. Puis : `VERSION`, ce fichier, commi
 Numérotation : X = changement qui oblige à revoir les sites existants, Y = ajout ou évolution visible
 (nouveau bloc, nouvelle variante, retouche graphique), Z = correctif sans effet visible voulu.
 
+## 1.2.1 — 10 décembre 2026
+- Images : `picture { display: contents; }` dans `base.css`. Les images générées sont enveloppées dans un
+  `<picture>` (AVIF/WebP) ; sur mobile, en particulier Safari, l'image gardait alors son propre ratio, calée en
+  haut à gauche avec un vide dessous quand le conteneur avait un autre ratio. Elle remplit désormais son
+  conteneur (`height: 100%` + `object-fit: cover`). Aucun écart dans `test-blocks`. Report dans `sites/test-1`.
+
 ## 1.2.0 — 10 décembre 2026 (commit 7723e3b)
 - Header : menu ouvert par le burger (Figma › Header footer › Menu) — panneau à gauche sur 10 colonnes,
   pleine hauteur, fond assombri ; entrées principales reprises de la navigation du header, liens secondaires
