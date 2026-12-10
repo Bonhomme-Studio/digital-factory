@@ -114,8 +114,9 @@ le site est alors généré avec les contenus de remplissage du starter.
   client, ex. `{ "@type": "LocalBusiness", "telephone": "…", "address": { … } }`), `indexable: true` à la mise en production.
 - **Fichiers fournis** : `projects/<slug>/favicon.svg` (ou .png) et `share.jpg` (image de partage par défaut,
   sinon la première image de la page).
-- **Page 404** : dessinée par l'équipe dans la page DA (planche nommée « 404 »), intégrée comme les autres
-  pages en `404.html`, jamais indexée. GitHub Pages ne la sert qu'à la racine du dépôt : elle prend effet
+- **Page 404** : une planche « 404 » dans la page DA, construite avec les composants existants de la Library
+  (pas de composant dédié), intégrée comme les autres pages en `404.html`, jamais indexée. Si la planche est
+  absente, Claude le signale à Emmanuel avant publication. GitHub Pages ne la sert qu'à la racine du dépôt : elle prend effet
   sur l'hébergement du client.
 
 ### Accessibilité

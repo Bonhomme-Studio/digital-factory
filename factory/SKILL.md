@@ -21,7 +21,7 @@ Lecture économe : structure de toutes les planches en un appel (~1 Ko/page), pu
 
 ## Génération
 
-1. Au premier site client : rappeler à Emmanuel de dessiner la page 404 (planche « 404 » dans la page DA).
+1. Si la page DA n'a pas de planche « 404 » (construite avec les composants existants), le signaler à Emmanuel.
    Demander à Emmanuel, en une question, les **cas particuliers** (menu spécial, header/footer sur mesure,
    bloc absent du starter). Un bloc absent s'intègre d'abord dans le starter (bloc par bloc, recette, validation).
 2. Slug kebab-case ; `projects/<slug>/project.json` (`name`, `figma`, `lang`).
