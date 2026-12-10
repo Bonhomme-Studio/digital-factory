@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Bloc : latest  (Figma › Grid, listes, sliders › Latest — node 9:3403)
+   Dernières actualités : 3 cartes.
+   data-size : "s" | "m" | "l" | "xl"
+   Mobile : défilement horizontal (cartes de 250px).
+   Size S : défilement conservé jusqu'à 1439px (comme testimonials).
+   ========================================================================== */
+.latest {
+  --container: var(--container-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  background: var(--surface);
+  color: var(--contrast-high);
+}
+.latest[data-size="s"]  { --container: var(--container-s); }
+.latest[data-size="l"]  { --container: var(--container-l); }
+.latest[data-size="xl"] { --container: var(--container-xl); }
+
+.latest__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-xxl) var(--container-s) 0;
+  overflow-wrap: break-word;
+}
+
+.latest__cards {
+  display: flex;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0 var(--container-s);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--container-s);
+  scrollbar-width: none;
+}
+.latest__cards::-webkit-scrollbar { display: none; }
+.latest__cards > .card-news { flex: 0 0 250px; scroll-snap-align: start; }
+
+/* Carte « actualité » (Molécules › Cards) */
+.card-news {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  border-radius: 2px;
+  overflow-wrap: break-word;
+}
+.card-news__image { aspect-ratio: 909 / 400; overflow: hidden; background: #e0e0e0; }
+.card-news__image img { width: 100%; height: 100%; object-fit: cover; }
+.card-news__meta { display: flex; gap: var(--space-xxxxs); white-space: nowrap; }
+.card-news__meta span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.card-news__date { color: var(--contrast-medium); }
+
+@media (min-width: 1024px) {
+  .latest__header { align-items: center; text-align: center; }
+  .latest__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-inline: var(--container);
+    overflow: visible;
+  }
+  .latest__cards > .card-news { flex: none; }
+}
+@media (min-width: 1024px) and (max-width: 1439.98px) {
+  .latest[data-size="s"] .latest__cards {
+    display: flex;
+    overflow-x: auto;
+    scroll-padding-inline: var(--container);
+  }
+  .latest[data-size="s"] .latest__cards > .card-news { flex: 0 0 250px; }
+}

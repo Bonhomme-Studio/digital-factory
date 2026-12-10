@@ -9,6 +9,9 @@
 //  - bloc identifié par le nom de son component set (header, hero, editorial…) ;
 //  - textes et images visibles, dans l'ordre visuel, avec le texte d'origine du
 //    composant maître (`d`) qui sert à les replacer dans le gabarit HTML.
+// Format compact (le retour use_figma est limité à 64 Ko) :
+//  strings = table des textes ; texte = [i_texte, x, y, w, h, i_origine?] ;
+//  image = [imageHash, x, y, w, h]. Coordonnées relatives au bloc.
 const PAGE_ID = '__PAGE_ID__';
 const FRAME_ID = '__FRAME_ID__';
 
@@ -36,6 +39,8 @@ const parseVariant = name => {
   return o;
 };
 const r1 = v => Math.round(v);
+const strings = [], sidx = new Map();
+const S = str => { if (!sidx.has(str)) { sidx.set(str, strings.length); strings.push(str); } return sidx.get(str); };
 
 const blocks = [];
 const children = frame.children.filter(n => n.visible !== false).slice().sort((a, b) => a.y - b.y);
@@ -55,25 +60,25 @@ for (const inst of children) {
   const walk = (n, m) => {
     if (n.visible === false) return;
     const b = n.absoluteBoundingBox;
-    const box = b ? { x: r1(b.x - ib.x), y: r1(b.y - ib.y), w: r1(b.width), h: r1(b.height) } : null;
+    const box = b ? [r1(b.x - ib.x), r1(b.y - ib.y), r1(b.width), r1(b.height)] : [0, 0, 0, 0];
     if (n.type === 'TEXT') {
-      // d = texte d'origine du composant, omis s'il est identique (allège l'export)
+      // origine omise si identique au texte (allège l'export)
       const d = m && m.type === 'TEXT' ? m.characters : null;
-      texts.push(d !== null && d !== n.characters ? { t: n.characters, d, ...box } : { t: n.characters, ...box });
+      texts.push(d !== null && d !== n.characters ? [S(n.characters), ...box, S(d)] : [S(n.characters), ...box]);
       return;
     }
     if ('fills' in n && Array.isArray(n.fills)) {
       const f = n.fills.find(f => f.type === 'IMAGE' && f.visible !== false && f.imageHash);
-      if (f) images.push({ hash: f.imageHash, ...box });
+      if (f) images.push([f.imageHash, ...box]);
     }
     if ('children' in n) n.children.forEach((c, i) => walk(c, m && 'children' in m ? m.children[i] : null));
   };
   inst.children.forEach((c, i) => walk(c, main && main.children ? main.children[i] : null));
-  const vis = a => a.sort((p, q) => (Math.abs(p.y - q.y) <= 4 ? p.x - q.x : p.y - q.y));
+  const vis = a => a.sort((p, q) => (Math.abs(p[2] - q[2]) <= 4 ? p[1] - q[1] : p[2] - q[2]));
   blocks.push({
     id: inst.id, layer: inst.name, set: set ? set.name : (main ? main.name : inst.name),
     variant, booleans, w: r1(inst.width), h: r1(inst.height),
     texts: vis(texts), images: vis(images),
   });
 }
-return { page: pageName, frame: { id: frame.id, name: frame.name, w: r1(frame.width), h: r1(frame.height) }, blocks };
+return { page: pageName, frame: { id: frame.id, name: frame.name, w: r1(frame.width), h: r1(frame.height) }, strings, blocks };

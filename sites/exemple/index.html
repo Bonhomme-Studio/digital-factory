@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exemple Digital Factory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/atoms/cta.css">
+  <link rel="stylesheet" href="styles/atoms/link.css">
+  <link rel="stylesheet" href="styles/atoms/field.css">
+  <link rel="stylesheet" href="styles/blocks/header.css">
+  <link rel="stylesheet" href="styles/blocks/hero.css">
+  <link rel="stylesheet" href="styles/blocks/paragraph.css">
+  <link rel="stylesheet" href="styles/blocks/editorial.css">
+  <link rel="stylesheet" href="styles/blocks/testimonials.css">
+  <link rel="stylesheet" href="styles/blocks/faq.css">
+  <link rel="stylesheet" href="styles/blocks/logos.css">
+  <link rel="stylesheet" href="styles/blocks/push.css">
+  <link rel="stylesheet" href="styles/blocks/footer.css">
+</head>
+<body>
+<header class="header" data-component="header" data-entries="on">
+    <div class="header__start">
+      <button class="header__menu t-body-xs" type="button" aria-label="Ouvrir le menu">
+        <svg class="icon" aria-hidden="true" width="29" height="29" viewBox="0 0 29 29" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 9h21M4 14.5h21M4 20h21"></path></svg><span class="header__menu-label">Menu</span>
+      </button>
+    </div>
+    <div class="header__center">
+      <a class="header__logo" href="index.html" data-element="logo"><img src="assets/logo.svg" alt="Accueil"></a>
+      <nav class="header__nav" aria-label="Navigation principale" data-element="navigation">
+        <ul>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 01 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"></path></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 02 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"></path></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 03 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"></path></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 04 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"></path></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 05 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"></path></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Entrée 06 <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"></path></svg></a></li>
+          <li><a class="header__entry t-body-xs" href="#">Expertises <svg class="icon" aria-hidden="true" width="6" height="3" viewBox="0 0 6 3" fill="currentColor"><path d="M0 0h6L3 3z"></path></svg></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="header__end">
+      <a class="cta t-body-cta" href="#" data-element="cta">Lorem Ipsum <svg class="icon" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5.5H.5v7h7v-3M4.5.5h3v3M7.5.5 3.5 4.5"></path></svg></a>
+    </div>
+  </header>
+
+<section class="hero" data-component="hero" data-size="xl">
+    <div class="hero__inner">
+      <figure class="hero__image" data-element="image">
+        <img src="assets/placeholder.svg" alt="">
+      </figure>
+      <div class="hero__title" data-element="title">
+        <p class="t-surtitle-s" data-element="surtitle">Lorem ipsum dolor sit amet</p>
+        <h2 class="t-title-l" data-element="heading">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h2>
+      </div>
+    </div>
+  </section>
+
+<section class="paragraph" data-component="paragraph" data-style="center" data-size="s">
+    <h2 class="paragraph__heading t-title-m" data-element="heading">Paragraph</h2>
+    <p class="paragraph__text t-body-s" data-element="text">Curabitur nec ipsum sit amet tellus sagittis blandit. Nulla massa nibh, cursus a arcu et, viverra sodales ipsum. Duis id congue metus. In commodo lectus ut ligula elementum, ac commodo tortor rhoncus. Vivamus sollicitudin eu magna sed interdum. Mauris lobortis pulvinar lectus at semper. Proin ac nunc urna. In placerat lorem ut tempus interdum. Maecenas nec iaculis lorem.</p>
+    <div class="paragraph__notes" data-element="notes">
+      <p class="t-body-s-bold">Note</p>
+      <ol class="t-body-xs">
+          <li id="note-center-s-1"><a class="paragraph__note-ref" href="#ref-center-s-1">1</a> C. Poliquin fut un éminent spécialiste canadien du développement de la force, auteur de nombreux ouvrages dont The Poliquin Principles - 1997, 2006</li>
+          <li id="note-center-s-2"><a class="paragraph__note-ref" href="#ref-center-s-2">2</a> C. Poliquin fut un éminent spécialiste canadien du développement de la force, auteur de nombreux ouvrages dont The Poliquin Principles - 1997, 2006</li>
+          <li id="note-center-s-3"><a class="paragraph__note-ref" href="#ref-center-s-3">3</a> C. Poliquin fut un éminent spécialiste canadien du développement de la force, auteur de nombreux ouvrages dont The Poliquin Principles - 1997, 2006</li>
+      </ol>
+    </div>
+    <a class="cta t-body-cta" href="#" data-element="cta">Button</a>
+  </section>
+
+<section class="editorial" data-component="editorial" data-orientation="text-image" data-size="m">
+    <div class="editorial__text" data-element="text">
+      <div class="editorial__title">
+        <p class="t-surtitle-s" data-element="surtitle">Surtitre</p>
+        <h2 class="t-title-m" data-element="heading">Text on the left, image on the right</h2>
+      </div>
+      <p class="t-body-s" data-element="description">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum pulvinar sagittis.</p>
+      <div class="editorial__ctas" data-element="ctas">
+        <a class="cta t-body-cta" href="#">Lorem Ipsum <svg class="icon" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5.5H.5v7h7v-3M4.5.5h3v3M7.5.5 3.5 4.5"></path></svg></a>
+        <a class="cta cta--outline t-body-cta" href="#">Lorem Ipsum <svg class="icon" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5.5H.5v7h7v-3M4.5.5h3v3M7.5.5 3.5 4.5"></path></svg></a>
+      </div>
+    </div>
+    <figure class="editorial__image" data-element="image"><img src="assets/placeholder.svg" alt=""></figure>
+  </section>
+
+<section class="editorial" data-component="editorial" data-orientation="image-text" data-size="m">
+    <div class="editorial__text" data-element="text">
+      <div class="editorial__title">
+        <p class="t-surtitle-s" data-element="surtitle">Surtitre</p>
+        <h2 class="t-title-m" data-element="heading">Image on the left, text on the right</h2>
+      </div>
+      <p class="t-body-s" data-element="description">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum pulvinar sagittis.</p>
+      <div class="editorial__ctas" data-element="ctas">
+        <a class="cta t-body-cta" href="#">Lorem Ipsum <svg class="icon" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5.5H.5v7h7v-3M4.5.5h3v3M7.5.5 3.5 4.5"></path></svg></a>
+        <a class="cta cta--outline t-body-cta" href="#">Lorem Ipsum <svg class="icon" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5.5H.5v7h7v-3M4.5.5h3v3M7.5.5 3.5 4.5"></path></svg></a>
+      </div>
+    </div>
+    <figure class="editorial__image" data-element="image"><img src="assets/placeholder.svg" alt=""></figure>
+  </section>
+
+<section class="editorial" data-component="editorial" data-orientation="text-image" data-size="m">
+    <div class="editorial__text" data-element="text">
+      <div class="editorial__title">
+        <p class="t-surtitle-s" data-element="surtitle">Surtitre</p>
+        <h2 class="t-title-m" data-element="heading">Text on the left, image on the right</h2>
+      </div>
+      <p class="t-body-s" data-element="description">Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum pulvinar sagittis.</p>
+      <div class="editorial__ctas" data-element="ctas">
+        <a class="cta t-body-cta" href="#">Lorem Ipsum <svg class="icon" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5.5H.5v7h7v-3M4.5.5h3v3M7.5.5 3.5 4.5"></path></svg></a>
+        <a class="cta cta--outline t-body-cta" href="#">Lorem Ipsum <svg class="icon" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5.5H.5v7h7v-3M4.5.5h3v3M7.5.5 3.5 4.5"></path></svg></a>
+      </div>
+    </div>
+    <figure class="editorial__image" data-element="image"><img src="assets/placeholder.svg" alt=""></figure>
+  </section>
+
+<section class="paragraph" data-component="paragraph" data-style="center" data-size="s">
+    <h2 class="paragraph__heading t-title-m" data-element="heading">Paragraph</h2>
+    <p class="paragraph__text t-body-s" data-element="text">Curabitur nec ipsum sit amet tellus sagittis blandit. Nulla massa nibh, cursus a arcu et, viverra sodales ipsum. Duis id congue metus. In commodo lectus ut ligula elementum, ac commodo tortor rhoncus. Vivamus sollicitudin eu magna sed interdum. Mauris lobortis pulvinar lectus at semper. Proin ac nunc urna. In placerat lorem ut tempus interdum. Maecenas nec iaculis lorem.</p>
+    <div class="paragraph__notes" data-element="notes">
+      <p class="t-body-s-bold">Note</p>
+      <ol class="t-body-xs">
+          <li id="note-center-s-1"><a class="paragraph__note-ref" href="#ref-center-s-1">1</a> C. Poliquin fut un éminent spécialiste canadien du développement de la force, auteur de nombreux ouvrages dont The Poliquin Principles - 1997, 2006</li>
+          <li id="note-center-s-2"><a class="paragraph__note-ref" href="#ref-center-s-2">2</a> C. Poliquin fut un éminent spécialiste canadien du développement de la force, auteur de nombreux ouvrages dont The Poliquin Principles - 1997, 2006</li>
+          <li id="note-center-s-3"><a class="paragraph__note-ref" href="#ref-center-s-3">3</a> C. Poliquin fut un éminent spécialiste canadien du développement de la force, auteur de nombreux ouvrages dont The Poliquin Principles - 1997, 2006</li>
+      </ol>
+    </div>
+    <a class="cta t-body-cta" href="#" data-element="cta">Button</a>
+  </section>
+
+<section class="testimonials" data-component="testimonials" data-slider="off" data-size="s">
+    <header class="testimonials__header" data-element="header">
+      <div class="testimonials__title">
+        <p class="t-surtitle-s">Blandit dapibus erat.</p>
+        <h2 class="t-title-m">Duis nisl odio, blandit vel quam eget</h2>
+      </div>
+      <p class="t-body-s">Vestibulum ex metus, rhoncus non diam vitae, euismod posuere mi. Blandit dapibus erat.</p>
+    </header>
+    <ul class="testimonials__grid" data-element="cards">
+        <li class="card-testimonial" data-element="card">
+          <blockquote class="card-testimonial__quote t-body-s"><p>Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p></blockquote>
+          <div class="card-testimonial__people">
+            <span class="card-testimonial__avatar"><img src="assets/avatar.svg" alt=""></span>
+            <span class="card-testimonial__name t-body-xs"><span class="t-body-xs-bold">Nulla Dapibus</span>Nunc sollicitudin semper</span>
+          </div>
+        </li>
+        <li class="card-testimonial" data-element="card">
+          <blockquote class="card-testimonial__quote t-body-s"><p>Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p></blockquote>
+          <div class="card-testimonial__people">
+            <span class="card-testimonial__avatar"><img src="assets/avatar.svg" alt=""></span>
+            <span class="card-testimonial__name t-body-xs"><span class="t-body-xs-bold">Nulla Dapibus</span>Nunc sollicitudin semper</span>
+          </div>
+        </li>
+        <li class="card-testimonial" data-element="card">
+          <blockquote class="card-testimonial__quote t-body-s"><p>Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p></blockquote>
+          <div class="card-testimonial__people">
+            <span class="card-testimonial__avatar"><img src="assets/avatar.svg" alt=""></span>
+            <span class="card-testimonial__name t-body-xs"><span class="t-body-xs-bold">Nulla Dapibus</span>Nunc sollicitudin semper</span>
+          </div>
+        </li>
+        <li class="card-testimonial" data-element="card">
+          <blockquote class="card-testimonial__quote t-body-s"><p>Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p></blockquote>
+          <div class="card-testimonial__people">
+            <span class="card-testimonial__avatar"><img src="assets/avatar.svg" alt=""></span>
+            <span class="card-testimonial__name t-body-xs"><span class="t-body-xs-bold">Nulla Dapibus</span>Nunc sollicitudin semper</span>
+          </div>
+        </li>
+        <li class="card-testimonial" data-element="card">
+          <blockquote class="card-testimonial__quote t-body-s"><p>Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p></blockquote>
+          <div class="card-testimonial__people">
+            <span class="card-testimonial__avatar"><img src="assets/avatar.svg" alt=""></span>
+            <span class="card-testimonial__name t-body-xs"><span class="t-body-xs-bold">Nulla Dapibus</span>Nunc sollicitudin semper</span>
+          </div>
+        </li>
+        <li class="card-testimonial" data-element="card">
+          <blockquote class="card-testimonial__quote t-body-s"><p>Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum Phasellus tellus purus, pellentesque eu velit vel, faucibus maximus nunc. Donec ut eros sit amet ipsum</p></blockquote>
+          <div class="card-testimonial__people">
+            <span class="card-testimonial__avatar"><img src="assets/avatar.svg" alt=""></span>
+            <span class="card-testimonial__name t-body-xs"><span class="t-body-xs-bold">Nulla Dapibus</span>Nunc sollicitudin semper</span>
+          </div>
+        </li>
+    </ul>
+  </section>
+
+<section class="faq" data-component="faq" data-size="s">
+    <header class="faq__header" data-element="header">
+      <h2 class="t-title-m">Maecenas uisque consectetur</h2>
+      <p class="t-body-s">Vestibulum ex metus, rhoncus non diam vitae, euismod posuere mi. Blandit dapibus erat.</p>
+    </header>
+    <div class="faq__list" data-element="list">
+      <details class="faq-item" name="faq-s" open="" data-element="question">
+        <summary class="faq-item__question t-body-m">Lorem ipsum dolor sit amet ? <svg class="faq-item__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"></path></svg></summary>
+        <p class="faq-item__answer t-body-s">Vivamus tincidunt malesuada lorem eget sodales. Praesent sit amet risus augue. Aliquam gravida posuere lectus ut volutpat. Quisque sed tortor vel tortor tincidunt tristique id nec urna. Nunc tempus felis ante, eget commodo ex ullamcorper eu. Cras vel tincidunt urna. Aliquam tempor tincidunt augue, in iaculis neque consectetur et.</p>
+      </details>
+      <details class="faq-item" name="faq-s" data-element="question">
+        <summary class="faq-item__question t-body-m">Lorem ipsum dolor sit amet ? <svg class="faq-item__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"></path></svg></summary>
+        <p class="faq-item__answer t-body-s">Vivamus tincidunt malesuada lorem eget sodales. Praesent sit amet risus augue. Aliquam gravida posuere lectus ut volutpat. Quisque sed tortor vel tortor tincidunt tristique id nec urna. Nunc tempus felis ante, eget commodo ex ullamcorper eu. Cras vel tincidunt urna. Aliquam tempor tincidunt augue, in iaculis neque consectetur et.</p>
+      </details>
+      <details class="faq-item" name="faq-s" data-element="question">
+        <summary class="faq-item__question t-body-m">Lorem ipsum dolor sit amet ? <svg class="faq-item__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"></path></svg></summary>
+        <p class="faq-item__answer t-body-s">Vivamus tincidunt malesuada lorem eget sodales. Praesent sit amet risus augue. Aliquam gravida posuere lectus ut volutpat. Quisque sed tortor vel tortor tincidunt tristique id nec urna. Nunc tempus felis ante, eget commodo ex ullamcorper eu. Cras vel tincidunt urna. Aliquam tempor tincidunt augue, in iaculis neque consectetur et.</p>
+      </details>
+    </div>
+  </section>
+
+<section class="logos" data-component="logos" data-columns="8" data-size="s">
+    <header class="logos__header" data-element="header">
+      <h2 class="t-title-m">Grid (8 columns)</h2>
+      <p class="t-body-s">Nam eleifend nisl tellus, porta lacinia</p>
+    </header>
+    <ul class="logos__grid" data-element="grid">
+      <li class="logos__item"><img src="assets/logo-client.svg" alt="Nom du client"></li>
+      <li class="logos__item"><img src="assets/logo-client.svg" alt="Nom du client"></li>
+      <li class="logos__item"><img src="assets/logo-client.svg" alt="Nom du client"></li>
+      <li class="logos__item"><img src="assets/logo-client.svg" alt="Nom du client"></li>
+      <li class="logos__item"><img src="assets/logo-client.svg" alt="Nom du client"></li>
+      <li class="logos__item"><img src="assets/logo-client.svg" alt="Nom du client"></li>
+      <li class="logos__item"><img src="assets/logo-client.svg" alt="Nom du client"></li>
+      <li class="logos__item"><img src="assets/logo-client.svg" alt="Nom du client"></li>
+    </ul>
+  </section>
+
+<section class="push" data-component="push" data-style="double" data-size="m">
+    <header class="push__header" data-element="header">
+      <h2 class="t-title-l">2 columns</h2>
+      <p class="t-body-s">Nam eleifend nisl tellus, porta lacinia</p>
+    </header>
+      <div class="push__items">
+        <article class="push__item" data-element="item">
+          <figure class="push__media"><img src="assets/placeholder.svg" alt=""></figure>
+          <div class="push__text">
+            <h3 class="t-title-l" data-element="title">Lorem ipsum</h3>
+            <p class="t-title-s" data-element="subtitle">Nam eleifend nisl tellus, porta lacinia lectus sollicitudin non.</p>
+            <div class="cta-wrap"><a class="cta cta--light t-body-cta" href="#" data-element="cta">Lorem Ipsum</a></div>
+          </div>
+        </article>
+        <article class="push__item" data-element="item">
+          <figure class="push__media"><img src="assets/placeholder.svg" alt=""></figure>
+          <div class="push__text">
+            <h3 class="t-title-l" data-element="title">Lorem ipsum</h3>
+            <p class="t-title-s" data-element="subtitle">Nam eleifend nisl tellus, porta lacinia lectus sollicitudin non.</p>
+            <div class="cta-wrap"><a class="cta cta--light t-body-cta" href="#" data-element="cta">Lorem Ipsum</a></div>
+          </div>
+        </article>
+      </div>
+  </section>
+
+<footer class="footer" data-component="footer">
+    <nav class="footer__breadcrumb t-body-xs" aria-label="Fil d’ariane" data-element="breadcrumb">
+      <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#">Page</a></li>
+          <li><a href="#">Page</a></li>
+          <li><a href="#">Page</a></li>
+          <li><a href="#">Page</a></li>
+          <li><a href="#">Page</a></li>
+      </ol>
+    </nav>
+
+    <div class="footer__logo" data-element="logo">
+      <a href="#"><img src="assets/logo.svg" alt="Accueil"></a>
+    </div>
+
+    <div class="footer__infos" data-element="infos">
+      <div class="footer__about">
+        <p class="t-body-m">Lorem ipsum</p>
+        <p class="t-body-s">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris</p>
+        <a class="link t-body-cta" href="#">Lorem Ipsum <svg class="icon" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5.5H.5v7h7v-3M4.5.5h3v3M7.5.5 3.5 4.5"></path></svg></a>
+      </div>
+      <nav class="footer__columns" aria-label="Plan du site">
+        <div class="footer__column" data-element="column">
+          <p class="t-body-xs-bold">Lorem ipsum</p>
+          <ul class="t-body-xs">
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+          </ul>
+        </div>
+        <div class="footer__column" data-element="column">
+          <p class="t-body-xs-bold">Lorem ipsum</p>
+          <ul class="t-body-xs">
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+          </ul>
+        </div>
+        <div class="footer__column" data-element="column">
+          <p class="t-body-xs-bold">Lorem ipsum</p>
+          <ul class="t-body-xs">
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+          </ul>
+        </div>
+        <div class="footer__column" data-element="column">
+          <p class="t-body-xs-bold">Lorem ipsum</p>
+          <ul class="t-body-xs">
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+            <li><a href="#">Lorem ipsum</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <nav class="footer__legal t-body-s" aria-label="Informations légales" data-element="legal">
+      <ul>
+        <li><a href="#">Mentions légales</a></li>
+        <li><a href="#">Politiques de confidentialité</a></li>
+        <li><a href="#">Honoraires de négociation</a></li>
+        <li><a href="#">Remises</a></li>
+        <li><a href="#">Plan du site</a></li>
+        <li><a href="#">Plan d’accès</a></li>
+      </ul>
+    </nav>
+  </footer>
+  <script src="scripts/testimonials-slider.js"></script>
+  <script src="scripts/logos-carousel.js"></script>
+  <script src="scripts/push-slider.js"></script>
+
+</body>
+</html>

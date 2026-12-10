@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Bloc : push  (Figma › Contenus › push — node 4:1844)
+   data-style : "left" | "right" | "slider" | "double"
+   data-size  : "s" | "m" | "l" | "xl" | "full" → marges latérales
+   Le texte posé sur l'image est en blanc (fond image + voile).
+   ========================================================================== */
+.push {
+  --container: var(--container-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding: var(--space-xxl) 0 0;
+  background: var(--surface);
+  color: var(--contrast-high);
+}
+.push[data-size="s"]    { --container: var(--container-s); }
+.push[data-size="l"]    { --container: var(--container-l); }
+.push[data-size="xl"]   { --container: var(--container-xl); }
+.push[data-size="full"] { --container: var(--container-full); }
+
+/* En-tête du bloc */
+.push__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  padding-inline: 12px;
+  overflow-wrap: break-word;
+}
+
+/* Visuel + texte */
+.push__items { display: flex; flex-direction: column; gap: var(--space-s); }
+
+.push__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 375px;
+  overflow: hidden;
+  background: #b3b3b3;
+  color: var(--color-aa-white);
+}
+.push__media,
+.push__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.push__item::before {      /* voile de lisibilité (slider : 50 %) */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, var(--push-veil, 0));
+  pointer-events: none;
+}
+.push[data-style="slider"] { --push-veil: .5; }
+
+.push__text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--grid-1-col);
+  overflow-wrap: break-word;
+}
+.push__text .cta-wrap { padding-top: var(--space-m); }
+
+/* Slider */
+.push__track { display: flex; transition: transform .5s ease; }
+.push__track > .push__item { flex: 0 0 100%; }
+.push__viewport { position: relative; overflow: hidden; }
+.push__arrows {
+  position: absolute;
+  inset: 50% 0 auto 0;
+  display: flex;
+  justify-content: space-between;
+  padding-inline: var(--grid-quarter-col);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.push__arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--color-aa-bright);
+  color: var(--color-aa-black);
+  opacity: .7;
+  pointer-events: auto;
+}
+.push__arrow:hover { opacity: 1; }
+.push__arrow svg { width: 19px; height: 19px; }
+.push__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: flex;
+  padding: var(--space-xs);
+  transform: translateX(-50%);
+}
+.push__dot {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 16px;
+}
+.push__dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: #ccc;
+  opacity: .7;
+}
+.push__dot[aria-current="true"]::before {
+  width: 11.2px;
+  height: 11.2px;
+  border-radius: 5.6px;
+  background: var(--accent);
+}
+.push[data-style="slider"] .push__text { align-items: center; text-align: center; }
+
+@media (min-width: 1024px) {
+  .push { gap: var(--space-l); }
+  .push__header {
+    align-items: center;
+    gap: var(--space-s);
+    text-align: center;
+  }
+  .push__header .t-body-s { max-width: 448px; }
+  .push__items { padding-inline: var(--container); }
+
+  .push__item { min-height: 0; aspect-ratio: 1296 / 555.42; }
+  .push__text {
+    width: 640px;                  /* largeur fixe dans Figma (8 col à 1920) */
+    max-width: 100%;
+    padding: var(--grid-demi-col);
+  }
+
+  .push[data-style="right"] .push__text {
+    margin-left: auto;
+    align-items: flex-end;
+    text-align: right;
+  }
+  .push[data-style="slider"] .push__text { margin-inline: auto; }
+
+  .push[data-style="double"] .push__items { flex-direction: row; gap: var(--grid-demi-col); }
+  .push[data-style="double"] .push__item { flex: 1 1 0; aspect-ratio: 710 / 400; padding-inline: var(--grid-demi-col); }
+  .push[data-style="double"] .push__text { width: 100%; }
+}

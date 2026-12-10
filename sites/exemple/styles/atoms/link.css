@@ -1,0 +1,18 @@
+/* ==========================================================================
+   Atome : Link  (Figma › Atomes › CTA › Link — secondaire souligné)
+   ========================================================================== */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xxxs);
+  border-bottom: 1px solid var(--cta-outlined);
+  color: var(--cta-outline-foreground);
+  white-space: nowrap;
+  transition: color .2s, border-color .2s;
+}
+.link:hover,
+.link:focus-visible {
+  color: var(--cta-outline-foreground-hover);
+  border-color: var(--cta-outline-hover);
+}
+.link .icon { width: 8px; height: 8px; }

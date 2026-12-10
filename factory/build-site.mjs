@@ -39,7 +39,27 @@ const project = fs.existsSync(path.join(PROJ, 'project.json')) ? load(path.join(
 const blocksCfg = load(path.join(HERE, 'blocks.json'));
 const variables = load(path.join(PROJ, 'variables.json'));
 const pageFiles = fs.readdirSync(path.join(PROJ, 'pages')).filter(f => f.endsWith('.json')).sort();
-const pages = pageFiles.map(f => load(path.join(PROJ, 'pages', f))).filter(p => p.blocks && p.blocks.length);
+// Format compact de extract-page.js (table de chaînes, tableaux) → objets
+function expand(page) {
+  // Format structure (extract-structure.js) : [id, composant, "prop=val, …", [masqués]]
+  if (Array.isArray(page.blocks) && Array.isArray(page.blocks[0])) {
+    page.blocks = page.blocks.map(([id, set, variant, hidden]) => {
+      if (set.startsWith('!')) return { name: set.slice(1), type: variant, skipped: true };
+      const v = {};
+      for (const part of String(variant).split(',')) { const i = part.indexOf('='); if (i > 0) v[part.slice(0, i).trim()] = part.slice(i + 1).trim(); }
+      return { id, set, variant: v, booleans: Object.fromEntries((hidden || []).map(h => [h, false])), texts: [], images: [], structureOnly: true };
+    });
+    return page;
+  }
+  if (!page.strings) return page;
+  const S = page.strings;
+  for (const b of page.blocks || []) {
+    if (b.texts) b.texts = b.texts.map(a => Array.isArray(a) ? (a.length > 5 ? { t: S[a[0]], x: a[1], y: a[2], w: a[3], h: a[4], d: S[a[5]] } : { t: S[a[0]], x: a[1], y: a[2], w: a[3], h: a[4] }) : a);
+    if (b.images) b.images = b.images.map(a => Array.isArray(a) ? { hash: a[0], x: a[1], y: a[2], w: a[3], h: a[4] } : a);
+  }
+  return page;
+}
+const pages = pageFiles.map(f => expand(load(path.join(PROJ, 'pages', f)))).filter(p => p.blocks && p.blocks.length);
 const imagesDir = path.join(PROJ, 'images');
 const images = fs.existsSync(imagesDir) ? fs.readdirSync(imagesDir) : [];
 const report = [`# Rapport de génération — ${project.name}`, '', `Généré le ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`, ''];
@@ -104,6 +124,8 @@ function fillInPage({ comp, want, block, hide, repeat, imgMap }) {
     return idx === undefined ? all : all.slice(+idx, +idx + 1);
   };
   for (const spec of hide) pick(spec).forEach(el => el.remove());
+  // Mode structure : gabarit tel quel (contenus de remplissage), sans appariement
+  if (block.structureOnly) return { html: sec.outerHTML, log, changed: 0, texts: 0, placed: 0, images: 0, variant: got };
 
   // Slots de texte : éléments visibles portant du texte en propre
   const visible = el => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden'; };
@@ -225,7 +247,7 @@ for (const page of sitePages) {
     if (res.error) { report.push(`- ❌ ${block.set} : ${res.error}`); continue; }
     info.css.forEach(c => css.add(c)); info.js.forEach(j => js.add(j)); info.inline.forEach(s => inline.add(s));
     parts.push({ key, html: res.html });
-    report.push(`- ${block.set} (${res.variant || 'unique'}) : ${res.changed}/${res.texts} textes modifiés, ${res.placed}/${res.images} images`);
+    report.push(block.structureOnly ? `- ${block.set} (${res.variant || 'unique'})` : `- ${block.set} (${res.variant || 'unique'}) : ${res.changed}/${res.texts} textes modifiés, ${res.placed}/${res.images} images`);
     res.log.forEach(l => report.push(`  - ${l}`));
   }
   await ctx.close();

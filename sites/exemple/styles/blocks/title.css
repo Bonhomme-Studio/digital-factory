@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Bloc : title  (Figma › Contenus › title — node 3:415)
+   Variantes : data-style="left" | "center"
+   Options : sur-titre, description, CTA (0 à 3) — supprimer l'élément HTML
+   ========================================================================== */
+.title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-xxl) var(--container, var(--container-m)) 0;
+  background: var(--surface);
+  color: var(--contrast-high);
+  text-align: center;
+}
+.title-block__title {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow-wrap: break-word;
+}
+.title-block__description { width: 100%; }
+.title-block[data-style="left"] { align-items: flex-start; text-align: left; }
+
+.title-block__ctas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxxs);
+  width: 100%;
+}
+.title-block__ctas .cta { width: 100%; }
+
+@media (min-width: 1024px) {
+  .title-block__ctas { flex-direction: row; width: auto; }
+  .title-block__ctas .cta { width: auto; }
+  .title-block[data-style="left"] .title-block__description { width: 448px; max-width: 100%; }
+  .title-block[data-style="center"] .title-block__description { width: auto; }
+}

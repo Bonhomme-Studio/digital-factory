@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Bloc : data  (Figma › Tools › data — node 32:41947)
+   data-style : "gauge-colored" | "gauge-neutral" | "numbers"
+   Jauge : <svg class="gauge"> avec style="--value: 66" (0 à 100).
+   Couleur auto (gauge-colored) : data-tone="error|warning|success" ;
+   sans data-tone, scripts/data.js l'attribue selon la valeur
+   (< 50 : error, 50–79 : warning, ≥ 80 : success).
+   ========================================================================== */
+.data {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxl);
+  background: var(--surface);
+  color: var(--contrast-high);
+}
+.data__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-xxl) var(--container-s) 0;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+.data__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  margin: 0;
+  padding: 0 var(--container-m);
+  list-style: none;
+}
+.data__item {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xxs);
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+/* Jauge (Atomes › Data) */
+.gauge-wrap { position: relative; width: 200px; height: 200px; --tone: var(--contrast-medium); }
+.gauge { width: 100%; height: 100%; transform: rotate(-90deg); }
+.gauge circle { fill: none; stroke-width: 12; }
+.gauge__track { stroke: var(--contrast-low); }
+.gauge__bar {
+  stroke: var(--tone);
+  stroke-linecap: round;
+  stroke-dasharray: var(--value, 0) 100;
+  transition: stroke-dasharray .8s ease;
+}
+.gauge-wrap .data__value {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.data[data-style="gauge-colored"] .gauge-wrap .data__value { color: var(--tone); }
+.data[data-style="gauge-colored"] [data-tone="error"]   { --tone: var(--color-aa-error); }
+.data[data-style="gauge-colored"] [data-tone="warning"] { --tone: var(--color-aa-warning); }
+.data[data-style="gauge-colored"] [data-tone="success"] { --tone: var(--color-aa-success); }
+
+@media (min-width: 1024px) {
+  .data__list { flex-direction: row; align-items: flex-start; }
+}

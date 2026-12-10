@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Bloc : fil d'Ariane  (Figma › Tools › fil d'arianne — node 68:12875)
+   <nav class="breadcrumb" aria-label="Fil d'Ariane"> > ol > li > a | span[aria-current]
+   Premier niveau en contraste fort, suivants et séparateurs en contraste moyen.
+   Sur une ligne ; défile horizontalement si le chemin dépasse la largeur.
+   ========================================================================== */
+.breadcrumb {
+  padding: var(--space-s) var(--grid-1-col);
+  border-block: 1px solid var(--contrast-low);
+  background: var(--surface);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.breadcrumb::-webkit-scrollbar { display: none; }
+.breadcrumb ol {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxxs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: nowrap;
+  font: 400 var(--font-size-xs)/1.4 var(--font-family-body);
+  color: var(--contrast-medium);
+}
+.breadcrumb li { display: flex; gap: var(--space-xxxs); }
+.breadcrumb li + li::before { content: "/"; }
+.breadcrumb li:first-child { color: var(--contrast-high); }
+.breadcrumb a { color: inherit; text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent); }
+.breadcrumb a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
