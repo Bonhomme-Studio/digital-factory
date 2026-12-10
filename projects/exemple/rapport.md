@@ -1,6 +1,6 @@
 # Rapport de génération — Exemple Digital Factory
 
-Généré le 2026-12-10 19:21
+Généré le 2026-12-10 22:20
 Starter : version 1.2.2
 
 
@@ -35,10 +35,9 @@ Starter : version 1.2.2
 - push (style=double size=m) : 1/8 textes modifiés, 2/2 images
 - footer (unique) : 0/44 textes modifiés, 0/0 images
   - textes Figma non placés : "/", "/", "/", "/", "/"
+- Fil d'Ariane (1) : Accueil
 - ⚠️ Boutons et liens sans destination (12) : « Entrée 01 » (header) ×2 ; « Entrée 02 » (header) ×2 ; « Entrée 03 » (header) ×2 ; « Entrée 04 » (header) ×2 ; « Entrée 05 » (header) ×2 ; « Entrée 06 » (header) ×2 ; « Expertises » (header) ×2 ; « Lorem Ipsum » (header) ×7 ; « Newsletter » (header) ; « Button » (paragraph) ×2 ; « Lorem Ipsum » (editorial) ×6 ; « Lorem Ipsum » (push) ×2
-- Pied de page (10 sans lien) :
-  - ✅ « Home » → index.html
-  - ⚠️ « Page » → aucun lien ×5
+- Pied de page (9 sans lien) :
   - ⚠️ « (sans libellé) » → aucun lien
   - ⚠️ « Lorem Ipsum » → aucun lien
   - ⚠️ « Lorem ipsum » → aucun lien ×20
@@ -59,7 +58,7 @@ Starter : version 1.2.2
 
 ## Avant publication — questions à poser
 
-- ❓ 22 bouton(s) ou lien(s) sans destination (détail par page ci-dessus, pied de page compris) : les poser dans Figma (prototype « Navigate to » / « Open link » sur les planches Desktop 1920) ou valider les suggestions.
+- ❓ 21 bouton(s) ou lien(s) sans destination (détail par page ci-dessus, pied de page compris) : les poser dans Figma (prototype « Navigate to » / « Open link » sur les planches Desktop 1920) ou valider les suggestions.
 - Aucun formulaire.
 
 - ❓ Le site doit-il utiliser Google Analytics ? Si oui : identifiant G-XXXX dans project.json ("analytics": { "ga4": "…" }) → bandeau de cookies ajouté automatiquement.

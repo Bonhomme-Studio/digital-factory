@@ -30,6 +30,7 @@ Lecture économe : structure de toutes les planches en un appel (~1 Ko/page), pu
 4. Fichier Figma : page « Library » + page « 01 - DA » avec les planches du site, nommées
    « NN - Nom - Desktop 1920 / Desktop 1440 / Mobile 375 » (numéro = ordre, 01 = accueil). Multilingue : code langue
    en majuscules dans le nom (« 01 - Homepage - EN - Desktop 1920 ») ; sans code = langue par défaut ; aucun code = site monolingue.
+   Arborescence : « 02.1 - Nom » = enfant de « 02 » ; le fil d'Ariane est reconstruit au build (vérifier le chemin dans le rapport).
    Recopier `n` et `lang` de la structure dans chaque fichier de page (nom : NN-<nom>[-<lang>].json).
    `factory/figma/list-pages.js` → id de la page DA ; `factory/figma/extract-structure.js` sur cette page (un appel)
    → pages, ordre, id des planches.

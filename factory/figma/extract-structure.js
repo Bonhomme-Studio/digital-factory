@@ -11,6 +11,7 @@
 // Multilingue : code langue en majuscules dans le nom (« 01 - Homepage - EN - Desktop 1920 »).
 // Sans code langue, la planche est dans la langue par défaut du site ; aucune planche avec
 // code langue = site monolingue. Les versions d'une même page partagent le même numéro.
+// Arborescence : « 02.1 - Article » est une page enfant de « 02 - … » (fil d'Ariane, données structurées).
 //
 // Ne lit que la liste des blocs (composant, variante, éléments masqués), sans les contenus.
 // Format : { pages: [{ page, n, lang, frame: { id, w }, frames: [ids], blocks: [[id, composant, "prop=val, …", [masqués]]] }] }
@@ -35,10 +36,12 @@ for (const b of boards) {
   const lang = lm ? lm[1].toLowerCase() : null;
   if (lm) name = name.replace(lm[0], ' ');
   name = clean(name).replace(/[\s\-–—_/|·:]+$/, '').replace(/\s*[\-–—]\s*[\-–—]\s*/g, ' - ').trim();
-  const num = (name.match(/^(\d+)\s*[-–—.)_]\s*/) || [])[1];
-  if (num) name = name.replace(/^\d+\s*[-–—.)_]\s*/, '').trim();
+  // Numéro : « 02 » = page de premier niveau, « 02.1 » = page enfant de 02 (fil d'Ariane)
+  const nm = name.match(/^(\d+(?:\.\d+)*)\s*[-–—)_]\s*/);
+  const num = nm ? nm[1].split('.').map(Number).join('.') : null;
+  if (nm) name = name.slice(nm[0].length).trim();
   const key = (name || b.group || b.f.name) + '|' + (lang || '');
-  if (!groups.has(key)) groups.set(key, { frames: [], num: num ? +num : null, lang });
+  if (!groups.has(key)) groups.set(key, { frames: [], num, lang });
   groups.get(key).frames.push(b.f);
 }
 const pages = [];
@@ -58,7 +61,8 @@ for (const [key, { frames, num, lang }] of groups) {
   const ax = frame.absoluteTransform[0][2], ay = frame.absoluteTransform[1][2];
   pages.push({ page: name, n: num, ...(lang ? { lang } : {}), frame: { id: frame.id, w: Math.round(frame.width) }, frames: frames.map(f => f.id), blocks, _n: num, _x: ax, _y: ay });
 }
-pages.sort((a, b) => (a._n != null && b._n != null ? a._n - b._n : Math.abs(a._x - b._x) > 200 ? a._x - b._x : a._y - b._y));
+const cmpN = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] ?? -1) - (y[i] ?? -1); if (d) return d; } return 0; };
+pages.sort((a, b) => (a._n != null && b._n != null ? cmpN(a._n, b._n) : Math.abs(a._x - b._x) > 200 ? a._x - b._x : a._y - b._y));
 pages.forEach(p => { delete p._n; delete p._x; delete p._y; });
 // Langues regroupées : d'abord la langue par défaut (sans code), puis chaque langue dans l'ordre des pages
 pages.sort((a, b) => (a.lang || '').localeCompare(b.lang || '') || 0);

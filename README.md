@@ -46,14 +46,19 @@ en fichiers, sans transiter par la conversation.
    « NN - Nom de la page - Support largeur » : « 01 - Homepage - Desktop 1920 », « 01 - Homepage - Desktop 1440 »,
    « 01 - Homepage - Mobile 375 ». Les planches peuvent être rangées dans une section. Le numéro donne l'ordre
    des pages (01 = accueil), le nom donne la page ; seule la planche la plus large est lue.
-5. **Multilingue** : on duplique les planches et on ajoute le code langue en majuscules dans leur nom, en gardant
+5. **Arborescence et fil d'Ariane** : le numéro des planches donne l'arborescence. « 02 - Expertises » est une page
+   de premier niveau, « 02.1 - Identité de marque » une page enfant de 02. Le fil d'Ariane (bloc « fil d'arianne » et
+   fil du pied de page) est reconstruit à chaque génération d'après cette arborescence (Accueil › Expertises ›
+   Identité de marque), quels que soient les textes posés dans la maquette ; les données structurées BreadcrumbList
+   suivent le même chemin. Inutile de le tenir à jour dans Figma.
+6. **Multilingue** : on duplique les planches et on ajoute le code langue en majuscules dans leur nom, en gardant
    le même numéro : « 01 - Homepage - EN - Desktop 1920 ». Une planche sans code langue est dans la langue par
    défaut du projet (`lang` de project.json, français par défaut) ; si aucune planche ne porte de code langue, le
    site est monolingue. La langue par défaut est publiée à la racine, chaque autre langue dans son dossier (`en/`),
    avec un sélecteur de langue dans le pied de page et les balises `hreflang` qui relient les versions d'une même
    page (même numéro). Toute retouche de mise en page se fait dans chaque langue ; seules les planches modifiées
    sont relues. Titles et descriptions par langue dans seo.json : clé « Nom de page@en ».
-6. Une planche ne contient que des **instances des composants**, empilées de haut en bas,
+7. Une planche ne contient que des **instances des composants**, empilées de haut en bas,
    variantes et éléments masqués réglés via les propriétés du composant. Pas d'instance détachée.
 
 ### Génération

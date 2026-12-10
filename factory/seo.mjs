@@ -54,11 +54,10 @@ export function jsonLd(ctx, project, page, sitePages, bodyHtml, meta) {
   graph.push({ '@type': 'Organization', ...(project.organization || {}), '@id': orgId, name: (project.organization && project.organization.name) || project.name, url: ctx.base || undefined,
     logo: ctx.favicon && ctx.base ? ctx.base + ctx.favicon : undefined });
   graph.push({ '@type': 'WebPage', '@id': url(page.file) + '#webpage', url: ctx.base ? url(page.file) : undefined, name: meta.title, description: meta.description || undefined, isPartOf: { '@id': (ctx.base || '') + '#website' } });
-  if (!/(^|\/)index\.html$/.test(page.file)) {
-    graph.push({ '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: sitePages[0].page, item: ctx.base ? url(sitePages[0].file) : undefined },
-      { '@type': 'ListItem', position: 2, name: page.page, item: ctx.base ? url(page.file) : undefined },
-    ] });
+  const trail = page.trail || [sitePages[0], page];
+  if (trail.length > 1) {
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: trail.map((q, i) => (
+      { '@type': 'ListItem', position: i + 1, name: q.label || q.page, item: ctx.base ? url(q.file) : undefined })) });
   }
   // FAQ : chaque <details data-element="question"> → Question / réponse
   const qa = [...bodyHtml.matchAll(/<details[^>]*data-element="question"[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]

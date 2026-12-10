@@ -220,6 +220,24 @@ const sitePages = pages.map(p => {
   if (isFirst) firstOf[lang] = true;
   return { ...p, lang, file: dir + (isFirst ? 'index.html' : `${slugify(p.page)}.html`) };
 });
+// Arborescence (fil d'Ariane) : numéro « 2.1 » = enfant de « 2 » dans la même langue ; l'accueil en tête.
+// Un champ "parent" (nom de page) dans le fichier de page prime sur le numéro.
+const homeOf = lang => sitePages.find(q => q.lang === lang && !q.is404 && /(^|\/)index\.html$/.test(q.file));
+const parentOf = p => {
+  if (p.parent) return sitePages.find(q => q.lang === p.lang && slugify(q.page) === slugify(p.parent)) || null;
+  if (p.n == null || !String(p.n).includes('.')) return null;
+  const pn = String(p.n).split('.').slice(0, -1).join('.');
+  return sitePages.find(q => q.lang === p.lang && String(q.n) === pn) || null;
+};
+const trailOf = p => {
+  const chain = []; let q = p, guard = 0;
+  while (q && guard++ < 10) { chain.unshift(q); q = parentOf(q); }
+  const home = homeOf(p.lang);
+  if (home && chain[0] !== home) chain.unshift(home);
+  if (home) home.label = HOME_LABEL[home.lang] || home.page;
+  return chain;
+};
+const HOME_LABEL = { fr: 'Accueil', en: 'Home', de: 'Startseite', it: 'Home', es: 'Inicio' };
 // Correspondances entre langues : même numéro de planche, sinon même rang dans la langue
 const counterpart = (page, lang) => {
   const same = sitePages.filter(q => q.lang === lang && !q.is404);
@@ -460,6 +478,18 @@ for (const page of sitePages) {
       const target = pagesByLang(page.lang).get(label) || (label === 'accueil' || label === 'home' ? (page.lang === DEFAULT_LANG ? 'index.html' : `${page.lang}/index.html`) : null);
       return target ? `<a ${a}href="${target}"${b}>${inner}</a>` : m;
     });
+  // Fil d'Ariane dynamique (bloc « fil d'arianne » et fil du pied de page) : reconstruit d'après
+  // l'arborescence du site, quels que soient les textes de la maquette.
+  page.trail = trailOf(page);
+  {
+    const label = q => (q === homeOf(page.lang) ? (HOME_LABEL[page.lang] || q.page) : q.page);
+    const items = page.trail.map((q, i) => i === page.trail.length - 1
+      ? `<li><span aria-current="page">${label(q)}</span></li>`
+      : `<li><a href="${q.file}">${label(q)}</a></li>`).join('');
+    let n = 0;
+    body = body.replace(/(<nav\b[^>]*(?:data-component="breadcrumb"|data-element="breadcrumb")[^>]*>\s*<ol\b[^>]*>)[\s\S]*?(<\/ol>)/g, (m, a, c) => { n++; return a + items + c; });
+    if (n) report.push(`- Fil d'Ariane (${n}) : ${page.trail.map(label).join(' › ')}`);
+  }
   // Liens : boutons et liens restés sans destination (suggestion si le libellé évoque une page) ;
   // pied de page détaillé lien par lien.
   {
