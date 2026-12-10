@@ -72,7 +72,44 @@ copy('scripts', 'scripts', src => !src.endsWith('grid-overlay.js'));
 copy('assets', 'assets');
 fs.writeFileSync(path.join(OUT, 'styles/tokens.css'), buildTokens(variables));
 fs.mkdirSync(path.join(OUT, 'assets/img'), { recursive: true });
-for (const f of images) fs.copyFileSync(path.join(imagesDir, f), path.join(OUT, 'assets/img', f));
+
+// Images responsives : AVIF (WebP en secours) en 640, 1280 et 1920 px de large, sans agrandissement.
+// Les originaux restent dans projects/<slug>/images/ et ne sont pas publiés.
+const WIDTHS = [640, 1280, 1920];
+const variants = {};
+{
+  let sharp = null;
+  try { sharp = (await import('sharp')).default; } catch { console.warn('sharp absent : images publiées sans optimisation (npm i)'); }
+  for (const f of images) {
+    const hash = f.replace(/\.[^.]+$/, '');
+    const src = path.join(imagesDir, f);
+    if (!sharp) { fs.copyFileSync(src, path.join(OUT, 'assets/img', f)); continue; }
+    const meta = await sharp(src).metadata();
+    if (meta.width < 200) { variants[hash] = { widths: [meta.width], ratio: meta.height / meta.width }; continue; }
+    const widths = WIDTHS.filter(w => w < meta.width);
+    if (!widths.length || meta.width < WIDTHS[WIDTHS.length - 1]) widths.push(Math.min(meta.width, WIDTHS[WIDTHS.length - 1]));
+    const uniq = [...new Set(widths)].sort((a, b) => a - b);
+    for (const w of uniq) {
+      const img = sharp(src).resize({ width: w, withoutEnlargement: true });
+      await img.clone().avif({ quality: 55, effort: 4 }).toFile(path.join(OUT, 'assets/img', `${hash}-${w}.avif`));
+      await img.clone().webp({ quality: 78 }).toFile(path.join(OUT, 'assets/img', `${hash}-${w}.webp`));
+    }
+    variants[hash] = { widths: uniq, ratio: meta.height / meta.width };
+  }
+}
+function pictureFor(imgTag, isFirst) {
+  const m = imgTag.match(/src="assets\/img\/([0-9a-f]+)\.[a-z]+"/);
+  if (!m || !variants[m[1]]) return imgTag;
+  const { widths, ratio } = variants[m[1]];
+  const vw = (imgTag.match(/data-vw="(\d+)"/) || [])[1] || '100';
+  const sizes = `(min-width: 1024px) ${vw}vw, 100vw`;
+  const set = ext => widths.map(w => `assets/img/${m[1]}-${w}.${ext} ${w}w`).join(', ');
+  const mid = widths.find(w => w >= 1280) || widths[widths.length - 1];
+  const w0 = widths[widths.length - 1];
+  let tag = imgTag.replace(/\s(src|srcset|sizes|data-vw|loading|width|height|fetchpriority|decoding)="[^"]*"/g, '');
+  tag = tag.replace(/^<img/, `<img src="assets/img/${m[1]}-${mid}.webp" width="${w0}" height="${Math.round(w0 * ratio)}" sizes="${sizes}" decoding="async" ${isFirst ? 'fetchpriority="high"' : 'loading="lazy"'}`);
+  return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}">${tag}</picture>`;
+}
 const fontsHref = googleFontsHref(fontFamilies(variables));
 
 // 2. Pages du site ------------------------------------------------------------------
@@ -207,7 +244,7 @@ function fillInPage({ comp, want, block, hide, repeat, imgMap }) {
     if (!bestI) { log.push(`image Figma sans emplacement (${fi.hash.slice(0, 8)})`); continue; }
     used.add(bestI.el);
     const file = imgMap[fi.hash];
-    if (file) { bestI.el.setAttribute('src', '../assets/img/' + file); bestI.el.removeAttribute('srcset'); placed++; }
+    if (file) { bestI.el.setAttribute('src', '../assets/img/' + file); bestI.el.removeAttribute('srcset'); bestI.el.setAttribute('data-vw', String(Math.max(5, Math.min(100, Math.round(bestI.b.w / window.innerWidth * 100))))); placed++; }
     else log.push(`image non téléchargée : ${fi.hash}`);
   }
   for (const el of sec.querySelectorAll('[id]')) el.id = el.id; // ids conservés
@@ -226,7 +263,9 @@ function templateInfo(file) {
   templateCache.set(file, info);
   return info;
 }
-const imgMap = Object.fromEntries(images.map(f => [f.replace(/\.[^.]+$/, ''), f]));
+// Images de moins de 200 px de large (pictos de remplissage du maître) : ignorées, le gabarit garde son visuel.
+const imgMap = Object.fromEntries(images.map(f => [f.replace(/\.[^.]+$/, ''), f])
+  .filter(([h]) => !variants[h] || Math.max(...variants[h].widths) >= 200));
 
 for (const page of sitePages) {
   const W = page.frame.w || 1920;
@@ -261,6 +300,8 @@ for (const page of sitePages) {
       const target = pageByName.get(label) || (label === 'accueil' || label === 'home' ? 'index.html' : null);
       return target ? `<a ${a}href="${target}"${b}>${inner}</a>` : m;
     });
+  let first = true;
+  body = body.replace(/<img\b[^>]*>/g, t => { const out = pictureFor(t, first); if (out !== t) first = false; return out; });
   const html = `<!doctype html>
 <html lang="${project.lang || 'fr'}">
 <head>

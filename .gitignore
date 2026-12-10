@@ -1,1 +1,3 @@
 node_modules/
+# Originaux Figma : volumineux, re-téléchargeables (download_assets) ; seules les versions optimisées sont publiées
+projects/*/images/
