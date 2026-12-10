@@ -85,7 +85,11 @@ en fichiers, sans transiter par la conversation.
 8. `node factory/build-site.mjs <slug>` : variante de chaque bloc, éléments masqués retirés, répétitions
    (cartes, questions, étapes, entrées de menu) alignées sur la maquette, chaque texte posé sur l'élément
    HTML qui porte le même texte d'origine au même endroit, chaque image à sa place, `tokens.css` régénéré.
-   Rapport : `projects/<slug>/rapport.md`.
+   Rapport : `projects/<slug>/rapport.md`. Sont aussi repris de la maquette : le **mode de couleur** de chaque
+   bloc (collection Roles → `data-mode`, fond de page commun si tous les blocs partagent le même mode), les **styles
+   de texte** changés sur une instance (ex. Title/L → Title/XL → classe `t-title-xl`) et le nom de page tiré du nom
+   de la planche (« 01 - Homepage - Desktop 1920 » → Homepage). **Logotype** : `projects/<slug>/logo.svg` (export SVG
+   du calque logo de la Library), intégré en ligne dans l'en-tête et le pied de page, en couleur du mode.
 9. FAQ : ouvrir toutes les questions dans Figma (`open=on`) pour que les réponses soient lues.
 10. Images : chaque image est publiée en AVIF (WebP en secours) en 640, 1280 et 1920 px de large, sans
    agrandissement, dans une balise `<picture>` dont `sizes` reprend la largeur occupée dans la maquette ;

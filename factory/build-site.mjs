@@ -57,13 +57,34 @@ function expand(page) {
   if (!page.strings) return page;
   const S = page.strings;
   for (const b of page.blocks || []) {
-    if (b.texts) b.texts = b.texts.map(a => Array.isArray(a) ? (a.length > 5 ? { t: S[a[0]], x: a[1], y: a[2], w: a[3], h: a[4], d: S[a[5]] } : { t: S[a[0]], x: a[1], y: a[2], w: a[3], h: a[4] }) : a);
+    if (b.texts) b.texts = b.texts.map(a => {
+      if (!Array.isArray(a)) return a;
+      const o = { t: S[a[0]], x: a[1], y: a[2], w: a[3], h: a[4] };
+      if (a.length > 5 && a[5] >= 0) o.d = S[a[5]];
+      if (a.length > 6) o.style = S[a[6]];
+      return o;
+    });
     if (b.images) b.images = b.images.map(a => Array.isArray(a) ? { hash: a[0], x: a[1], y: a[2], w: a[3], h: a[4] } : a);
     if (b.links) b.links = b.links.map(a => Array.isArray(a) ? { x: a[0], y: a[1], w: a[2], h: a[3], to: a[4] } : a);
   }
   return page;
 }
-const pages = pageFiles.map(f => expand(load(path.join(PROJ, 'pages', f)))).filter(p => p.blocks && p.blocks.length);
+// Extraction par planche (__FRAME_ID__) : extract-page.js renvoie le nom de la page Figma (« 01 - DA »),
+// commun à toutes les planches. Le nom et la langue de la page du site viennent alors du nom de la planche
+// (« 01 - Homepage - EN - Desktop 1920 » → Homepage, en), selon les règles d'extract-structure.js.
+function fromFrameName(page) {
+  const fname = page.frame && page.frame.name;
+  if (!fname || !/^\s*\d+\s*[-–—.)_]/.test(fname)) return page;
+  let name = fname;
+  const lm = name.match(/(?:^|[\s\-–—_/|·:])(FR|EN|DE|IT|ES|PT|NL|ZH|JA|KO|AR|RU)(?=$|[\s\-–—_/|·:])/);
+  if (lm) name = name.replace(lm[0], ' ');
+  name = name.replace(/[\s\-–—_/|·:]*\(?\b(1920|1440|1280|1024|768|390|375|360|desktop|tablet|mobile)\b\)?[\s\-–—_/|·:]*/gi, ' ').trim()
+    .replace(/[\s\-–—_/|·:]+$/, '').replace(/\s*[\-–—]\s*[\-–—]\s*/g, ' - ').trim();
+  const num = (name.match(/^(\d+)\s*[-–—.)_]\s*/) || [])[1];
+  name = name.replace(/^\d+\s*[-–—.)_]\s*/, '').trim();
+  return { ...page, page: name || page.page, ...(num && page.n == null ? { n: +num } : {}), ...(lm && !page.lang ? { lang: lm[1].toLowerCase() } : {}) };
+}
+const pages = pageFiles.map(f => fromFrameName(expand(load(path.join(PROJ, 'pages', f))))).filter(p => p.blocks && p.blocks.length);
 const imagesDir = path.join(PROJ, 'images');
 const images = fs.existsSync(imagesDir) ? fs.readdirSync(imagesDir) : [];
 const report = [`# Rapport de génération — ${project.name}`, '', `Généré le ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`, ''];
@@ -74,6 +95,17 @@ const copy = (from, to, filter = () => true) => fs.cpSync(path.join(ROOT, from),
 copy('styles', 'styles', src => !src.includes(`${path.sep}dev`));
 copy('scripts', 'scripts', src => !src.endsWith('grid-overlay.js'));
 copy('assets', 'assets');
+// Logotype du client : projects/<slug>/logo.svg (export SVG du calque logo de la Library), intégré en ligne
+// dans l'en-tête et le pied de page, couleurs remplacées par currentColor pour suivre le mode (data-mode).
+const logoFile = path.join(PROJ, 'logo.svg');
+const logoSvg = fs.existsSync(logoFile) ? (() => {
+  let svg = fs.readFileSync(logoFile, 'utf8').replace(/<\?xml[^>]*>\s*/, '');
+  const vb = (svg.match(/viewBox="([^"]+)"/) || [])[1] || '0 0 100 40';
+  const [, , vw, vh] = vb.split(/\s+/).map(Number);
+  svg = svg.replace(/<svg[^>]*>/, `<svg class="logo-svg" role="img" aria-label="Accueil" width="${Math.round(vw)}" height="${Math.round(vh)}" viewBox="${vb}" fill="none" xmlns="http://www.w3.org/2000/svg">`)
+    .replace(/\s(fill|stroke)="(?!none)[^"]*"/g, ' $1="currentColor"').replace(/\sid="[^"]*"/g, m => /clip|mask|grad/i.test(m) ? m : '');
+  return svg;
+})() : null;
 fs.writeFileSync(path.join(OUT, 'styles/tokens.css'), buildTokens(variables));
 // Surcharges du projet (composants retouchés dans la Library du fichier dupliqué) : chargées en dernier.
 const hasOverrides = fs.existsSync(path.join(PROJ, 'overrides.css'));
@@ -151,7 +183,7 @@ for (const family of fontFamilies(variables)) {
       const tgz = execSync(`npm pack @fontsource/${fslug} --silent --pack-destination "${cache}"`, { encoding: 'utf8' }).trim().split('\n').pop();
       execSync(`tar -xzf "${path.join(cache, tgz)}" -C "${cache}"`);
     }
-    for (const w of [400, 500, 600, 700]) for (const subset of ['latin', 'latin-ext']) {
+    for (const w of [300, 400, 500, 600, 700]) for (const subset of ['latin', 'latin-ext']) {
       const f = `${fslug}-${subset}-${w}-normal.woff2`;
       const src = path.join(cache, 'package/files', f);
       if (!fs.existsSync(src)) continue;
@@ -254,6 +286,8 @@ function fillInPage({ comp, want, block, hide, repeat, imgMap, pageFiles }) {
   };
   for (const spec of hide) pick(spec).forEach(el => el.remove());
   // Mode structure : gabarit tel quel (contenus de remplissage), sans appariement
+  // Mode de couleur de la maquette (collection Roles) → data-mode
+  if (block.mode) sec.setAttribute('data-mode', block.mode);
   if (block.structureOnly) return { html: sec.outerHTML, log, changed: 0, texts: 0, placed: 0, images: 0, variant: got };
 
   // Slots de texte : éléments visibles portant du texte en propre
@@ -318,6 +352,17 @@ function fillInPage({ comp, want, block, hide, repeat, imgMap, pageFiles }) {
   };
   let changed = 0;
   for (const p of match) if (norm(p.f.t.t) !== p.s.txt) { setText(p.s.el, p.f.t.t); changed++; }
+  // Style de texte changé sur l'instance Figma → classe t-* correspondante (Title/XL → t-title-xl)
+  const styleClass = n => 't-' + n.toLowerCase().replace(/^title\/sur-title/, 'surtitle').replace(/\s*-\s*/g, '-').replace(/[\/\s]+/g, '-');
+  for (const p of match) if (p.f.t.style) {
+    const cls = styleClass(p.f.t.style);
+    let host = p.s.el;
+    for (let e = p.s.el; e && e !== sec; e = e.parentElement) if ([...e.classList].some(c => /^t-/.test(c))) { host = e; break; }
+    if (host.classList.contains(cls)) continue;
+    [...host.classList].filter(c => /^t-/.test(c)).forEach(c => host.classList.remove(c));
+    host.classList.add(cls);
+    log.push(`style de texte ${p.f.t.style} appliqué à ${JSON.stringify(p.f.t.t.slice(0, 30))}`);
+  }
   const lostF = F.filter(f => !usedF.has(f.i));
   if (lostF.length) log.push(`textes Figma non placés : ${lostF.map(f => JSON.stringify(f.t.t.slice(0, 50))).join(', ')}`);
   const lostS = slots.filter(s => !usedS.has(s.el));
@@ -402,7 +447,12 @@ for (const page of sitePages) {
   await ctx.close();
 
   // Liens : logo → accueil ; entrées de navigation et breadcrumbs → pages du même nom
+  // Fond de page : mode commun à tous les blocs de la maquette (évite un liseré clair entre deux blocs sombres)
+  const modes = [...new Set(page.blocks.filter(b => !b.skipped).map(b => b.mode || 'neutral'))];
+  const bodyMode = modes.length === 1 && modes[0] !== 'neutral' ? modes[0] : null;
   let body = parts.map(p => p.html).join('\n<!--df-block-->\n')
+  if (logoSvg) body = body.replace(/<img[^>]*src="(?:\.\.\/)?assets\/logo\.svg"[^>]*>/g, logoSvg);
+  body = body
     .replace(/(src|href)="\.\.\//g, '$1="')
     .replace(/<a ([^>]*?)href="#"([^>]*)>([\s\S]*?)<\/a>/g, (m, a, b, inner) => {
       if (/data-element="logo"/.test(a + b)) return `<a ${a}href="${page.lang === DEFAULT_LANG ? '' : page.lang + '/'}index.html"${b}>${inner}</a>`;
@@ -473,7 +523,7 @@ ${[...css].map(c => `  <link rel="stylesheet" href="${c}">`).join('\n')}${hasOve
 ${hreflang}
   ${jsonLd(seoCtx, project, page, sitePages.filter(q => q.lang === page.lang), body, meta)}
 </head>
-<body>
+<body${bodyMode ? ` data-mode="${bodyMode}"` : ''}>
 ${body}
 ${[...js].map(j => `  <script src="${j}"></script>`).join('\n')}
 ${[...inline].map(s => `  <script>${s}</script>`).join('\n')}

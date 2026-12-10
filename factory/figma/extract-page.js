@@ -10,10 +10,12 @@
 //  - textes et images visibles, dans l'ordre visuel, avec le texte d'origine du
 //    composant maître (`d`) qui sert à les replacer dans le gabarit HTML.
 // Format compact (le retour use_figma est limité à 64 Ko) :
-//  strings = table des textes ; texte = [i_texte, x, y, w, h, i_origine?] ;
+//  strings = table des textes ; texte = [i_texte, x, y, w, h, i_origine?, i_style?] (i_origine = -1 si absent ;
+//  i_style = style de texte posé sur l'instance quand il diffère du composant maître) ;
 //  image = [imageHash, x, y, w, h] ; lien = [x, y, w, h, cible] avec cible « url:https://… » ou
 //  « page:Nom de la planche » (liens de prototype « Navigate to » ou liens posés sur un texte).
 //  Coordonnées relatives au bloc.
+//  mode = mode de couleur (collection « Roles ») appliqué au bloc dans la maquette : neutral, light, dark, accent.
 const PAGE_ID = '__PAGE_ID__';
 const FRAME_ID = '__FRAME_ID__';
 
@@ -41,6 +43,13 @@ const parseVariant = name => {
   return o;
 };
 const r1 = v => Math.round(v);
+// Mode de couleur (collection « 04 · Roles ») résolu sur chaque bloc → data-mode
+const rolesCol = (await figma.variables.getLocalVariableCollectionsAsync()).find(c => /roles/i.test(c.name));
+const modeOf = n => {
+  const id = rolesCol && n.resolvedVariableModes ? n.resolvedVariableModes[rolesCol.id] : null;
+  const m = id && rolesCol.modes.find(x => x.modeId === id);
+  return m ? m.name.toLowerCase() : null;
+};
 const strings = [], sidx = new Map();
 const S = str => { if (!sidx.has(str)) { sidx.set(str, strings.length); strings.push(str); } return sidx.get(str); };
 
@@ -86,7 +95,12 @@ for (const inst of children) {
     if (n.type === 'TEXT') {
       // origine omise si identique au texte (allège l'export)
       const d = m && m.type === 'TEXT' ? m.characters : null;
-      texts.push(d !== null && d !== n.characters ? [S(n.characters), ...box, S(d)] : [S(n.characters), ...box]);
+      const row = d !== null && d !== n.characters ? [S(n.characters), ...box, S(d)] : [S(n.characters), ...box];
+      // style de texte changé sur l'instance (ex. Title/L → Title/XL) : nom du style en 7e position (-1 si pas d'origine)
+      const sid = n.textStyleId !== figma.mixed ? n.textStyleId : null;
+      const msid = m && m.type === 'TEXT' && m.textStyleId !== figma.mixed ? m.textStyleId : null;
+      if (sid && msid && sid !== msid) { const st = await figma.getStyleByIdAsync(sid); if (st) { if (row.length === 5) row.push(-1); row.push(S(st.name)); } }
+      texts.push(row);
       return;
     }
     if ('fills' in n && Array.isArray(n.fills)) {
@@ -99,7 +113,7 @@ for (const inst of children) {
   const vis = a => a.sort((p, q) => (Math.abs(p[2] - q[2]) <= 4 ? p[1] - q[1] : p[2] - q[2]));
   blocks.push({
     id: inst.id, layer: inst.name, set: set ? set.name : (main ? main.name : inst.name),
-    variant, booleans, w: r1(inst.width), h: r1(inst.height),
+    variant, booleans, ...(modeOf(inst) ? { mode: modeOf(inst) } : {}), w: r1(inst.width), h: r1(inst.height),
     texts: vis(texts), images: vis(images), ...(links.length ? { links } : {}),
   });
 }
