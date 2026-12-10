@@ -67,6 +67,11 @@ Poser à Emmanuel les questions de la section « Avant publication » du rapport
 Commit `projects/<slug>` + `sites/<slug>` sur `main`, push. Pas de nouveau dépôt.
 URL : `https://bonhomme-studio.github.io/digital-factory/sites/<slug>/` (vérifier HTTP 200 après ~1 min).
 
+## Évolution du starter
+
+Toute modification de `blocks/`, `styles/` ou `scripts/` : `node factory/test-blocks.mjs` (écarts voulus seulement),
+mise à jour de `VERSION` et `CHANGELOG.md`, commit, `git tag -a vX.Y.Z -m …`, push avec `--tags`.
+
 ## Règles
 
 - Lecture seule sur le Figma client et le maître.

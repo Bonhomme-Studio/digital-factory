@@ -1,6 +1,8 @@
 # Rapport de génération — Exemple Digital Factory
 
-Généré le 2026-12-10 08:17
+Généré le 2026-12-10 10:47
+Starter : version 1.1.0
+
 
 ## Polices
 
@@ -45,6 +47,7 @@ Généré le 2026-12-10 08:17
 ## Avant publication — questions à poser
 
 - Aucun formulaire.
+
 - ❓ Le site doit-il utiliser Google Analytics ? Si oui : identifiant G-XXXX dans project.json ("analytics": { "ga4": "…" }) → bandeau de cookies ajouté automatiquement.
 
 ## Référencement

@@ -167,6 +167,16 @@ Prérequis de l'environnement Claude : GitHub connecté (connecteur activé dans
 l'organisation, compte Bonhomme-Studio relié) et domaine `www.figma.com` autorisé
 (Paramètres de l'organisation → Fonctionnalités → Exécution de code).
 
+### Versions du starter
+
+- Version courante dans `VERSION`, historique dans `CHANGELOG.md`, chaque version taguée (`v1.0.0`, `v1.1.0`…).
+- Chaque site généré porte la version utilisée (`<meta name="generator">`, rapport) : on sait toujours de quelle
+  base il part. Un site déjà livré ne change pas quand le starter évolue ; il ne reprend une nouvelle version que
+  si on le régénère.
+- Avant toute nouvelle version : `node factory/test-blocks.mjs` rend les 27 pages de recette à 1440 et 375 px
+  dans l'état actuel et dans la dernière version taguée, et compare pixel à pixel (seuil 0,5 %, images des
+  écarts dans `/tmp/df-test/`). Tout écart doit être voulu et décrit dans le CHANGELOG.
+
 ### Limites connues (version 1)
 
 - Image mobile spécifique (cadrage différent sur la planche 375) : non gérée, même image recadrée en CSS.

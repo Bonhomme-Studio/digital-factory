@@ -178,6 +178,8 @@ const firstReal = pages.findIndex(p => slugify(p.page) !== '404');
 const sitePages = pages.map((p, i) => slugify(p.page) === '404' ? { ...p, file: '404.html', is404: true }
   : { ...p, file: i === firstReal ? 'index.html' : `${slugify(p.page)}.html` });
 const seoCtx = loadSeo(PROJ, OUT, project);
+const STARTER = fs.existsSync(path.join(ROOT, 'VERSION')) ? fs.readFileSync(path.join(ROOT, 'VERSION'), 'utf8').trim() : '?';
+report.splice(3, 0, `Starter : version ${STARTER}`, '');
 const seoEntries = [];
 // Mesure d'audience : Google Analytics (project.json "analytics": { "ga4": "G-XXXX" }) → bandeau de cookies
 const ga = project.analytics && project.analytics.ga4 ? String(project.analytics.ga4).trim() : null;
@@ -430,6 +432,7 @@ for (const page of sitePages) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Bonhomme Digital Factory ${STARTER}">
 ${headTags(seoCtx, project, page, meta, firstImage)}
 ${preload.map(f => `  <link rel="preload" href="assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
   <link rel="stylesheet" href="styles/fonts.css">
