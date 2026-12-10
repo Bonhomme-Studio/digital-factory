@@ -39,12 +39,13 @@ en fichiers, sans transiter par la conversation.
 1. Dupliquer le fichier maître ; le renommer au nom du client.
 2. Mettre à jour le **tableau de variables** (`01 · Typography`, `02 · Colors`, `03 · Spacing`, `04 · Roles`).
    Ne pas renommer les variables existantes ; une variable ajoutée est reprise telle quelle.
-3. Organisation des pages Figma (panneau de gauche) : **Library** (composants, ne pas modifier) et
-   **01 · DA**, qui contient uniquement les planches du site, construites avec les composants de la Library.
-4. Dans la page DA, une planche (frame) par page du site et par breakpoint. Les planches d'une même
-   page portent le même nom suivi de la largeur (« Accueil - 1920 », « Accueil - 375 ») ou sont rangées
-   dans une même section. Seule la plus large est lue. Ordre des pages = position sur le canevas,
-   de gauche à droite ; la première est l'accueil.
+3. Organisation des pages Figma (panneau de gauche) : **Library** (composants) et **01 - DA**, qui contient
+   uniquement les planches du site, construites avec les composants de la Library (la page des planches est
+   repérée par son numéro en tête ou par « DA »).
+4. Dans la page DA, une planche (frame) par page du site et par breakpoint, nommée
+   « NN - Nom de la page - Support largeur » : « 01 - Homepage - Desktop 1920 », « 01 - Homepage - Desktop 1440 »,
+   « 01 - Homepage - Mobile 375 ». Les planches peuvent être rangées dans une section. Le numéro donne l'ordre
+   des pages (01 = accueil), le nom donne la page ; seule la planche la plus large est lue.
 5. Une planche ne contient que des **instances des composants**, empilées de haut en bas,
    variantes et éléments masqués réglés via les propriétés du composant. Pas d'instance détachée.
 

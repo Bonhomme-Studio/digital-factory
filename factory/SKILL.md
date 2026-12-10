@@ -27,7 +27,8 @@ Lecture économe : structure de toutes les planches en un appel (~1 Ko/page), pu
 2. Slug kebab-case ; `projects/<slug>/project.json` (`name`, `figma`, `lang`).
 3. `factory/figma/extract-variables.js` → `projects/<slug>/variables.json` ; `node factory/tokens.mjs diff …` ;
    signaler variables supprimées/renommées ; `node factory/tokens.mjs contrast …` et signaler les contrastes insuffisants.
-4. Fichier Figma : page « Library » + page « DA » (ex. « 01 · DA ») avec les planches du site.
+4. Fichier Figma : page « Library » + page « 01 - DA » avec les planches du site, nommées
+   « NN - Nom - Desktop 1920 / Desktop 1440 / Mobile 375 » (numéro = ordre, 01 = accueil).
    `factory/figma/list-pages.js` → id de la page DA ; `factory/figma/extract-structure.js` sur cette page (un appel)
    → pages, ordre, id des planches.
 5. Composants retouchés : `node factory/components.mjs keys <slug>` → KEYS ; `factory/figma/fingerprint-components.js`

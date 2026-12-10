@@ -3,10 +3,11 @@
 // (ex. « 01 · DA ») qui contient les planches du site, construites avec les composants.
 // Remplacer __PAGE_ID__ par l'id de la page DA (voir list-pages.js). Un seul appel.
 //
-// Planches : chaque frame de premier niveau (ou dans une section) = une page du site à un
-// breakpoint. Les planches d'une même page sont regroupées par nom, après retrait de la
-// largeur (« Accueil - 1920 », « Accueil 375 » → « Accueil ») ou par section ; la plus
-// large est lue. Ordre des pages = position sur le canevas (de gauche à droite, puis de haut en bas).
+// Planches : chaque frame de premier niveau (ou rangé dans une section) = une page du site à
+// un breakpoint. Les planches d'une même page sont regroupées par nom, après retrait de la
+// largeur et du support (« 01 - Homepage - Desktop 1920 », « 01 - Homepage - Mobile 375 »
+// → « Homepage ») ; la plus large est lue. Ordre des pages = numéro en tête du nom (« 01 - »),
+// sinon position sur le canevas (de gauche à droite, puis de haut en bas).
 //
 // Ne lit que la liste des blocs (composant, variante, éléments masqués), sans les contenus.
 // Format : { pages: [{ page, frame: { id, w }, frames: [ids], blocks: [[id, composant, "prop=val, …", [masqués]]] }] }
@@ -26,12 +27,15 @@ for (const n of page.children) {
 const clean = s => s.replace(/[\s\-–—_/|·:]*\(?\b(1920|1440|1280|1024|768|390|375|360|desktop|tablet|mobile)\b\)?[\s\-–—_/|·:]*/gi, ' ').trim();
 const groups = new Map();
 for (const b of boards) {
-  const key = (b.group || clean(b.f.name) || b.f.name).trim();
-  if (!groups.has(key)) groups.set(key, []);
-  groups.get(key).push(b.f);
+  let name = clean(b.f.name).replace(/[\s\-–—_/|·:]+$/, '').trim();
+  const num = (name.match(/^(\d+)\s*[-–—.)_]\s*/) || [])[1];
+  if (num) name = name.replace(/^\d+\s*[-–—.)_]\s*/, '').trim();
+  const key = name || b.group || b.f.name;
+  if (!groups.has(key)) groups.set(key, { frames: [], num: num ? +num : null });
+  groups.get(key).frames.push(b.f);
 }
 const pages = [];
-for (const [name, frames] of groups) {
+for (const [name, { frames, num }] of groups) {
   frames.sort((a, b) => b.width - a.width);
   const frame = frames[0];
   const blocks = [];
@@ -44,8 +48,8 @@ for (const [name, frames] of groups) {
     blocks.push([n.id, inSet ? main.parent.name : (main ? main.name : n.name), inSet ? main.name : '', hidden]);
   }
   const ax = frame.absoluteTransform[0][2], ay = frame.absoluteTransform[1][2];
-  pages.push({ page: name, frame: { id: frame.id, w: Math.round(frame.width) }, frames: frames.map(f => f.id), blocks, _x: ax, _y: ay });
+  pages.push({ page: name, frame: { id: frame.id, w: Math.round(frame.width) }, frames: frames.map(f => f.id), blocks, _n: num, _x: ax, _y: ay });
 }
-pages.sort((a, b) => (Math.abs(a._x - b._x) > 200 ? a._x - b._x : a._y - b._y));
-pages.forEach(p => { delete p._x; delete p._y; });
+pages.sort((a, b) => (a._n != null && b._n != null ? a._n - b._n : Math.abs(a._x - b._x) > 200 ? a._x - b._x : a._y - b._y));
+pages.forEach(p => { delete p._n; delete p._x; delete p._y; });
 return { pages };
