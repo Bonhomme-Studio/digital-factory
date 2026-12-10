@@ -1,6 +1,10 @@
 # Rapport de génération — Exemple Digital Factory
 
-Généré le 2026-12-10 07:45
+Généré le 2026-12-10 08:13
+
+## Polices
+
+- Roboto : police libre hébergée avec le site
 
 ## Accueil → index.html
 
@@ -29,4 +33,21 @@ Généré le 2026-12-10 07:45
 - push (style=double size=m) : 1/8 textes modifiés, 2/2 images
 - footer (unique) : 0/44 textes modifiés, 0/0 images
   - textes Figma non placés : "/", "/", "/", "/", "/"
+- Accessibilité : premier titre de la page passé en h1
+- SEO : « Exemple Digital Factory » (title/description par défaut : compléter seo.json)
+
+## Accessibilité (audit axe-core, normes WCAG A/AA)
+
+- index.html : ✅ aucune erreur détectée
+
+- Contrastes des couleurs (tableau de variables) : ✅ conformes
+
+## Référencement
+
+- robots.txt : préproduction, indexation interdite
+- sitemap.xml : non généré (renseigner "url" dans project.json)
+- llms.txt : généré
+- favicon : ⚠️ absent (projects/exemple/favicon.svg)
+- 404 : ⚠️ pas de planche « 404 » dans la page DA
+- textes alternatifs manquants : 9 (compléter images dans seo.json)
 

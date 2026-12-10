@@ -9,7 +9,7 @@
   --color-aa-black: #000000;
   --color-aa-dark: #222222;
   --color-aa-base: #3f3f3f;
-  --color-aa-light: #838383;
+  --color-aa-light: #757575;
   --color-aa-bright: #ececec;
   --color-aa-white: #ffffff;
   --color-aa-error: #d82323;
@@ -46,7 +46,7 @@
 [data-mode="light"] {
   --surface: var(--color-aa-bright);
   --contrast-high: var(--color-aa-black);
-  --contrast-medium: var(--color-aa-light);
+  --contrast-medium: var(--color-aa-base);
   --contrast-low: var(--color-aa-light);
   --accent: var(--color-secondary-600);
   --cta-surface: var(--color-secondary-600);
@@ -63,7 +63,7 @@
   --contrast-high: var(--color-aa-white);
   --contrast-medium: var(--color-aa-light);
   --contrast-low: var(--color-aa-base);
-  --accent: var(--color-secondary-600);
+  --accent: var(--color-secondary-300);
   --cta-surface: var(--color-secondary-600);
   --cta-foreground: var(--color-aa-white);
   --cta-surface-hover: var(--color-secondary-900);
@@ -76,9 +76,9 @@
 [data-mode="accent"] {
   --surface: var(--color-secondary-900);
   --contrast-high: var(--color-aa-white);
-  --contrast-medium: var(--color-secondary-300);
+  --contrast-medium: var(--color-secondary-100);
   --contrast-low: var(--color-secondary-600);
-  --accent: var(--color-aa-black);
+  --accent: var(--color-aa-white);
   --cta-surface: var(--color-aa-white);
   --cta-foreground: var(--color-secondary-600);
   --cta-surface-hover: var(--color-aa-bright);

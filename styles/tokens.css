@@ -1,39 +1,32 @@
 /* ==========================================================================
    Bonhomify — design tokens
-   Généré depuis le fichier Figma « B• Bonhomify - Claude » (collections
-   01 · Typography, 02 · Colors, 03 · Spacing, 04 · Roles).
+   Généré par factory/tokens.mjs depuis les variables du fichier Figma.
    Ne pas éditer à la main : ce fichier est régénéré à chaque projet.
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   02 · Colors — primitives
-   -------------------------------------------------------------------------- */
+/* 02 · Colors — primitives */
 :root {
   --color-aa-black: #000000;
   --color-aa-dark: #222222;
   --color-aa-base: #3f3f3f;
-  --color-aa-light: #838383;
+  --color-aa-light: #757575;
   --color-aa-bright: #ececec;
   --color-aa-white: #ffffff;
   --color-aa-error: #d82323;
   --color-aa-warning: #dc662b;
   --color-aa-success: #1edd4e;
-
   --color-primary-900: #001952;
   --color-primary-600: #445cb5;
   --color-primary-300: #788cd6;
   --color-primary-100: #a4b5f0;
-
   --color-secondary-900: #80002c;
   --color-secondary-600: #a90940;
   --color-secondary-300: #ff6d9f;
   --color-secondary-100: #ffccde;
 }
 
-/* --------------------------------------------------------------------------
-   04 · Roles — 4 modes (Neutral par défaut, Light, Dark, Accent)
-   Usage : <section data-mode="dark">…</section>
-   -------------------------------------------------------------------------- */
+/* 04 · Roles — modes (le premier est le mode par défaut)
+   Usage : <section data-mode="dark">…</section> */
 :root,
 [data-mode="neutral"] {
   --surface: var(--color-aa-white);
@@ -41,84 +34,63 @@
   --contrast-medium: var(--color-aa-light);
   --contrast-low: var(--color-aa-bright);
   --accent: var(--color-secondary-600);
-
   --cta-surface: var(--color-secondary-600);
   --cta-foreground: var(--color-aa-white);
   --cta-surface-hover: var(--color-secondary-900);
   --cta-foreground-hover: var(--color-aa-bright);
-
   --cta-outlined: var(--color-secondary-600);
   --cta-outline-foreground: var(--color-secondary-600);
   --cta-outline-hover: var(--color-secondary-900);
   --cta-outline-foreground-hover: var(--color-secondary-900);
 }
-
 [data-mode="light"] {
   --surface: var(--color-aa-bright);
   --contrast-high: var(--color-aa-black);
-  --contrast-medium: var(--color-aa-light);
+  --contrast-medium: var(--color-aa-base);
   --contrast-low: var(--color-aa-light);
   --accent: var(--color-secondary-600);
-
   --cta-surface: var(--color-secondary-600);
   --cta-foreground: var(--color-aa-white);
   --cta-surface-hover: var(--color-secondary-900);
   --cta-foreground-hover: var(--color-aa-bright);
-
   --cta-outlined: var(--color-secondary-600);
   --cta-outline-foreground: var(--color-secondary-600);
   --cta-outline-hover: var(--color-secondary-900);
   --cta-outline-foreground-hover: var(--color-secondary-900);
 }
-
 [data-mode="dark"] {
   --surface: var(--color-aa-black);
   --contrast-high: var(--color-aa-white);
   --contrast-medium: var(--color-aa-light);
   --contrast-low: var(--color-aa-base);
-  --accent: var(--color-secondary-600);
-
+  --accent: var(--color-secondary-300);
   --cta-surface: var(--color-secondary-600);
   --cta-foreground: var(--color-aa-white);
   --cta-surface-hover: var(--color-secondary-900);
   --cta-foreground-hover: var(--color-aa-bright);
-
   --cta-outlined: var(--color-aa-white);
   --cta-outline-foreground: var(--color-aa-white);
   --cta-outline-hover: var(--color-aa-bright);
   --cta-outline-foreground-hover: var(--color-aa-bright);
 }
-
 [data-mode="accent"] {
   --surface: var(--color-secondary-900);
   --contrast-high: var(--color-aa-white);
-  --contrast-medium: var(--color-secondary-300);
+  --contrast-medium: var(--color-secondary-100);
   --contrast-low: var(--color-secondary-600);
-  --accent: var(--color-aa-black);
-
+  --accent: var(--color-aa-white);
   --cta-surface: var(--color-aa-white);
   --cta-foreground: var(--color-secondary-600);
   --cta-surface-hover: var(--color-aa-bright);
   --cta-foreground-hover: var(--color-secondary-600);
-
   --cta-outlined: var(--color-aa-white);
   --cta-outline-foreground: var(--color-aa-white);
   --cta-outline-hover: var(--color-aa-bright);
   --cta-outline-foreground-hover: var(--color-aa-bright);
 }
 
-/* --------------------------------------------------------------------------
-   01 · Typography
-   Breakpoints Figma : 375 (base), 1024, 1440, 1920
-   -------------------------------------------------------------------------- */
+/* 01 · Typography — breakpoints Figma : 1920, 1440, 1024, 375 */
 :root {
-  --font-family-title: "Roboto", system-ui, sans-serif;
-  --font-family-body: "Roboto", system-ui, sans-serif;
-
-  --font-weight-regular: 400;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-
   --font-size-xxxs: 8px;
   --font-size-xxs: 12px;
   --font-size-xs: 14px;
@@ -127,8 +99,12 @@
   --font-size-l: 24px;
   --font-size-xl: 28px;
   --font-size-xxl: 32px;
+  --font-family-title: "Roboto", system-ui, sans-serif;
+  --font-family-body: "Roboto", system-ui, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
 }
-
 @media (min-width: 1024px) {
   :root {
     --font-size-m: 20px;
@@ -137,7 +113,6 @@
     --font-size-xxl: 72px;
   }
 }
-
 @media (min-width: 1920px) {
   :root {
     --font-size-l: 30px;
@@ -145,16 +120,10 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   03 · Spacing — grille
-   La grille Figma est proportionnelle : 12 colonnes en mobile,
-   24 colonnes à partir de 1024 (1 col = 80px à 1920, 60px à 1440…).
-   On l'exprime en fluide pour couvrir toutes les largeurs intermédiaires.
-   -------------------------------------------------------------------------- */
+/* 03 · Spacing — grille fluide : 12 colonnes en mobile, 24 dès 1024 */
 :root {
   --grid-columns: 12;
   --col: calc(100vw / var(--grid-columns));
-
   --grid-quarter-col: calc(var(--col) / 4);
   --grid-demi-col: calc(var(--col) / 2);
   --grid-1-col: var(--col);
@@ -169,58 +138,48 @@
   --grid-10-col: calc(var(--col) * 10);
   --grid-11-col: calc(var(--col) * 11);
   --grid-12-col: calc(var(--col) * 12);
+}
+@media (min-width: 1024px) {
+  :root { --grid-columns: 24; }
+}
 
-  /* Marges latérales des conteneurs (spacing/Container size) */
+/* 03 · Spacing — conteneurs et respirations — breakpoints Figma : 1920, 1440, 1024, 375 */
+:root {
   --container-full: 0px;
   --container-xl: var(--grid-demi-col);
   --container-l: var(--grid-1-col);
   --container-m: var(--grid-1-col);
   --container-s: var(--grid-1-col);
+  --space-section-gap: 72px;
+  --space-xxl: 31px;
+  --space-xl: 64px;
+  --space-l: 30px;
+  --space-m: 24px;
+  --space-s: 20px;
+  --space-xs: 16px;
+  --space-xxs: 12px;
+  --space-xxxs: 8px;
+  --space-xxxxs: 4px;
 }
-
 @media (min-width: 1024px) {
   :root {
-    --grid-columns: 24;
     --container-m: var(--grid-4-col);
     --container-s: var(--grid-6-col);
-  }
-}
-
-/* --------------------------------------------------------------------------
-   03 · Spacing — respirations entre éléments
-   -------------------------------------------------------------------------- */
-:root {
-  --space-xxxxs: 4px;
-  --space-xxxs: 8px;
-  --space-xxs: 12px;
-  --space-xs: 16px;
-  --space-s: 20px;
-  --space-m: 24px;
-  --space-l: 30px;
-  --space-xl: 64px;
-  --space-xxl: 31px;
-  --space-section-gap: 72px;
-}
-
-@media (min-width: 1024px) {
-  :root {
-    --space-m: 32px;
-    --space-l: 40px;
-    --space-xxl: 43px;
     --space-section-gap: 85px;
+    --space-xxl: 43px;
+    --space-l: 40px;
+    --space-m: 32px;
   }
 }
-
 @media (min-width: 1440px) {
   :root {
-    --space-xxl: 60px;
     --space-section-gap: 120px;
+    --space-xxl: 60px;
   }
 }
-
 @media (min-width: 1920px) {
   :root {
-    --space-xxl: 80px;
     --space-section-gap: 160px;
+    --space-xxl: 80px;
   }
 }
