@@ -7,6 +7,11 @@ tout écart doit être voulu et décrit ici. Puis : `VERSION`, ce fichier, commi
 Numérotation : X = changement qui oblige à revoir les sites existants, Y = ajout ou évolution visible
 (nouveau bloc, nouvelle variante, retouche graphique), Z = correctif sans effet visible voulu.
 
+## 1.2.3 — 11 décembre 2026
+- Images : dans les cadres à ratio fixe, l'image déborde d'1 px de chaque côté, rognée par le cadre
+  (`overflow: hidden`, `base.css`). Sur mobile, quand la largeur du cadre tombait entre deux pixels, un filet
+  du fond restait visible sur un bord. Aucun écart dans `test-blocks`. Report dans `sites/test-1`.
+
 ## 1.2.2 — 10 décembre 2026
 - Images (suite de 1.2.1) : dans les cadres à ratio fixe (hero, editorial, figures, images, latest, plp,
   navigation), l'image est posée en absolu sur tout le cadre (`base.css`). Safari ne résolvait pas
