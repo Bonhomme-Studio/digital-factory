@@ -7,6 +7,12 @@ tout écart doit être voulu et décrit ici. Puis : `VERSION`, ce fichier, commi
 Numérotation : X = changement qui oblige à revoir les sites existants, Y = ajout ou évolution visible
 (nouveau bloc, nouvelle variante, retouche graphique), Z = correctif sans effet visible voulu.
 
+## 1.2.4 — 11 décembre 2026
+- Images : retour sur 1.2.3 (le débord d'1 px aggravait le défaut sur iPhone). La cause du filet clair à droite
+  ou en bas : Safari mélange le fond gris du cadre aux bords lissés de l'image. Le cadre perd son fond dès
+  qu'il contient une image (`:has(img)`, `base.css`) ; l'image reprend `inset: 0`. Seul écart de `test-blocks` :
+  la carte à 375 px (tuiles OpenStreetMap injoignables ici), sans lien. Report dans `sites/test-1`.
+
 ## 1.2.3 — 11 décembre 2026
 - Images : dans les cadres à ratio fixe, l'image déborde d'1 px de chaque côté, rognée par le cadre
   (`overflow: hidden`, `base.css`). Sur mobile, quand la largeur du cadre tombait entre deux pixels, un filet
