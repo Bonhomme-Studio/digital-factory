@@ -6,5 +6,5 @@
 /* CTA : marges latérales spacing/elements/s, rayon spacing/elements/m (pilule) */
 .cta { padding: var(--space-xxs) var(--space-s); border-radius: var(--space-m); }
 
-/* Hero : titre sur l'image, interlignage réduit de 50 % (1.3 → 0.65) */
-.hero [data-element="heading"] { line-height: 0.65; }
+/* Hero : titre sur l'image, interlignage resserré (1.3 → 0.9) */
+.hero [data-element="heading"] { line-height: 0.9; }
