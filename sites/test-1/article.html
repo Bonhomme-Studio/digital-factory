@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="generator" content="Bonhomme Digital Factory 1.1.0">
+  <meta name="generator" content="Bonhomme Digital Factory 1.2.4">
   <title>Article — test-1</title>
   <meta name="description" content="Phasellus id dapibus nibh. Nam sit amet tempor erat. Integer dolor elit, dapibus vitae luctus viverra, vulputate eu quam. Vestibulum feugiat varius magna…">
   <meta name="robots" content="noindex, nofollow">
@@ -24,19 +24,20 @@
   <link rel="stylesheet" href="styles/atoms/link.css">
   <link rel="stylesheet" href="styles/atoms/field.css">
   <link rel="stylesheet" href="styles/blocks/header.css">
+  <link rel="stylesheet" href="styles/blocks/menu.css">
   <link rel="stylesheet" href="styles/blocks/title.css">
   <link rel="stylesheet" href="styles/blocks/images.css">
   <link rel="stylesheet" href="styles/blocks/push.css">
   <link rel="stylesheet" href="styles/blocks/footer.css">
   <link rel="stylesheet" href="styles/project.css">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"#website","name":"test-1","inLanguage":"fr","publisher":{"@id":"#organization"}},{"@type":"Organization","@id":"#organization","name":"test-1"},{"@type":"WebPage","@id":"article.html#webpage","name":"Article — test-1","description":"Phasellus id dapibus nibh. Nam sit amet tempor erat. Integer dolor elit, dapibus vitae luctus viverra, vulputate eu quam. Vestibulum feugiat varius magna…","isPartOf":{"@id":"#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Homepage"},{"@type":"ListItem","position":2,"name":"Article"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"#website","name":"test-1","inLanguage":"fr","publisher":{"@id":"#organization"}},{"@type":"Organization","@id":"#organization","name":"test-1"},{"@type":"WebPage","@id":"article.html#webpage","name":"Article — test-1","description":"Phasellus id dapibus nibh. Nam sit amet tempor erat. Integer dolor elit, dapibus vitae luctus viverra, vulputate eu quam. Vestibulum feugiat varius magna…","isPartOf":{"@id":"#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil"},{"@type":"ListItem","position":2,"name":"Article"}]}]}</script>
 </head>
 <body data-mode="dark">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="header" data-component="header" data-entries="on" data-mode="dark">
     <div class="header__start">
-      <button class="header__menu t-body-xs" type="button" aria-label="Ouvrir le menu">
+      <button class="header__menu t-body-xs" type="button" aria-label="Ouvrir le menu" aria-haspopup="dialog" aria-expanded="false">
         <svg class="icon" aria-hidden="true" width="29" height="29" viewBox="0 0 29 29" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 9h21M4 14.5h21M4 20h21"></path></svg><span class="header__menu-label">Menu</span>
       </button>
     </div>
@@ -72,6 +73,24 @@
     <div class="header__end">
       <a class="cta t-body-cta" href="#" data-element="cta">Lorem Ipsum <svg class="icon" aria-hidden="true" width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5.5H.5v7h7v-3M4.5.5h3v3M7.5.5 3.5 4.5"></path></svg></a>
     </div>
+    <dialog class="menu" data-element="menu" aria-label="Menu">
+      <button class="menu__close" type="button" aria-label="Fermer le menu"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 3l14 14M17 3 3 17"></path></svg></button>
+      <nav class="menu__primary" aria-label="Menu principal"><ul><li><a href="#" class="t-title-l">Entrée 01</a></li><li><a href="#" class="t-title-l">Entrée 02</a></li><li><a href="#" class="t-title-l">Entrée 03</a></li><li><a href="#" class="t-title-l">Entrée 04</a></li><li><a href="#" class="t-title-l">Entrée 05</a></li><li><a href="#" class="t-title-l">Entrée 06</a></li><li><a href="#" class="t-title-l">Expertises</a></li></ul></nav>
+      <div class="menu__secondary">
+        <hr>
+        <ul class="menu__links">
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+          <li><a class="link t-body-cta" href="#">Lorem Ipsum</a></li>
+        </ul>
+        <hr>
+        <a class="link t-body-cta" href="#" data-element="newsletter">Newsletter</a>
+        <p class="menu__copyright t-surtitle-xs">© Copyright 2026</p>
+      </div>
+    </dialog>
   </header>
 
 <main id="contenu" tabindex="-1">
@@ -121,14 +140,7 @@
 
 <footer class="footer" data-component="footer" data-mode="dark">
     <nav class="footer__breadcrumb t-body-xs" aria-label="Fil d’ariane" data-element="breadcrumb">
-      <ol>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="#">Page</a></li>
-          <li><a href="#">Page</a></li>
-          <li><a href="#">Page</a></li>
-          <li><a href="#">Page</a></li>
-          <li><a href="#">Page</a></li>
-      </ol>
+      <ol><li><a href="index.html">Accueil</a></li><li><span aria-current="page">Article</span></li></ol>
     </nav>
 
     <div class="footer__logo" data-element="logo">
@@ -211,6 +223,7 @@
       </ul>
     </nav>
   </footer>
+  <script src="scripts/menu.js"></script>
   <script src="scripts/push-slider.js"></script>
 
 </body>

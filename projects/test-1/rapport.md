@@ -1,7 +1,7 @@
 # Rapport de génération — test-1
 
-Généré le 2026-12-10 16:27
-Starter : version 1.1.0
+Généré le 2026-12-12 07:50
+Starter : version 1.2.4
 
 
 ## Polices
@@ -49,6 +49,22 @@ Starter : version 1.1.0
   - élément HTML sans texte Figma (laissé tel quel) : "Lorem ipsum"
   - élément HTML sans texte Figma (laissé tel quel) : "Lorem ipsum"
   - élément HTML sans texte Figma (laissé tel quel) : "Lorem ipsum"
+- Fil d'Ariane (1) : Accueil
+- ⚠️ Boutons et liens sans destination (11) : « Entrée 01 » (header) ×2 ; « Entrée 02 » (header) ×2 ; « Entrée 03 » (header) ×2 ; « Entrée 04 » (header) ×2 ; « Entrée 05 » (header) ×2 ; « Entrée 06 » (header) ×2 ; « Expertises » (header) ×2 ; « Contact » (header) ; « Lorem Ipsum » (header) ×6 ; « Newsletter » (header) ; « Lorem Ipsum » (editorial) ×3
+- Pied de page (12 sans lien) :
+  - ⚠️ « (sans libellé) » → aucun lien
+  - ⚠️ « Lorem Ipsum » → aucun lien
+  - ✅ « PLP » → plp.html
+  - ⚠️ « PDP » → aucun lien
+  - ⚠️ « À propos » → aucun lien
+  - ⚠️ « Pages du site » → aucun lien
+  - ⚠️ « Lorem ipsum » → aucun lien ×16
+  - ⚠️ « Mentions légales » → aucun lien
+  - ⚠️ « Politiques de confidentialité » → aucun lien
+  - ⚠️ « Honoraires de négociation » → aucun lien
+  - ⚠️ « Remises » → aucun lien
+  - ⚠️ « Plan du site » → aucun lien
+  - ⚠️ « Plan d’accès » → aucun lien
 - Accessibilité : premier titre de la page passé en h1
 - SEO : « test-1 » (title/description par défaut : compléter seo.json)
 
@@ -82,6 +98,23 @@ Starter : version 1.1.0
   - élément HTML sans texte Figma (laissé tel quel) : "Lorem ipsum"
   - élément HTML sans texte Figma (laissé tel quel) : "Lorem ipsum"
   - élément HTML sans texte Figma (laissé tel quel) : "Lorem ipsum"
+- Fil d'Ariane (1) : Accueil › PLP
+- ⚠️ Boutons et liens sans destination (12) : « Entrée 01 » (header) ×2 ; « Entrée 02 » (header) ×2 ; « Entrée 03 » (header) ×2 ; « Entrée 04 » (header) ×2 ; « Entrée 05 » (header) ×2 ; « Entrée 06 » (header) ×2 ; « Expertises » (header) ×2 ; « Contact » (header) ; « Lorem Ipsum » (header) ×6 ; « Newsletter » (header) ; « Lorem Ipsum » (plp) ×12 ; « Mauris lobortis pulvinar lectus at semper. » (latest) ×3
+- Pied de page (12 sans lien) :
+  - ✅ « Accueil » → index.html
+  - ⚠️ « (sans libellé) » → aucun lien
+  - ⚠️ « Lorem Ipsum » → aucun lien
+  - ✅ « PLP » → plp.html
+  - ⚠️ « PDP » → aucun lien
+  - ⚠️ « À propos » → aucun lien
+  - ⚠️ « Pages du site » → aucun lien
+  - ⚠️ « Lorem ipsum » → aucun lien ×16
+  - ⚠️ « Mentions légales » → aucun lien
+  - ⚠️ « Politiques de confidentialité » → aucun lien
+  - ⚠️ « Honoraires de négociation » → aucun lien
+  - ⚠️ « Remises » → aucun lien
+  - ⚠️ « Plan du site » → aucun lien
+  - ⚠️ « Plan d’accès » → aucun lien
 - Accessibilité : premier titre de la page passé en h1
 - SEO : « PLP — test-1 » (title/description par défaut : compléter seo.json)
 
@@ -117,6 +150,23 @@ Starter : version 1.1.0
   - élément HTML sans texte Figma (laissé tel quel) : "Lorem ipsum"
   - élément HTML sans texte Figma (laissé tel quel) : "Lorem ipsum"
   - élément HTML sans texte Figma (laissé tel quel) : "Lorem ipsum"
+- Fil d'Ariane (1) : Accueil › Article
+- ⚠️ Boutons et liens sans destination (11) : « Entrée 01 » (header) ×2 ; « Entrée 02 » (header) ×2 ; « PDP » (header) ; « Entrée 06 » (header) ×2 ; « Expertises » (header) ×2 ; « Lorem Ipsum » (header) ×7 ; « Entrée 03 » (header) ; « Entrée 04 » (header) ; « Entrée 05 » (header) ; « Newsletter » (header) ; « Lorem Ipsum » (push)
+- Pied de page (12 sans lien) :
+  - ✅ « Accueil » → index.html
+  - ⚠️ « (sans libellé) » → aucun lien
+  - ⚠️ « Lorem Ipsum » → aucun lien
+  - ✅ « PLP » → plp.html
+  - ⚠️ « PDP » → aucun lien
+  - ⚠️ « À propos » → aucun lien
+  - ⚠️ « Pages du site » → aucun lien
+  - ⚠️ « Lorem ipsum » → aucun lien ×16
+  - ⚠️ « Mentions légales » → aucun lien
+  - ⚠️ « Politiques de confidentialité » → aucun lien
+  - ⚠️ « Honoraires de négociation » → aucun lien
+  - ⚠️ « Remises » → aucun lien
+  - ⚠️ « Plan du site » → aucun lien
+  - ⚠️ « Plan d’accès » → aucun lien
 - Accessibilité : premier titre de la page passé en h1
 - SEO : « Article — test-1 » (title/description par défaut : compléter seo.json)
 
@@ -155,6 +205,19 @@ Starter : version 1.1.0
   - élément HTML sans texte Figma (laissé tel quel) : "Lorem ipsum"
   - élément HTML sans texte Figma (laissé tel quel) : "Lorem ipsum"
   - élément HTML sans texte Figma (laissé tel quel) : "Lorem ipsum"
+- Fil d'Ariane (1) : Accueil › 404
+- ⚠️ Boutons et liens sans destination (11) : « Entrée 01 » (header) ×2 ; « Entrée 02 » (header) ×2 ; « Entrée 03 » (header) ×2 ; « Entrée 04 » (header) ×2 ; « Entrée 05 » (header) ×2 ; « Entrée 06 » (header) ×2 ; « Expertises » (header) ×2 ; « Contact » (header) ; « Lorem Ipsum » (header) ×6 ; « Newsletter » (header) ; « Retour à l’accueil » (title)
+- Pied de page (9 sans lien) :
+  - ✅ « Accueil » → index.html
+  - ⚠️ « (sans libellé) » → aucun lien
+  - ⚠️ « Lorem Ipsum » → aucun lien
+  - ⚠️ « Lorem ipsum » → aucun lien ×20
+  - ⚠️ « Mentions légales » → aucun lien
+  - ⚠️ « Politiques de confidentialité » → aucun lien
+  - ⚠️ « Honoraires de négociation » → aucun lien
+  - ⚠️ « Remises » → aucun lien
+  - ⚠️ « Plan du site » → aucun lien
+  - ⚠️ « Plan d’accès » → aucun lien
 - Accessibilité : premier titre de la page passé en h1
 - SEO : « 404 — test-1 » (title/description par défaut : compléter seo.json)
 
@@ -169,6 +232,7 @@ Starter : version 1.1.0
 
 ## Avant publication — questions à poser
 
+- ❓ 90 bouton(s) ou lien(s) sans destination (détail par page ci-dessus, pied de page compris) : les poser dans Figma (prototype « Navigate to » / « Open link » sur les planches Desktop 1920) ou valider les suggestions.
 - Aucun formulaire.
 
 - ❓ Le site doit-il utiliser Google Analytics ? Si oui : identifiant G-XXXX dans project.json ("analytics": { "ga4": "…" }) → bandeau de cookies ajouté automatiquement.
